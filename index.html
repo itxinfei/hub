@@ -15,7 +15,7 @@
     --border-strong: #d3d7dd;
     --text: #14181f;
     --text-body: #3d4650;
-    --text-muted: #78818e;
+    --text-muted: #646d79;
     --brand: #1f4ed8;
     --brand-soft: #edf1fd;
     --on-brand: #ffffff;
@@ -75,6 +75,16 @@
   }
 
   a { color: inherit; text-decoration: none; }
+
+  ::selection {
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
 
   a:focus-visible,
   button:focus-visible,
@@ -144,6 +154,7 @@
   }
 
   .top-links a {
+    padding-block: var(--space-1);
     transition: color 150ms ease;
   }
 
@@ -154,14 +165,8 @@
     padding: var(--space-8) 0 var(--space-6);
   }
 
-  .eyebrow {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-  }
-
   .intro h1 {
-    margin: var(--space-3) 0 var(--space-4);
+    margin: 0 0 var(--space-4);
     font-size: clamp(30px, 4.2vw, 44px);
     line-height: 1.14;
     letter-spacing: -0.02em;
@@ -293,7 +298,6 @@
 
   .search-input:focus {
     border-color: var(--brand);
-    outline: none;
   }
 
   /* sections */
@@ -479,6 +483,7 @@
 
   .archive-name {
     flex: none;
+    padding-block: var(--space-1);
     font-size: var(--text-sm);
     font-weight: 500;
     color: var(--text);
@@ -604,7 +609,6 @@
 
 <div class="wrap">
   <section class="intro">
-    <p class="eyebrow">2026-12-02 核对 · GitHub API</p>
     <h1>50 个开源项目，20 个还在维护</h1>
     <p>把行业业务做成能跑通全链路的开源系统：Java 后端以 Spring Boot 4 + Spring Cloud 为主，前端 Vue 3 + TypeScript，多数项目带可点开就用的在线演示。</p>
     <div class="stats">

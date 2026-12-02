@@ -78,6 +78,16 @@
 
   a { color: inherit; text-decoration: none; }
 
+  ::selection {
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
   a:focus-visible,
   button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
@@ -119,20 +129,14 @@
 
   .top-links { display: flex; gap: var(--space-4); flex-wrap: wrap; }
 
-  .top-links a { font-size: var(--text-sm); color: var(--text-muted); }
+  .top-links a { padding-block: var(--space-1); font-size: var(--text-sm); color: var(--text-muted); }
 
   .top-links a:hover { color: var(--brand); }
 
   .hero { padding: var(--space-8) 0 var(--space-6); }
 
-  .eyebrow {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-  }
-
   .hero h1 {
-    margin: var(--space-3) 0 var(--space-4);
+    margin: 0 0 var(--space-4);
     color: var(--text);
     font-size: clamp(30px, 4.2vw, 44px);
     line-height: 1.14;
@@ -362,7 +366,7 @@
 
   .qr-box { display: flex; justify-content: center; }
 
-  .qr-box svg { max-width: 100%; height: auto; background: var(--bg); }
+  .qr-box svg { max-width: 100%; height: auto; background: #ffffff; }
 
   .qr-url {
     margin: var(--space-3) 0;
@@ -407,7 +411,6 @@
 
 <div class="wrap">
   <section class="hero">
-    <p class="eyebrow">2026-12-02 20:21 核验 · GitHub Pages + Cloudflare Pages</p>
     <h1>16 个官网，11 个演示入口</h1>
     <p>同一份构建产物，两个平台：海外走 GitHub Pages，国内走 Cloudflare。54 条地址逐条 curl 实测 200，标题核对无兜底页。</p>
     <div class="stats">
