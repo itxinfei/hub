@@ -2,11 +2,11 @@
 
 # 心飞系列 · 项目导航
 
-心飞为你飞在 GitHub 上的 50 个项目：20 个在维护，30 个学习归档。
+心飞为你飞在 GitHub 上的 48 个项目：20 个在维护，28 个学习归档。
 
 **网页版导航：<https://itxinfei.github.io/hub/>**（支持按名称 / 技术栈 / 业务搜索，维护与归档分类筛选）
 
-**官网与演示地址清单：<https://itxinfei.github.io/hub/sites.html>**（16 个官网 + 29 个演示入口，双平台链接，逐条实测）
+**官网与演示地址清单：<https://itxinfei.github.io/hub/sites.html>**（18 个官网 + 37 个演示入口，双平台链接，逐条实测）
 
 <a href="#在维护的项目">在维护的项目</a> •
 <a href="#归档的学习仓库">归档的学习仓库</a> •
@@ -81,8 +81,6 @@
 | [立可得](https://github.com/itxinfei/lkd_parent) | 智能货柜 | 2023-04-03 |
 | [好客租房](https://github.com/itxinfei/haoke) | 租房平台 | 2023-04-03 |
 | [智牛股](https://github.com/itxinfei/bulls-stock) | 股票交易 | 2023-04-03 |
-| [Spring Boot 学习代码](https://github.com/itxinfei/spring-boot) | 黑马 Spring Boot 教程练习 | 2022-03-25 |
-| [lemon](https://github.com/itxinfei/lemon) | 基于 FreeSWITCH 的开源呼叫中心 | 2022-03-17 |
 
 ---
 
@@ -91,9 +89,9 @@
 | 分类 | 数量 | 口径 |
 |------|------|------|
 | 在维护的项目 | 20 | 2026 年内有推送 |
-| 归档的学习仓库 | 30 | 2025 年及以前 |
-| **仓库合计** | **50** | 不含本导航仓库 hub 与个人主页仓库 itxinfei |
-| 在线演示 | 58 个地址 | 13 个项目已建演示（29 端 × 2 平台 = 58 个），全部实测可访问 |
+| 归档的学习仓库 | 28 | 2025 年及以前 |
+| **仓库合计** | **48** | 不含本导航仓库 hub 与个人主页仓库 itxinfei |
+| 官网与演示 | 108 条地址 | 18 个官网（16 个双平台 + 2 个仅 GitHub = 34 条）与 37 个演示入口（74 条），全部实测可访问 |
 
 ---
 
