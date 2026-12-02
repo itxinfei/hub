@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>心飞系列 · 官网与演示地址</title>
 <meta name="description" content="心飞系列 16 个官网与 11 个演示入口的双平台地址，含演示账号，逐条实测可访问。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://itxinfei.github.io/hub/sites.html">
+<meta property="og:title" content="心飞系列 · 官网与演示地址">
+<meta property="og:description" content="16 个官网 + 11 个演示入口，GitHub Pages 与 Cloudflare 双平台，逐条实测 200。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4ed8'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3E%E5%BF%83%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #ffffff;
@@ -55,7 +60,7 @@
 
   * { box-sizing: border-box; }
 
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
   body {
     margin: 0;
@@ -69,7 +74,8 @@
 
   a { color: inherit; text-decoration: none; }
 
-  a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  a:focus-visible,
+  button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
   .wrap {
     width: 100%;
@@ -84,7 +90,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--space-3);
     padding: var(--space-4) 0;
     flex-wrap: wrap;
   }
@@ -113,7 +119,7 @@
 
   .top-links a:hover { color: var(--brand); }
 
-  .intro { padding: var(--space-7) 0 var(--space-5); }
+  .intro { padding: var(--space-7) 0 var(--space-4); }
 
   .intro h1 {
     margin: 0 0 var(--space-3);
@@ -137,14 +143,38 @@
 
   .notice strong { color: var(--text); font-weight: 600; }
 
-  .section { padding: var(--space-6) 0; border-top: 1px solid var(--border); }
+  .chips {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    padding: 0 0 var(--space-5);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 32px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    color: var(--text-body);
+    background: var(--bg);
+  }
+
+  .chip:hover { border-color: var(--brand); color: var(--brand); }
+
+  .chip .num { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); }
+
+  .section { padding: var(--space-6) 0; border-top: 1px solid var(--border); scroll-margin-top: var(--space-4); }
 
   .section-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: var(--space-4);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
     flex-wrap: wrap;
   }
 
@@ -154,7 +184,7 @@
 
   .row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) 116px 116px;
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-3) 0;
@@ -164,12 +194,16 @@
   .row:last-child { border-bottom: 0; }
 
   .row-head {
-    padding-top: var(--space-2);
-    padding-bottom: var(--space-2);
+    padding: var(--space-2) 0;
     border-bottom: 1px solid var(--border-strong);
     font-size: var(--text-xs);
     color: var(--text-muted);
   }
+
+  .row-head span:nth-child(2),
+  .row-head span:nth-child(3) { text-align: center; }
+
+  .label { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
 
   .name { color: var(--text); font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
 
@@ -178,21 +212,47 @@
     font-size: var(--text-xs);
     font-weight: 400;
     color: var(--text-muted);
-    margin-left: var(--space-2);
+    margin-left: var(--space-1);
   }
+
+  .repo:hover { color: var(--brand); }
 
   .end {
     display: inline-block;
-    margin-left: var(--space-2);
+    margin-left: var(--space-1);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
     font-size: var(--text-xs);
     font-weight: 400;
     color: var(--text-muted);
+    white-space: nowrap;
   }
+
+  .qr-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 24px;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-soft);
+    color: var(--text-body);
+    font-size: var(--text-xs);
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .qr-btn:hover { border-color: var(--brand); color: var(--brand); }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
     padding: var(--space-1) var(--space-3);
@@ -214,15 +274,79 @@
 
   .list-plain strong { color: var(--text); font-weight: 600; }
 
+  .list-plain code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 1px var(--space-1);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+  }
+
   .site-footer { border-top: 1px solid var(--border); padding: var(--space-5) 0 var(--space-6); }
 
   .footer-inner { display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--text-xs); color: var(--text-muted); flex-wrap: wrap; }
 
+  .to-top {
+    position: fixed;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    width: 36px;
+    height: 36px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    color: var(--text-body);
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .to-top.show { display: inline-flex; }
+
+  .to-top:hover { border-color: var(--brand); color: var(--brand); }
+
+  .to-top svg { width: 16px; height: 16px; }
+
+  dialog {
+    width: calc(100% - var(--space-6));
+    max-width: 320px;
+    padding: var(--space-5);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    color: var(--text-body);
+  }
+
+  dialog::backdrop { background: rgba(15, 18, 22, 0.45); }
+
+  .qr-title { margin: 0 0 var(--space-3); color: var(--text); font-size: var(--text-md); font-weight: 600; }
+
+  .qr-box { display: flex; justify-content: center; }
+
+  .qr-box svg { max-width: 100%; height: auto; background: var(--bg); }
+
+  .qr-url {
+    margin: var(--space-3) 0 var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .qr-close { display: flex; justify-content: center; }
+
+  #qrClose { width: auto; padding: 0 var(--space-5); }
+
   @media (max-width: 640px) {
+    .intro { padding-top: var(--space-6); }
     .intro h1 { font-size: 22px; }
-    .row { grid-template-columns: 1fr; gap: var(--space-2); }
+    .row { grid-template-columns: 1fr 1fr; gap: var(--space-2); padding: var(--space-3) 0; }
     .row-head { display: none; }
-    .btn { justify-content: center; }
+    .label { grid-column: 1 / -1; }
   }
 </style>
 </head>
@@ -247,8 +371,14 @@
   <section class="intro">
     <h1>16 个官网，11 个演示入口</h1>
     <p>GitHub Pages 与 Cloudflare Pages 双端部署，同一份构建产物。2026-12-02 逐条 curl 实测，页面全部返回 200，标题核对无兜底页混入。</p>
-    <p class="notice">演示账号统一 <strong>admin / 123456 / 租户 DEMO</strong>，登录页已预填，点「登录」即可进入；所有演示页水印为「演示环境 · 心飞软件」。</p>
+    <p class="notice">演示账号统一 <strong>admin / 123456 / 租户 DEMO</strong>，登录页已预填，点「登录」即可进入；所有演示页水印为「演示环境 · 心飞软件」。手机端入口点名称旁的「扫码」按钮可出二维码。</p>
   </section>
+
+  <div class="chips">
+    <a class="chip" href="#sites">官网 <span class="num">16</span></a>
+    <a class="chip" href="#demos">演示 <span class="num">11</span></a>
+    <a class="chip" href="#notes">测试说明 <span class="num">3</span></a>
+  </div>
 </div>
 
 <main class="wrap">
@@ -256,53 +386,54 @@
   <section class="section" id="sites">
     <div class="section-head">
       <h2 class="section-title">官网</h2>
-      <span class="section-note">16 个项目 · 双平台</span>
+      <span class="section-note">16 个项目 · 双平台 · Cloudflare 国内更快</span>
     </div>
     <div class="row row-head" aria-hidden="true">
-      <span>项目</span><span>Cloudflare Pages</span><span>GitHub Pages</span>
+      <span>项目</span><span>Cloudflare</span><span>GitHub</span>
     </div>
-    <div class="row"><span class="name">心飞物流 TMS<span class="repo">xfwl</span></span><a class="btn primary" href="https://itxinfei-xfwl.pages.dev/xfwl/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwl/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞仓储 WMS<span class="repo">xfwms</span></span><a class="btn primary" href="https://itxinfei-xfwms.pages.dev/xfwms/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwms/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞外卖<span class="repo">xfwm</span></span><a class="btn primary" href="https://itxinfei-xfwm.pages.dev/xfwm/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwm/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞餐饮<span class="repo">xfcy</span></span><a class="btn primary" href="https://itxinfei-xfcy.pages.dev/xfcy/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfcy/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞家政<span class="repo">xfjz</span></span><a class="btn primary" href="https://itxinfei-xfjz.pages.dev/xfjz/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfjz/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞到家<span class="repo">xfdj</span></span><a class="btn primary" href="https://itxinfei-xfdj.pages.dev/xfdj/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfdj/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞金融<span class="repo">xfjr</span></span><a class="btn primary" href="https://itxinfei-xfjr.pages.dev/xfjr/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfjr/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞健康<span class="repo">xfjk</span></span><a class="btn primary" href="https://itxinfei-xfjk.pages.dev/xfjk/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfjk/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞养老<span class="repo">xfyl</span></span><a class="btn primary" href="https://itxinfei-xfyl.pages.dev/xfyl/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfyl/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞交友<span class="repo">xfjy</span></span><a class="btn primary" href="https://itxinfei-xfjy.pages.dev/xfjy/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfjy/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞头条<span class="repo">xftt</span></span><a class="btn primary" href="https://itxinfei-xftt.pages.dev/xftt/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xftt/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞 IM<span class="repo">xfim</span></span><a class="btn primary" href="https://itxinfei-xfim.pages.dev/xfim/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfim/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞呼叫<span class="repo">xfhj</span></span><a class="btn primary" href="https://itxinfei-xfhj.pages.dev/xfhj/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfhj/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞通用权限<span class="repo">xfqx</span></span><a class="btn primary" href="https://itxinfei-xfqx.pages.dev/xfqx/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfqx/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞 MD<span class="repo">xfmd</span></span><a class="btn primary" href="https://itxinfei-xfmd.pages.dev/xfmd/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfmd/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞抽奖<span class="repo">xfcj</span></span><a class="btn primary" href="https://itxinfei-xfcj.pages.dev/xfcj/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfcj/" target="_blank" rel="noopener">GitHub Pages</a></div>
+    <div class="row"><span class="label"><span class="name">心飞物流 TMS<span class="repo">xfwl</span></span></span><a class="btn primary" href="https://itxinfei-xfwl.pages.dev/xfwl/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwl/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞仓储 WMS<span class="repo">xfwms</span></span></span><a class="btn primary" href="https://itxinfei-xfwms.pages.dev/xfwms/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwms/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞外卖<span class="repo">xfwm</span></span></span><a class="btn primary" href="https://itxinfei-xfwm.pages.dev/xfwm/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwm/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞餐饮<span class="repo">xfcy</span></span></span><a class="btn primary" href="https://itxinfei-xfcy.pages.dev/xfcy/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfcy/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞家政<span class="repo">xfjz</span></span></span><a class="btn primary" href="https://itxinfei-xfjz.pages.dev/xfjz/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfjz/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞到家<span class="repo">xfdj</span></span></span><a class="btn primary" href="https://itxinfei-xfdj.pages.dev/xfdj/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfdj/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞金融<span class="repo">xfjr</span></span></span><a class="btn primary" href="https://itxinfei-xfjr.pages.dev/xfjr/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfjr/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞健康<span class="repo">xfjk</span></span></span><a class="btn primary" href="https://itxinfei-xfjk.pages.dev/xfjk/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfjk/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞养老<span class="repo">xfyl</span></span></span><a class="btn primary" href="https://itxinfei-xfyl.pages.dev/xfyl/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfyl/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞交友<span class="repo">xfjy</span></span></span><a class="btn primary" href="https://itxinfei-xfjy.pages.dev/xfjy/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfjy/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞头条<span class="repo">xftt</span></span></span><a class="btn primary" href="https://itxinfei-xftt.pages.dev/xftt/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xftt/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞 IM<span class="repo">xfim</span></span></span><a class="btn primary" href="https://itxinfei-xfim.pages.dev/xfim/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfim/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞呼叫<span class="repo">xfhj</span></span></span><a class="btn primary" href="https://itxinfei-xfhj.pages.dev/xfhj/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfhj/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞通用权限<span class="repo">xfqx</span></span></span><a class="btn primary" href="https://itxinfei-xfqx.pages.dev/xfqx/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfqx/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞 MD<span class="repo">xfmd</span></span></span><a class="btn primary" href="https://itxinfei-xfmd.pages.dev/xfmd/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfmd/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞抽奖<span class="repo">xfcj</span></span></span><a class="btn primary" href="https://itxinfei-xfcj.pages.dev/xfcj/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfcj/" target="_blank" rel="noopener">GitHub</a></div>
   </section>
 
   <section class="section" id="demos">
     <div class="section-head">
       <h2 class="section-title">演示站点</h2>
-      <span class="section-note">5 个项目 · 11 个入口 · 双平台 · 需登录</span>
+      <span class="section-note">5 个项目 · 11 个入口 · 需登录 admin / 123456</span>
     </div>
     <div class="row row-head" aria-hidden="true">
-      <span>项目 / 端</span><span>Cloudflare Pages</span><span>GitHub Pages</span>
+      <span>项目 / 端</span><span>Cloudflare</span><span>GitHub</span>
     </div>
-    <div class="row"><span class="name">心飞物流<span class="end">管理端 TMS</span><span class="repo">xfwl</span></span><a class="btn primary" href="https://itxinfei-xfwl.pages.dev/xfwl/demo/admin/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwl/demo/admin/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞物流<span class="end">客户端</span></span><a class="btn primary" href="https://itxinfei-xfwl.pages.dev/xfwl/demo/app/customer/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwl/demo/app/customer/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞物流<span class="end">快递员端</span></span><a class="btn primary" href="https://itxinfei-xfwl.pages.dev/xfwl/demo/app/courier/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwl/demo/app/courier/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞物流<span class="end">司机端</span></span><a class="btn primary" href="https://itxinfei-xfwl.pages.dev/xfwl/demo/app/driver/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwl/demo/app/driver/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞到家<span class="end">管理端</span><span class="repo">xfdj</span></span><a class="btn primary" href="https://itxinfei-xfdj.pages.dev/demo/admin/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfdj/demo/admin/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞到家<span class="end">用户端</span></span><a class="btn primary" href="https://itxinfei-xfdj.pages.dev/demo/user/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfdj/demo/user/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞到家<span class="end">技师端</span></span><a class="btn primary" href="https://itxinfei-xfdj.pages.dev/demo/therapist/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfdj/demo/therapist/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞到家<span class="end">商家端</span></span><a class="btn primary" href="https://itxinfei-xfdj.pages.dev/demo/merchant/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfdj/demo/merchant/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞呼叫<span class="end">管理端含软电话</span><span class="repo">xfhj</span></span><a class="btn primary" href="https://itxinfei-xfhj.pages.dev/xfhj/demo/admin/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfhj/demo/admin/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞仓储<span class="end">管理端</span><span class="repo">xfwms</span></span><a class="btn primary" href="https://itxinfei-xfwms.pages.dev/xfwms/demo/admin/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwms/demo/admin/" target="_blank" rel="noopener">GitHub Pages</a></div>
-    <div class="row"><span class="name">心飞抽奖<span class="end">抽奖现场</span><span class="repo">xfcj</span></span><a class="btn primary" href="https://itxinfei-xfcj.pages.dev/demo/desktop/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfcj/demo/desktop/" target="_blank" rel="noopener">GitHub Pages</a></div>
+    <div class="row"><span class="label"><span class="name">心飞物流<span class="end">管理端 TMS</span><span class="repo">xfwl</span></span></span><a class="btn primary" href="https://itxinfei-xfwl.pages.dev/xfwl/demo/admin/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwl/demo/admin/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞物流<span class="end">客户端</span></span><button class="qr-btn" type="button" data-qr="https://itxinfei-xfwl.pages.dev/xfwl/demo/app/customer/" aria-label="手机扫码访问客户端" title="手机扫码访问">扫码</button></span><a class="btn primary" href="https://itxinfei-xfwl.pages.dev/xfwl/demo/app/customer/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwl/demo/app/customer/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞物流<span class="end">快递员端</span></span><button class="qr-btn" type="button" data-qr="https://itxinfei-xfwl.pages.dev/xfwl/demo/app/courier/" aria-label="手机扫码访问快递员端" title="手机扫码访问">扫码</button></span><a class="btn primary" href="https://itxinfei-xfwl.pages.dev/xfwl/demo/app/courier/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwl/demo/app/courier/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞物流<span class="end">司机端</span></span><button class="qr-btn" type="button" data-qr="https://itxinfei-xfwl.pages.dev/xfwl/demo/app/driver/" aria-label="手机扫码访问司机端" title="手机扫码访问">扫码</button></span><a class="btn primary" href="https://itxinfei-xfwl.pages.dev/xfwl/demo/app/driver/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwl/demo/app/driver/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞到家<span class="end">管理端</span><span class="repo">xfdj</span></span></span><a class="btn primary" href="https://itxinfei-xfdj.pages.dev/demo/admin/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfdj/demo/admin/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞到家<span class="end">用户端</span></span><button class="qr-btn" type="button" data-qr="https://itxinfei-xfdj.pages.dev/demo/user/" aria-label="手机扫码访问用户端" title="手机扫码访问">扫码</button></span><a class="btn primary" href="https://itxinfei-xfdj.pages.dev/demo/user/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfdj/demo/user/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞到家<span class="end">技师端</span></span><button class="qr-btn" type="button" data-qr="https://itxinfei-xfdj.pages.dev/demo/therapist/" aria-label="手机扫码访问技师端" title="手机扫码访问">扫码</button></span><a class="btn primary" href="https://itxinfei-xfdj.pages.dev/demo/therapist/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfdj/demo/therapist/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞到家<span class="end">商家端</span></span><button class="qr-btn" type="button" data-qr="https://itxinfei-xfdj.pages.dev/demo/merchant/" aria-label="手机扫码访问商家端" title="手机扫码访问">扫码</button></span><a class="btn primary" href="https://itxinfei-xfdj.pages.dev/demo/merchant/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfdj/demo/merchant/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞呼叫<span class="end">管理端含软电话</span><span class="repo">xfhj</span></span></span><a class="btn primary" href="https://itxinfei-xfhj.pages.dev/xfhj/demo/admin/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfhj/demo/admin/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞仓储<span class="end">管理端</span><span class="repo">xfwms</span></span></span><a class="btn primary" href="https://itxinfei-xfwms.pages.dev/xfwms/demo/admin/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfwms/demo/admin/" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="row"><span class="label"><span class="name">心飞抽奖<span class="end">抽奖现场</span><span class="repo">xfcj</span></span></span><a class="btn primary" href="https://itxinfei-xfcj.pages.dev/demo/desktop/" target="_blank" rel="noopener">Cloudflare</a><a class="btn" href="https://itxinfei.github.io/xfcj/demo/desktop/" target="_blank" rel="noopener">GitHub</a></div>
   </section>
 
-  <section class="section">
+  <section class="section" id="notes">
     <div class="section-head">
-      <h2 class="section-title">测试前需知道</h2>
+      <h2 class="section-title">测试说明</h2>
+      <span class="section-note">测之前先看这三条</span>
     </div>
     <ol class="list-plain">
       <li><strong>心飞到家、心飞抽奖的 Cloudflare 演示地址不带项目前缀。</strong>正确写法是 <code>/demo/admin/</code>、<code>/demo/desktop/</code>；若加 <code>/xfdj/</code>、<code>/xfcj/</code> 不会 404，但会回落显示官网首页，容易误判成演示坏了。</li>
@@ -319,6 +450,51 @@
     <span>作者：心飞为你飞</span>
   </div>
 </footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke="currentColor" stroke-width="1.5"/></svg>
+</button>
+
+<dialog id="qrDialog" aria-label="手机扫码">
+  <h3 class="qr-title">手机扫码打开</h3>
+  <div class="qr-box"></div>
+  <p class="qr-url"></p>
+  <div class="qr-close"><button class="btn" type="button" id="qrClose">关闭</button></div>
+</dialog>
+
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  var dlg = document.getElementById('qrDialog');
+  var box = dlg.querySelector('.qr-box');
+  var urlEl = dlg.querySelector('.qr-url');
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qr]'), function (b) {
+    b.addEventListener('click', function () {
+      var u = b.getAttribute('data-qr');
+      urlEl.textContent = u;
+      try {
+        var q = qrcode(0, 'M');
+        q.addData(u);
+        q.make();
+        box.innerHTML = q.createSvgTag(5, 2);
+      } catch (e) {
+        box.textContent = '二维码生成失败，直接复制链接打开即可。';
+      }
+      if (typeof dlg.showModal === 'function') { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
+    });
+  });
+
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });
+  document.getElementById('qrClose').addEventListener('click', function () { dlg.close(); });
+
+  var top = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 600) { top.classList.add('show'); } else { top.classList.remove('show'); }
+  }, { passive: true });
+  top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
 
 </body>
 </html>
