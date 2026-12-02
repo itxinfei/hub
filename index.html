@@ -147,43 +147,50 @@
 
   /* intro */
   .intro {
-    padding: var(--space-7) 0 var(--space-6);
+    padding: var(--space-8) 0 var(--space-6);
+  }
+
+  .eyebrow {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
   }
 
   .intro h1 {
-    margin: 0 0 var(--space-3);
-    font-size: clamp(26px, 3.2vw, 38px);
-    line-height: 1.25;
+    margin: var(--space-3) 0 var(--space-4);
+    font-size: clamp(30px, 4.2vw, 44px);
+    line-height: 1.14;
     letter-spacing: -0.02em;
-    font-weight: 600;
+    font-weight: 650;
     color: var(--text);
     text-wrap: balance;
   }
 
   .intro p {
     margin: 0;
-    max-width: 720px;
-    font-size: var(--text-lg);
+    max-width: 640px;
+    font-size: var(--text-md);
     color: var(--text-body);
   }
 
   .stats {
-    display: flex;
-    gap: var(--space-7);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
     margin-top: var(--space-6);
-    flex-wrap: wrap;
+    max-width: 640px;
   }
 
   .stat {
-    min-width: 96px;
+    min-width: 0;
   }
 
   .stat-value {
     display: block;
-    font-size: 26px;
+    font-size: 30px;
     font-weight: 600;
     color: var(--text);
-    line-height: 1.2;
+    line-height: 1.1;
     font-variant-numeric: tabular-nums;
   }
 
@@ -316,8 +323,8 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
-    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-5);
   }
 
   .card {
@@ -329,13 +336,12 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     min-width: 0;
-    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
   }
 
   .card:hover {
     border-color: var(--border-strong);
     box-shadow: var(--shadow-hover);
-    transform: translateY(-1px);
   }
 
   .card-head {
@@ -348,7 +354,7 @@
 
   .card-title {
     margin: 0;
-    font-size: var(--text-md);
+    font-size: var(--text-lg);
     font-weight: 600;
     line-height: 1.4;
     min-width: 0;
@@ -386,7 +392,7 @@
 
   .card-desc {
     margin: 0;
-    color: var(--text-body);
+    color: var(--text-muted);
     font-size: var(--text-sm);
     line-height: 1.7;
     flex: 1 1 auto;
@@ -395,49 +401,58 @@
   .card-links {
     display: flex;
     gap: var(--space-2);
-    flex-wrap: wrap;
+    margin-top: auto;
   }
 
   .demo-link {
+    flex: 1 1 0;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    height: 28px;
-    padding: 0 10px;
-    border: 1px solid var(--border);
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
-    font-size: var(--text-xs);
+    background: var(--bg);
+    font-size: var(--text-sm);
     color: var(--text-body);
+    white-space: nowrap;
     transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
   }
 
   .demo-link:hover {
-    border-color: var(--border-strong);
-    background: var(--bg-soft);
-    color: var(--text);
+    border-color: var(--brand);
+    color: var(--brand);
   }
 
   .demo-link svg {
     width: 11px;
     height: 11px;
     opacity: 0.7;
+    flex: none;
   }
 
   .demo-link.primary {
-    border-color: transparent;
-    background: var(--brand-soft);
-    color: var(--brand);
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #ffffff;
+    font-weight: 600;
   }
 
   .demo-link.primary:hover {
-    border-color: transparent;
-    background: var(--brand-soft);
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #ffffff;
+    opacity: 0.9;
   }
 
   .no-demo {
-    height: 28px;
+    flex: 1 1 0;
+    height: 34px;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     font-size: var(--text-xs);
     color: var(--text-muted);
   }
@@ -525,6 +540,7 @@
 
   @media (max-width: 720px) {
     .archive-list { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
     .stats {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -532,6 +548,7 @@
     }
     .top-links { gap: var(--space-4); }
     .intro { padding: var(--space-6) 0 var(--space-5); }
+    .intro h1 { font-size: 25px; letter-spacing: -0.01em; }
     .toolbar-inner { padding-bottom: var(--space-2); }
     .search-box { max-width: none; flex-basis: 100%; }
   }
@@ -557,6 +574,7 @@
 
 <div class="wrap">
   <section class="intro">
+    <p class="eyebrow">2026-12-02 核对 · GitHub API</p>
     <h1>50 个开源项目，20 个还在维护</h1>
     <p>把行业业务做成能跑通全链路的开源系统：Java 后端以 Spring Boot 4 + Spring Cloud 为主，前端 Vue 3 + TypeScript，多数项目带可点开就用的在线演示。</p>
     <div class="stats">
@@ -570,7 +588,7 @@
       </div>
       <div class="stat">
         <span class="stat-value" id="stat-demo">34</span>
-        <span class="stat-label">演示地址</span>
+        <span class="stat-label">在线地址</span>
       </div>
       <div class="stat">
         <span class="stat-value">2</span>
@@ -616,7 +634,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>数据核对：2026-12-02，口径为 GitHub API 与仓库推送时间。演示地址双平台内容一致：GitHub Pages 海外更稳，Cloudflare Pages 国内更快。</span>
+    <span>数据核对：2026-12-02，口径为 GitHub API 与仓库推送时间。在线地址双平台内容一致：GitHub Pages 海外更稳，Cloudflare Pages 国内更快。</span>
     <span>作者：心飞为你飞</span>
   </div>
 </footer>
@@ -687,8 +705,8 @@
 
   function cardHtml(p) {
     var links = "";
-    if (p.gh) links += '<a class="demo-link primary" href="' + p.gh + '" target="_blank" rel="noopener">GitHub Pages' + iconLink + '</a>';
-    if (p.cf) links += '<a class="demo-link" href="' + p.cf + '" target="_blank" rel="noopener">Cloudflare' + iconLink + '</a>';
+    if (p.cf) links += '<a class="demo-link primary" href="' + p.cf + '" target="_blank" rel="noopener">Cloudflare' + iconLink + '</a>';
+    if (p.gh) links += '<a class="demo-link" href="' + p.gh + '" target="_blank" rel="noopener">GitHub' + iconLink + '</a>';
     if (!links) links = '<span class="no-demo">暂无在线演示</span>';
     return '<article class="card" data-key="' + esc([p.title, p.repo, p.desc, p.lang].join(" ").toLowerCase()) + '">' +
       '<div class="card-head"><div class="card-head-text"><h3 class="card-title"><a href="' + REPO_BASE + p.repo + '" target="_blank" rel="noopener">' + esc(p.title) + '</a></h3>' +
