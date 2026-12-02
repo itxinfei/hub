@@ -2,7 +2,7 @@
 
 # 心飞系列 · 项目导航
 
-心飞为你飞在 GitHub 上的 51 个项目：20 个在维护，31 个学习归档。
+心飞为你飞在 GitHub 上的 50 个项目：20 个在维护，30 个学习归档。
 
 **网页版导航：<https://itxinfei.github.io/hub/>**（支持按名称 / 技术栈 / 业务搜索，维护与归档分类筛选）
 
@@ -68,7 +68,6 @@
 | [充吧](https://github.com/itxinfei/chongba-parent) | 虚拟充值交易 | 2023-04-03 |
 | [P2P 金融](https://github.com/itxinfei/itcast_p2p) | 网络借贷平台 | 2023-04-03 |
 | [尚融宝](https://github.com/itxinfei/shangrongbao) | 金融理财平台 | 2023-04-03 |
-| [数字货币交易所](https://github.com/itxinfei/coin-exchange) | CoinExchange 交易所 | 2023-04-03 |
 | [谷粒学院](https://github.com/itxinfei/guli_parent) | 在线教育平台 | 2023-04-03 |
 | [SaaS-IHRM](https://github.com/itxinfei/ihrm_parent) | 人力资源管理 | 2023-04-03 |
 | [十次方](https://github.com/itxinfei/tensquare-parent) | 社交平台 | 2023-04-03 |
@@ -90,8 +89,8 @@
 | 分类 | 数量 | 口径 |
 |------|------|------|
 | 在维护的项目 | 20 | 2026 年内有推送 |
-| 归档的学习仓库 | 31 | 2025 年及以前 |
-| **仓库合计** | **51** | 不含本导航仓库 hub，以及空仓库 travel |
+| 归档的学习仓库 | 30 | 2025 年及以前 |
+| **仓库合计** | **50** | 不含本导航仓库 hub 与个人主页仓库 itxinfei |
 | 在线演示 | 34 个地址 | 16 个项目双平台（32 个）＋ 2 个项目仅 GitHub Pages，全部实测可访问 |
 
 ---
