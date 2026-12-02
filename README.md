@@ -1,192 +1,69 @@
-<h1 align="center" style="margin:  30px 0 30px; font-weight: bold;">Java项目Hub</h1>
-<h4 align="center">学习Java相关技术的开源项目汇总</h4>
+<div align="center">
 
-<p align="center">
-  <a href="#黑马程序员">黑马程序员</a> •
-  <a href="#尚硅谷">尚硅谷</a> •
-  <a href="#尚学堂">尚学堂</a> •
-  <a href="#项目统计">项目统计</a>
-</p>
+# 心飞系列 · 项目导航
 
----
+心飞为你飞的开源项目集合：16 个可运行的项目，每个都有在线演示。
 
-## 📚 项目简介
+<a href="#心飞系列">心飞系列</a> •
+<a href="#学习与工具">学习与工具</a> •
+<a href="#项目统计">项目统计</a>
 
-本项目收集了来自不同培训机构和开源社区的优质Java项目，涵盖电商、教育、金融、物流等多个领域。这些项目都是学习Java相关技术栈的优秀案例。
+</div>
 
 ---
 
-## 黑马程序员
+## 心飞系列
 
-### 1. 外卖系列
-- [瑞吉外卖](https://gitee.com/itxinfei/reggie. git)
-- [苍穹外卖](https://gitee.com/itxinfei/sky. git)
+按业务线排列，仓库同时托管在 Gitee 与 GitHub，演示站由 GitHub Pages 承载。
 
-### 2. 企业服务
-- [客达天下](https://gitee.com/itxinfei/crm.git)
-
-### 3. 教育系列
-- [学成在线](https://gitee.com/itxinfei/xuecheng-parent.git)
-- [学成在线 V3](https://gitee.com/itxinfei/xuecheng-plus-parent.git)
-- [天机学堂](https://gitee.com/itxinfei/tianji. git)
-
-### 4. 物流运输
-- [品达物流](https://gitee.com/itxinfei/pinda-tms.git)
-
-### 5. 智能货柜
-- [立可得（帝可得）](https://gitee.com/itxinfei/lkd_parent.git)
-
-### 6. 餐饮点餐
-- [餐掌柜](https://gitee.com/itxinfei/restkeeper.git)
-
-### 7. 人力资源
-- [SaaS-IHRM](https://gitee.com/itxinfei/ihrm_parent.git)
-
-### 8. 信贷金融
-- [P2P金融](https://gitee.com/itxinfei/itcast_p2p.git)
-- [万信金融](https://gitee.com/itxinfei/wanxinp2p.git)
-
-### 9. 社交系列
-- [十次方](https://gitee.com/itxinfei/tensquare-parent.git)
-- [探花交友](https://gitee.com/itxinfei/tanhua. git)
-
-### 10. 冷链物流
-- [冰眼冷链](https://gitee.com/itxinfei/cold. git)
-
-### 11. 物流仓储
-- 元蜂WMS（敬请期待）
-
-### 12. 秒杀交易
-- [黑马秒杀交易](https://gitee.com/itxinfei/seckill-parent.git)
-
-### 13. 自动化办公
-- 九点钟（敬请期待）
-
-### 14. 短信服务
-- [集信达](https://gitee.com/itxinfei/jixinda.git)
-
-### 15. 物联网监控
-- [亿可控](https://gitee.com/itxinfei/yikekong.git)
-
-### 16. 新闻资讯
-- [黑马头条](https://gitee.com/itxinfei/heima-leadnews.git)
-
-### 17. 虚拟交易
-- [充吧](https://gitee.com/itxinfei/chongba-parent.git)
-
-### 18. 数据统计
-- [智慧学成](https://gitee.com/itxinfei/xc-analysis.git)
-
-### 19. 医疗健康
-- [传智健康](https://gitee.com/itxinfei/health_parent.git)
-
-### 20. 电商系列
-- [淘淘商城](https://gitee.com/itxinfei/taotao-parent.git)
-- [品优购商城](https://gitee.com/itxinfei/pinyougou-parent.git)
-- [宜立方商城](https://gitee.com/itxinfei/e3-parent.git)
-- [乐优商城](https://gitee.com/itxinfei/leyou-parent.git)
-- [畅购商城](https://gitee.com/itxinfei/changgou-parent.git)
-- [青橙商城](https://gitee.com/itxinfei/qingcheng. git)
-
-### 21. 房产系列
-- [好客租房](https://gitee.com/itxinfei/haoke. git)
-- [智维找房](https://gitee.com/itxinfei/houserush.git)
-
-### 22. 权限管理
-- 权限管家（敬请期待）
-
-### 23. 聚合支付
-- [闪聚支付（闪聚宝）](https://gitee.com/itxinfei/shanjupay.git)
-
-### 24. 地图专题
-- 地图专题（敬请期待）
-
-### 25. 股票交易
-- [智牛股](https://gitee.com/itxinfei/bulls-stock.git)
-- [红包雨](https://gitee.com/itxinfei/prize. git)
-
-### 26. 快递物流
-- [神领物流](https://gitee.com/itxinfei/sl-express.git)
-
-### 27. 智慧养老
-- [中州养老](https://gitee.com/itxinfei/zzyl. git)
-
-### 28. 工作流引擎
-- Hiss 流程中心（敬请期待）
-
-### 29. 云岚到家
-- 云岚到家（敬请期待）
-
-### 30. 贸易
-- [SaaS Export](https://gitee.com/itxinfei/export_parent.git)
-
-### 31. 打车
-- [黑马顺风车](https://gitee.com/itxinfei/hitch.git)
-
-### 32. CRM
-- [汇客CRM](https://gitee.com/itxinfei/huike-parent.git)
+| 项目 | 一句话说明 | 代码 | 在线演示 |
+|------|-----------|------|----------|
+| [心飞物流 TMS](https://gitee.com/itxinfei/xfwl) | 四端协同（管理 / 客户 / 快递员 / 司机），寄件到签收结算全链路 | [Gitee](https://gitee.com/itxinfei/xfwl) · [GitHub](https://github.com/itxinfei/xfwl) | [演示](https://itxinfei.github.io/xfwl/) |
+| 心飞仓储 WMS | 多租户仓储执行系统，入库 / 上架 / 拣货 / 交接 / 盘点 / 库存 / PDA | [GitHub](https://github.com/itxinfei/xfwms) | [演示](https://itxinfei.github.io/xfwms/) |
+| [心飞外卖](https://gitee.com/itxinfei/xfwm) | 堂食、外卖、进销存与配送，后台 / 点餐 H5 / 骑手 H5 共用一套后端 | [Gitee](https://gitee.com/itxinfei/xfwm) · [GitHub](https://github.com/itxinfei/xfwm) | [演示](https://itxinfei.github.io/xfwm/) |
+| [心飞餐饮](https://gitee.com/itxinfei/xfcy) | 多租户餐饮 SaaS，运营中心 / 商家管家 / 触屏收银 / 扫码点餐 | [Gitee](https://gitee.com/itxinfei/xfcy) · [GitHub](https://github.com/itxinfei/xfcy) | [演示](https://itxinfei.github.io/xfcy/) |
+| [心飞家政](https://gitee.com/itxinfei/xfjz) | 用户小程序 / 服务 APP / 机构 PC / 运营 PC 四端 O2O | [Gitee](https://gitee.com/itxinfei/xfjz) · [GitHub](https://github.com/itxinfei/xfjz) | [演示](https://itxinfei.github.io/xfjz/) |
+| [心飞到家](https://gitee.com/itxinfei/xfdj) | 上门推拿 O2O，24 小时预约、接单、派单 | [Gitee](https://gitee.com/itxinfei/xfdj) · [GitHub](https://github.com/itxinfei/xfdj) | [演示](https://itxinfei.github.io/xfdj/) |
+| [心飞金融](https://gitee.com/itxinfei/xfjr) | 理财、借贷、风控、存管一体的互联网金融系统 | [Gitee](https://gitee.com/itxinfei/xfjr) · [GitHub](https://github.com/itxinfei/xfjr) | [演示](https://itxinfei.github.io/xfjr/) |
+| [心飞健康](https://gitee.com/itxinfei/xfjk) | 体检中心业务后台，检查项维护到危急值提醒 | [Gitee](https://gitee.com/itxinfei/xfjk) · [GitHub](https://github.com/itxinfei/xfjk) | [演示](https://itxinfei.github.io/xfjk/) |
+| [心飞养老](https://gitee.com/itxinfei/xfyl) | 长者入住到退住的完整业务，院方后台 + 家属端 | [Gitee](https://gitee.com/itxinfei/xfyl) · [GitHub](https://github.com/itxinfei/xfyl) | [演示](https://itxinfei.github.io/xfyl/) |
+| [心飞交友](https://gitee.com/itxinfei/xfjy) | 陌生人社交，卡片匹配 / 圈子 / 短视频 / IM / 会员 / 内容审核 | [Gitee](https://gitee.com/itxinfei/xfjy) · [GitHub](https://github.com/itxinfei/xfjy) | [演示](https://itxinfei.github.io/xfjy/) |
+| [心飞头条](https://gitee.com/itxinfei/xftt) | 微服务 + 大数据资讯平台，三端一体 | [Gitee](https://gitee.com/itxinfei/xftt) · [GitHub](https://github.com/itxinfei/xftt) | [演示](https://itxinfei.github.io/xftt/) |
+| 心飞 IM | IM 加协同办公服务端，消息 / 审批 / 考勤 / 云盘 / 会议 | [GitHub](https://github.com/itxinfei/xfim) | [演示](https://itxinfei.github.io/xfim/) |
+| 心飞呼叫 | 开源 AI 呼叫中心 | [GitHub](https://github.com/itxinfei/xfhj) | [演示](https://itxinfei.github.io/xfhj/) |
+| 心飞通用权限 | Spring Cloud 权限脚手架，网关统一鉴权 + JWT，一套底座挂多个业务系统 | [GitHub](https://github.com/itxinfei/xfqx) | [演示](https://itxinfei.github.io/xfqx/) |
+| [心飞 MD](https://gitee.com/itxinfei/xfmd) | 本地优先的 Markdown 编辑器，落盘纯文本，断网可用 | [Gitee](https://gitee.com/itxinfei/xfmd) · [GitHub](https://github.com/itxinfei/xfmd) | [演示](https://itxinfei.github.io/xfmd/) |
+| [心飞抽奖](https://gitee.com/itxinfei/choujiang) | 跑在会议室投影上的现场抽奖，双窗口、断网可用、结果可复现 | [Gitee](https://gitee.com/itxinfei/choujiang) · [GitHub](https://github.com/itxinfei/xfcj) | [演示](https://itxinfei.github.io/xfcj/) |
 
 ---
 
-## 尚硅谷
+## 学习与工具
 
-### 1. 尚品汇（谷粒商城）
-- [项目链接](https://gitee.com/itxinfei/gmall.git)
+技术学习与工具类的公开仓库，同样可以打开阅读源码。
 
-### 2. 尚课吧（谷粒学院）
-- [项目链接](https://gitee.com/itxinfei/guli_parent.git)
-
-### 3. 尚医通
-- [项目链接](https://gitee.com/itxinfei/yygh-parent.git)
-
-### 4. 尚融宝
-- [项目链接](https://gitee.com/itxinfei/shangrongbao.git)
-
-### 5. 尚筹网
-- [项目链接](https://gitee.com/itxinfei/atcrowdfunding.git)
-
-### 6. 美年旅游
-- [项目链接](https://gitee.com/itxinfei/meinian_parent.git)
-
----
-
-## 尚学堂
-
-### 1. 货币交易
-- [CoinExchange 开源数字货币交易所](https://gitee.com/itxinfei/coin-exchange.git)
+| 项目 | 说明 | 代码 |
+|------|------|------|
+| [心飞淘淘](https://gitee.com/itxinfei/taotao-parent) | 电商入门项目，商品、搜索、购物车、订单全流程 | [Gitee](https://gitee.com/itxinfei/taotao-parent) |
+| [品优购](https://gitee.com/itxinfei/pinyougou-parent) | 电商全栈项目，商家后台 + 门户 + 搜索 | [Gitee](https://gitee.com/itxinfei/pinyougou-parent) |
+| [谷粒商城](https://gitee.com/itxinfei/gmall) | 微服务电商，商品、购物车、订单、秒杀、分布式事务 | [Gitee](https://gitee.com/itxinfei/gmall) |
+| [闪聚支付](https://gitee.com/itxinfei/shanjupay) | 聚合支付平台，微信、支付宝、银联多通道接入 | [Gitee](https://gitee.com/itxinfei/shanjupay) |
+| [Linux 云计算 + 运维开发](https://gitee.com/itxinfei/Mylinux) | Linux、Shell、Docker、K8s 运维学习笔记与实战 | [Gitee](https://gitee.com/itxinfei/Mylinux) |
+| [产品经理全链路 AI 工作流](https://github.com/itxinfei/pm-ai-skill) | 用 AI 串起需求、分析、PRD、评审的产品工作流 | [Gitee](https://gitee.com/itxinfei/pm-ai-skill) · [GitHub](https://github.com/itxinfei/pm-ai-skill) |
 
 ---
 
 ## 项目统计
 
-| 机构 | 项目数 | 说明 |
+| 分类 | 项目数 | 说明 |
 |------|--------|------|
-| 黑马程序员 | 32+ | 覆盖多个业务领域的企业级项目 |
-| 尚硅谷 | 6 | 电商、教育、医疗等领域 |
-| 尚学堂 | 1 | 数字货币交易相关 |
-| **总计** | **40+** | 持续更新中...  |
-
----
-
-## 📖 使用建议
-
-1. **按机构查找** - 根据培训机构分类快速定位项目
-2. **按领域查找** - 找到感兴趣的业务领域学习相应技术栈
-3. **循序渐进** - 建议从简单项目开始，逐步深入学习
-4. **实战演练** - 克隆项目并在本地运行，理解架构设计
-
----
-
-## 📝 更新说明
-
-- 最后更新时间：2025-12-18
-- 欢迎提交 Pull Request 补充更多项目
-- 如有问题或建议，请提交 Issue
+| 心飞系列 | 16 | 物流、仓储、餐饮、家政、金融、健康、养老、社交、资讯、IM、工具 |
+| 学习与工具 | 6 | 电商、支付、运维、产品工作流 |
+| **合计** | **22** | 链接均已核验可访问 |
 
 ---
 
 <div align="center">
 
-⭐ 如果对你有帮助，请给个Star！
+如果这些项目对你有帮助，欢迎 Star。
 
 </div>
