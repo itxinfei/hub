@@ -6,7 +6,7 @@
 
 **网页版导航：<https://itxinfei.github.io/hub/>**（支持按名称 / 技术栈 / 业务搜索，维护与归档分类筛选）
 
-**官网与演示地址清单：<https://itxinfei.github.io/hub/sites.html>**（16 个官网 + 26 个演示入口，双平台链接，逐条实测）
+**官网与演示地址清单：<https://itxinfei.github.io/hub/sites.html>**（16 个官网 + 29 个演示入口，双平台链接，逐条实测）
 
 <a href="#在维护的项目">在维护的项目</a> •
 <a href="#归档的学习仓库">归档的学习仓库</a> •
@@ -28,7 +28,7 @@
 | [心飞仓储 WMS](https://github.com/itxinfei/xfwms) | 多租户仓储执行，入库 / 上架 / 拣货 / 交接 / 盘点 / 库存 / PDA | Java | [GitHub](https://itxinfei.github.io/xfwms/) · [Cloudflare](https://itxinfei-xfwms.pages.dev/xfwms/) |
 | [心飞外卖](https://github.com/itxinfei/xfwm) | 堂食、外卖、进销存与配送，后台 / 点餐 H5 / 骑手 H5 共用一套后端 | Java | [GitHub](https://itxinfei.github.io/xfwm/) · [Cloudflare](https://itxinfei-xfwm.pages.dev/xfwm/) |
 | [心飞餐饮](https://github.com/itxinfei/xfcy) | 多租户餐饮 SaaS，运营中心 / 商家管家 / 触屏收银 / 扫码点餐 | Vue | [GitHub](https://itxinfei.github.io/xfcy/) · [Cloudflare](https://itxinfei-xfcy.pages.dev/xfcy/) |
-| [心飞家政](https://github.com/itxinfei/xfjz) | 用户小程序 / 服务 APP / 机构 PC / 运营 PC 四端 O2O | Java | [GitHub](https://itxinfei.github.io/xfjz/) · [Cloudflare](https://itxinfei-xfjz.pages.dev/xfjz/) |
+| [心飞家政](https://github.com/itxinfei/xfjz) | 用户小程序 / 服务 APP / 机构 PC / 运营 PC 四端 O2O | Java | [GitHub](https://itxinfei.github.io/xfjz/) · [Cloudflare](https://itxinfei-xfjz.pages.dev/xfjz/) · [后台演示](https://itxinfei-xfjz.pages.dev/demo/admin/) · [用户端](https://itxinfei-xfjz.pages.dev/demo/user/) · [服务人员端](https://itxinfei-xfjz.pages.dev/demo/staff/) |
 | [心飞到家](https://github.com/itxinfei/xfdj) | 上门推拿 O2O，24 小时预约、接单、派单 | Java | [GitHub](https://itxinfei.github.io/xfdj/) · [Cloudflare](https://itxinfei-xfdj.pages.dev/xfdj/) |
 | [心飞金融](https://github.com/itxinfei/xfjr) | 理财、借贷、风控、存管一体的互联网金融系统 | Java | [GitHub](https://itxinfei.github.io/xfjr/) · [Cloudflare](https://itxinfei-xfjr.pages.dev/xfjr/) |
 | [心飞健康](https://github.com/itxinfei/xfjk) | 体检中心业务后台，检查项维护到危急值提醒 | Java | [GitHub](https://itxinfei.github.io/xfjk/) · [Cloudflare](https://itxinfei-xfjk.pages.dev/xfjk/) |
@@ -93,7 +93,7 @@
 | 在维护的项目 | 20 | 2026 年内有推送 |
 | 归档的学习仓库 | 30 | 2025 年及以前 |
 | **仓库合计** | **50** | 不含本导航仓库 hub 与个人主页仓库 itxinfei |
-| 在线演示 | 52 个地址 | 12 个项目已建演示（26 端 × 2 平台 = 52 个），全部实测可访问 |
+| 在线演示 | 58 个地址 | 13 个项目已建演示（29 端 × 2 平台 = 58 个），全部实测可访问 |
 
 ---
 

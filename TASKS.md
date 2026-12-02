@@ -1,9 +1,9 @@
 # 心飞系列官网与演示站点任务认领
 
-> 更新时间：2026-12-02 22:00（UTC+8）　认领人示例：xfdj / xfcj
+> 更新时间：2026-12-02 22:30（UTC+8）　认领人示例：xfdj / xfcj
 > 规则：先 curl 测线上，200 且标题为 demo title 才是真入口（含「演示环境 · 心飞软件」水印才完整）；别人做完的项目直接补文档不重建。
 
-## 已完成（12 项目 26 端 52 URL，东西都建好了，hub 已收录）
+## 已完成（13 项目 29 端 58 URL，东西都建好了，hub 已收录）
 
 | 项目 | 已建端 | CF 路径特征 | 备注 |
 |---|---|---|---|
@@ -19,13 +19,13 @@
 | xfqx | 1 端（admin） | 无前缀 `/demo/` | |
 | xfim | 3 端（admin / app / desktop） | 无前缀 `/demo/` | |
 | xfwm | 3 端（admin / app / miniapp） | 无前缀 `/demo/` | |
+| xfjz | 3 端（admin / user / staff） | 无前缀 `/demo/` | CF 无 `_redirects`，demo 入口不带项目前缀 |
 
-## 待建（3 项目 10 端）
+## 待建（2 项目 7 端）
 
 | 项目 | 待建端 | 认领人 | 前端工程（实测） |
 |---|---|---|---|
 | xfcy | admin / cashier / manager / miniapp（4 端） | 待认领 | `xfcy-ui/next/apps` 四端（operator / manager / cashier / microapp） |
-| xfjz | admin / user / staff（3 端） | 待认领 | `xfjz-admin-vue3`、`xfjz-app-uniapp`、`xfjz-app-user` |
 | xftt | admin / app / wemedia（3 端） | 待认领 | `xftt-portal` 三端 + `xftt-web` 三端 |
 
 ## 待建（1 端，xfwms PDA）
