@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心飞系列 · 项目导航</title>
+<meta name="description" content="心飞为你飞在 GitHub 上的 51 个开源项目导航：20 个在维护，31 个学习归档，多数带 GitHub Pages 与 Cloudflare Pages 双平台在线演示。">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f7f9;
+    --bg-card: #ffffff;
+    --border: #e6e8eb;
+    --border-strong: #d3d7dd;
+    --text: #14181f;
+    --text-body: #3d4650;
+    --text-muted: #78818e;
+    --brand: #1f4ed8;
+    --brand-soft: #edf1fd;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 12px;
+
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-md: 14px;
+    --text-lg: 16px;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+    --shadow-hover: 0 1px 2px rgba(20, 24, 31, 0.04), 0 6px 16px rgba(20, 24, 31, 0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216;
+      --bg-soft: #171b21;
+      --bg-card: #14181f;
+      --border: #262c35;
+      --border-strong: #333b46;
+      --text: #f2f4f7;
+      --text-body: #c3cad4;
+      --text-muted: #8b949f;
+      --brand: #7f9cf5;
+      --brand-soft: #1b2333;
+      --shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-body);
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 var(--space-5);
+  }
+
+  /* header */
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    flex-wrap: wrap;
+  }
+
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .brand-glyph {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-md);
+    background: var(--brand);
+    color: #ffffff;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-name {
+    font-size: var(--text-md);
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+
+  .top-links a {
+    transition: color 150ms ease;
+  }
+
+  .top-links a:hover { color: var(--text); }
+
+  /* intro */
+  .intro {
+    padding: var(--space-7) 0 var(--space-6);
+  }
+
+  .intro h1 {
+    margin: 0 0 var(--space-3);
+    font-size: clamp(26px, 3.2vw, 38px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .intro p {
+    margin: 0;
+    max-width: 720px;
+    font-size: var(--text-lg);
+    color: var(--text-body);
+  }
+
+  .stats {
+    display: flex;
+    gap: var(--space-7);
+    margin-top: var(--space-6);
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    min-width: 96px;
+  }
+
+  .stat-value {
+    display: block;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-label {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  /* toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    margin-top: var(--space-5);
+  }
+
+  .toolbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .tabs {
+    display: flex;
+    gap: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .tab {
+    position: relative;
+    padding: var(--space-3) 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: var(--text-sm);
+    transition: color 150ms ease;
+  }
+
+  .tab:hover { color: var(--text); }
+
+  .tab[aria-selected="true"] {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--brand);
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1 1 240px;
+    max-width: 320px;
+    min-width: 0;
+  }
+
+  .search-box svg {
+    position: absolute;
+    left: var(--space-3);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 var(--space-3) 0 34px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-sm);
+    transition: border-color 150ms ease;
+  }
+
+  .search-input::placeholder { color: var(--text-muted); }
+
+  .search-input:focus {
+    border-color: var(--brand);
+    outline: none;
+  }
+
+  /* sections */
+  main { padding-bottom: var(--space-8); }
+
+  .section {
+    padding-top: var(--space-7);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .section-note {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    min-width: 0;
+    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  }
+
+  .card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: var(--text-md);
+    font-weight: 600;
+    line-height: 1.4;
+    min-width: 0;
+  }
+
+  .card-title a {
+    color: var(--text);
+    transition: color 150ms ease;
+  }
+
+  .card-title a:hover { color: var(--brand); }
+
+  .card-head-text { min-width: 0; }
+
+  .card-repo {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tag {
+    flex: none;
+    padding: 1px var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+  }
+
+  .card-desc {
+    margin: 0;
+    color: var(--text-body);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    flex: 1 1 auto;
+  }
+
+  .card-links {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .demo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-xs);
+    color: var(--text-body);
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  .demo-link:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-soft);
+    color: var(--text);
+  }
+
+  .demo-link svg {
+    width: 11px;
+    height: 11px;
+    opacity: 0.7;
+  }
+
+  .demo-link.primary {
+    border-color: transparent;
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+
+  .demo-link.primary:hover {
+    border-color: transparent;
+    background: var(--brand-soft);
+  }
+
+  .no-demo {
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  /* archive list */
+  .archive-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    border-top: 1px solid var(--border);
+  }
+
+  .archive-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+  }
+
+  .archive-name {
+    flex: none;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text);
+    max-width: 152px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 150ms ease;
+  }
+
+  .archive-name:hover { color: var(--brand); }
+
+  .archive-desc {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .archive-date {
+    flex: none;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+  }
+
+  /* states */
+  .empty {
+    display: none;
+    padding: var(--space-7) 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .empty code {
+    font-family: var(--font-mono);
+    color: var(--text);
+    background: var(--bg-soft);
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* footer */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: var(--space-6) 0 var(--space-7);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 720px) {
+    .archive-list { grid-template-columns: 1fr; }
+    .stats { gap: var(--space-6); }
+    .intro { padding: var(--space-6) 0 var(--space-5); }
+    .toolbar-inner { padding-bottom: var(--space-2); }
+    .search-box { max-width: none; flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand-mark">
+      <span class="brand-glyph" aria-hidden="true">心</span>
+      <span class="brand-name">心飞系列 · 项目导航</span>
+    </div>
+    <nav class="top-links" aria-label="站点导航">
+      <a href="https://github.com/itxinfei" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://gitee.com/itxinfei" target="_blank" rel="noopener">Gitee</a>
+      <a href="https://github.com/itxinfei/hub" target="_blank" rel="noopener">本仓库</a>
+      <a href="https://github.com/itxinfei/itxinfei" target="_blank" rel="noopener">作者主页</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="intro">
+    <h1>51 个开源项目，20 个还在维护</h1>
+    <p>把行业业务做成能跑通全链路的开源系统：Java 后端以 Spring Boot 4 + Spring Cloud 为主，前端 Vue 3 + TypeScript，多数项目带可点开就用的在线演示。</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-value" id="stat-total">51</span>
+        <span class="stat-label">仓库总数</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-active">20</span>
+        <span class="stat-label">在维护</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-demo">34</span>
+        <span class="stat-label">演示地址</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">2</span>
+        <span class="stat-label">部署平台</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <div class="tabs" role="tablist" aria-label="项目分类">
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">全部</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="active">在维护</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="archive">归档</button>
+    </div>
+    <div class="search-box">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg>
+      <input class="search-input" id="search" type="search" placeholder="搜索项目名、技术栈或业务" aria-label="搜索项目" autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="section" id="section-active" data-section="active">
+    <div class="section-head">
+      <h2 class="section-title">在维护的项目</h2>
+      <span class="section-note">2026 年内有提交 · <span id="count-active">20</span> 个</span>
+    </div>
+    <div class="grid" id="grid-active"></div>
+  </section>
+
+  <section class="section" id="section-archive" data-section="archive">
+    <div class="section-head">
+      <h2 class="section-title">归档的学习仓库</h2>
+      <span class="section-note">课程整理与练习代码，保留可读，不再更新 · <span id="count-archive">31</span> 个</span>
+    </div>
+    <div class="archive-list" id="list-archive"></div>
+  </section>
+
+  <p class="empty" id="empty">没有匹配的项目，换个关键词试试，比如 <code>物流</code> 或 <code>Vue</code>。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>数据核对：2026-12-02，口径为 GitHub API 与仓库推送时间。演示地址双平台内容一致：GitHub Pages 海外更稳，Cloudflare Pages 国内更快。</span>
+    <span>作者：心飞为你飞</span>
+  </div>
+</footer>
+
+<script>
+  var ACTIVE = [
+    { repo: "xfwl", title: "心飞物流 TMS", lang: "Java", desc: "四端协同的管理、客户、快递员、司机全链路系统，寄件到签收结算一条线跑完。", gh: "https://itxinfei.github.io/xfwl/", cf: "https://itxinfei-xfwl.pages.dev/xfwl/" },
+    { repo: "xfwms", title: "心飞仓储 WMS", lang: "Java", desc: "多租户仓储执行系统，覆盖入库、上架、拣货、交接、盘点、库存与 PDA 作业。", gh: "https://itxinfei.github.io/xfwms/", cf: "https://itxinfei-xfwms.pages.dev/xfwms/" },
+    { repo: "xfwm", title: "心飞外卖", lang: "Java", desc: "堂食、外卖、进销存与配送一体，后台、点餐 H5、骑手 H5 共用一套后端。", gh: "https://itxinfei.github.io/xfwm/", cf: "https://itxinfei-xfwm.pages.dev/xfwm/" },
+    { repo: "xfcy", title: "心飞餐饮", lang: "Vue", desc: "多租户餐饮 SaaS，运营中心、商家管家、触屏收银、扫码点餐四套终端。", gh: "https://itxinfei.github.io/xfcy/", cf: "https://itxinfei-xfcy.pages.dev/xfcy/" },
+    { repo: "xfjz", title: "心飞家政", lang: "Java", desc: "O2O 家政四端：用户小程序、服务 APP、机构 PC、运营 PC，下单到履约闭环。", gh: "https://itxinfei.github.io/xfjz/", cf: "https://itxinfei-xfjz.pages.dev/xfjz/" },
+    { repo: "xfdj", title: "心飞到家", lang: "Java", desc: "上门推拿 O2O，24 小时预约、接单、派单与服务跟踪。", gh: "https://itxinfei.github.io/xfdj/", cf: "https://itxinfei-xfdj.pages.dev/xfdj/" },
+    { repo: "xfjr", title: "心飞金融", lang: "Java", desc: "理财、借贷、风控、存管一体的互联网金融系统，测试模式不接真实资金。", gh: "https://itxinfei.github.io/xfjr/", cf: "https://itxinfei-xfjr.pages.dev/xfjr/" },
+    { repo: "xfjk", title: "心飞健康", lang: "Java", desc: "体检中心业务后台，从检查项维护到危急值提醒全流程。", gh: "https://itxinfei.github.io/xfjk/", cf: "https://itxinfei-xfjk.pages.dev/xfjk/" },
+    { repo: "xfyl", title: "心飞养老", lang: "Java", desc: "长者入住到退住的完整业务，院方后台加家属端联动。", gh: "https://itxinfei.github.io/xfyl/", cf: "https://itxinfei-xfyl.pages.dev/xfyl/" },
+    { repo: "xfjy", title: "心飞交友", lang: "Vue", desc: "陌生人社交，卡片匹配、圈子、短视频、IM、会员与内容审核。", gh: "https://itxinfei.github.io/xfjy/", cf: "https://itxinfei-xfjy.pages.dev/xfjy/" },
+    { repo: "xftt", title: "心飞头条", lang: "Java", desc: "微服务加大数据的资讯平台，三端一体，数据采集到推荐分发。", gh: "https://itxinfei.github.io/xftt/", cf: "https://itxinfei-xftt.pages.dev/xftt/" },
+    { repo: "xfim", title: "心飞 IM", lang: "Java", desc: "IM 加协同办公服务端，消息、审批、考勤、云盘、会议一套底座。", gh: "https://itxinfei.github.io/xfim/", cf: "https://itxinfei-xfim.pages.dev/xfim/" },
+    { repo: "xfhj", title: "心飞呼叫", lang: "Java", desc: "开源 AI 呼叫中心，话务、座席、质检与智能外呼。", gh: "https://itxinfei.github.io/xfhj/", cf: "https://itxinfei-xfhj.pages.dev/xfhj/" },
+    { repo: "xfqx", title: "心飞通用权限", lang: "Vue", desc: "Spring Cloud 权限脚手架，网关统一鉴权加 JWT，一套底座挂多个业务系统。", gh: "https://itxinfei.github.io/xfqx/", cf: "https://itxinfei-xfqx.pages.dev/xfqx/" },
+    { repo: "xfmd", title: "心飞 MD", lang: "JavaScript", desc: "本地优先的 Markdown 编辑器，落盘纯文本，断网可用，不依赖云端。", gh: "https://itxinfei.github.io/xfmd/", cf: "https://itxinfei-xfmd.pages.dev/xfmd/" },
+    { repo: "xfcj", title: "心飞抽奖", lang: "Python", desc: "跑在会议室投影上的现场抽奖，双窗口、断网可用、结果可复现。", gh: "https://itxinfei.github.io/xfcj/", cf: "https://itxinfei-xfcj.pages.dev/xfcj/" },
+    { repo: "pm-ai-skill", title: "产品经理全链路 AI 工作流", lang: "JavaScript", desc: "76 个产品经理能力模块，从需求发现、方案设计到自我迭代。", gh: "https://itxinfei.github.io/pm-ai-skill/", cf: "" },
+    { repo: "jpower", title: "JPower", lang: "Java", desc: "微服务快速开发平台，Spring Boot 4 维护线，开箱即用的权限与代码生成。", gh: "https://itxinfei.github.io/jpower/", cf: "" },
+    { repo: "taotao-parent", title: "心飞淘淘", lang: "Java", desc: "淘淘商城，商品、搜索、购物车、订单全流程练习项目。", gh: "", cf: "" },
+    { repo: "pinyougou-parent", title: "心飞优购", lang: "JavaScript", desc: "品优购，商家后台加门户加搜索的电商练习项目。", gh: "", cf: "" }
+  ];
+
+  var ARCHIVE = [
+    { repo: "shanjupay", title: "闪聚支付", desc: "聚合支付平台，微信、支付宝、银联多通道", date: "2025-12-23" },
+    { repo: "gmall", title: "谷粒商城", desc: "微服务电商，商品、购物车、订单、秒杀", date: "2025-12-23" },
+    { repo: "xuecheng-parent", title: "学成在线", desc: "在线教育平台", date: "2025-05-18" },
+    { repo: "jixinda", title: "集信达", desc: "短信服务平台", date: "2025-05-16" },
+    { repo: "yikekong", title: "亿可控", desc: "物联网设备监控", date: "2025-05-16" },
+    { repo: "huike-parent", title: "汇客 CRM", desc: "客户关系管理", date: "2024-08-04" },
+    { repo: "hm-dianping", title: "黑马点评", desc: "Redis 实战项目", date: "2024-03-15" },
+    { repo: "hitch", title: "黑马顺风车", desc: "顺风车出行平台", date: "2023-09-19" },
+    { repo: "yygh-parent", title: "尚医通", desc: "预约挂号平台", date: "2023-04-03" },
+    { repo: "atcrowdfunding", title: "尚筹网", desc: "众筹平台", date: "2023-04-03" },
+    { repo: "e3-parent", title: "宜立方商城", desc: "电商平台", date: "2023-04-03" },
+    { repo: "qingcheng", title: "青橙商城", desc: "电商平台", date: "2023-04-03" },
+    { repo: "online-taxi-parent", title: "网约车 OnlineTaxi", desc: "网约车服务拆分项目", date: "2023-04-03" },
+    { repo: "heima-mm", title: "黑马面面", desc: "面试题库项目", date: "2023-04-03" },
+    { repo: "chongba-parent", title: "充吧", desc: "虚拟充值交易", date: "2023-04-03" },
+    { repo: "itcast_p2p", title: "P2P 金融", desc: "网络借贷平台", date: "2023-04-03" },
+    { repo: "shangrongbao", title: "尚融宝", desc: "金融理财平台", date: "2023-04-03" },
+    { repo: "coin-exchange", title: "数字货币交易所", desc: "CoinExchange 交易所课程项目", date: "2023-04-03" },
+    { repo: "guli_parent", title: "谷粒学院", desc: "在线教育平台", date: "2023-04-03" },
+    { repo: "ihrm_parent", title: "SaaS-IHRM", desc: "人力资源管理", date: "2023-04-03" },
+    { repo: "tensquare-parent", title: "十次方", desc: "社交平台", date: "2023-04-03" },
+    { repo: "changgou-parent", title: "畅购商城", desc: "B2C 电商平台", date: "2023-04-03" },
+    { repo: "carkeeper", title: "carkeeper", desc: "汽车后市场项目", date: "2023-04-03" },
+    { repo: "cold", title: "冰眼冷链", desc: "冷链物流平台", date: "2023-04-03" },
+    { repo: "leyou-parent", title: "乐优商城", desc: "电商平台", date: "2023-04-03" },
+    { repo: "meinian_parent", title: "美年旅游", desc: "旅游平台", date: "2023-04-03" },
+    { repo: "lkd_parent", title: "立可得", desc: "智能货柜", date: "2023-04-03" },
+    { repo: "haoke", title: "好客租房", desc: "租房平台", date: "2023-04-03" },
+    { repo: "bulls-stock", title: "智牛股", desc: "股票交易", date: "2023-04-03" },
+    { repo: "spring-boot", title: "Spring Boot 学习代码", desc: "黑马 Spring Boot 教程练习", date: "2022-03-25" },
+    { repo: "lemon", title: "lemon", desc: "基于 FreeSWITCH 的开源呼叫中心", date: "2022-03-17" }
+  ];
+
+  var REPO_BASE = "https://github.com/itxinfei/";
+  var iconLink = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3L5.5 10.5" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function cardHtml(p) {
+    var links = "";
+    if (p.gh) links += '<a class="demo-link primary" href="' + p.gh + '" target="_blank" rel="noopener">GitHub Pages' + iconLink + '</a>';
+    if (p.cf) links += '<a class="demo-link" href="' + p.cf + '" target="_blank" rel="noopener">Cloudflare' + iconLink + '</a>';
+    if (!links) links = '<span class="no-demo">暂无在线演示</span>';
+    return '<article class="card" data-key="' + esc([p.title, p.repo, p.desc, p.lang].join(" ").toLowerCase()) + '">' +
+      '<div class="card-head"><div class="card-head-text"><h3 class="card-title"><a href="' + REPO_BASE + p.repo + '" target="_blank" rel="noopener">' + esc(p.title) + '</a></h3>' +
+      '<span class="card-repo">' + esc(p.repo) + '</span></div>' +
+      '<span class="tag">' + esc(p.lang) + '</span></div>' +
+      '<p class="card-desc">' + esc(p.desc) + '</p>' +
+      '<div class="card-links">' + links + '</div></article>';
+  }
+
+  function rowHtml(p) {
+    return '<div class="archive-row" data-key="' + esc([p.title, p.repo, p.desc].join(" ").toLowerCase()) + '">' +
+      '<a class="archive-name" href="' + REPO_BASE + p.repo + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
+      '<span class="archive-desc">' + esc(p.desc) + '</span>' +
+      '<span class="archive-date">' + esc(p.date) + '</span></div>';
+  }
+
+  document.getElementById("grid-active").innerHTML = ACTIVE.map(cardHtml).join("");
+  document.getElementById("list-archive").innerHTML = ARCHIVE.map(rowHtml).join("");
+
+  var state = { filter: "all", q: "" };
+  var secActive = document.getElementById("section-active");
+  var secArchive = document.getElementById("section-archive");
+  var empty = document.getElementById("empty");
+
+  function apply() {
+    var q = state.q.trim().toLowerCase();
+    var matches = function (el) { return !q || el.getAttribute("data-key").indexOf(q) !== -1; };
+
+    var cards = document.querySelectorAll("#grid-active .card");
+    var rows = document.querySelectorAll("#list-archive .archive-row");
+    var nA = 0, nR = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var ok = matches(cards[i]);
+      cards[i].style.display = ok ? "" : "none";
+      if (ok) nA++;
+    }
+    for (var j = 0; j < rows.length; j++) {
+      var ok2 = matches(rows[j]);
+      rows[j].style.display = ok2 ? "" : "none";
+      if (ok2) nR++;
+    }
+
+    var showActive = state.filter !== "archive";
+    var showArchive = state.filter !== "active";
+    secActive.style.display = showActive ? "" : "none";
+    secArchive.style.display = showArchive ? "" : "none";
+    document.getElementById("count-active").textContent = nA;
+    document.getElementById("count-archive").textContent = nR;
+
+    var visible = (showActive && nA > 0) || (showArchive && nR > 0);
+    empty.style.display = visible ? "none" : "block";
+  }
+
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(function (t) { t.setAttribute("aria-selected", "false"); });
+      tab.setAttribute("aria-selected", "true");
+      state.filter = tab.getAttribute("data-filter");
+      apply();
+    });
+  });
+
+  var input = document.getElementById("search");
+  input.addEventListener("input", function () {
+    state.q = input.value;
+    apply();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== input) {
+      e.preventDefault();
+      input.focus();
+    }
+    if (e.key === "Escape" && document.activeElement === input) {
+      input.value = "";
+      state.q = "";
+      apply();
+      input.blur();
+    }
+  });
+
+  document.getElementById("stat-total").textContent = ACTIVE.length + ARCHIVE.length;
+  document.getElementById("stat-active").textContent = ACTIVE.length;
+  document.getElementById("stat-demo").textContent = ACTIVE.reduce(function (sum, p) {
+    return sum + (p.gh ? 1 : 0) + (p.cf ? 1 : 0);
+  }, 0);
+</script>
+</body>
+</html>
