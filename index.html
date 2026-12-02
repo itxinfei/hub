@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>心飞系列 · 项目导航</title>
 <meta name="description" content="心飞为你飞在 GitHub 上的 50 个开源项目导航：20 个在维护，30 个学习归档，多数带 GitHub Pages 与 Cloudflare Pages 双平台在线演示。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4ed8'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3E%E5%BF%83%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #ffffff;
@@ -17,6 +18,7 @@
     --text-muted: #78818e;
     --brand: #1f4ed8;
     --brand-soft: #edf1fd;
+    --on-brand: #ffffff;
 
     --space-1: 4px;
     --space-2: 8px;
@@ -29,7 +31,7 @@
 
     --radius-sm: 4px;
     --radius-md: 6px;
-    --radius-lg: 12px;
+    --radius-lg: 14px;
 
     --text-xs: 12px;
     --text-sm: 13px;
@@ -53,6 +55,7 @@
       --text-muted: #8b949f;
       --brand: #7f9cf5;
       --brand-soft: #1b2333;
+      --on-brand: #0f1216;
       --shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.35);
     }
   }
@@ -97,7 +100,8 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    padding: var(--space-4) 0;
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
     flex-wrap: wrap;
   }
 
@@ -113,7 +117,7 @@
     height: 28px;
     border-radius: var(--radius-md);
     background: var(--brand);
-    color: #ffffff;
+    color: var(--on-brand);
     font-size: var(--text-sm);
     font-weight: 600;
     display: flex;
@@ -370,13 +374,12 @@
   .card-head-text { min-width: 0; }
 
   .card-repo {
-    display: block;
-    margin-top: 2px;
+    display: inline-block;
+    margin-left: var(--space-2);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
+    font-weight: 400;
     color: var(--text-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
@@ -436,14 +439,14 @@
   .demo-link.primary {
     border-color: var(--brand);
     background: var(--brand);
-    color: #ffffff;
+    color: var(--on-brand);
     font-weight: 600;
   }
 
   .demo-link.primary:hover {
     border-color: var(--brand);
     background: var(--brand);
-    color: #ffffff;
+    color: var(--on-brand);
     opacity: 0.9;
   }
 
@@ -523,6 +526,33 @@
     border-radius: var(--radius-sm);
   }
 
+  .to-top {
+    position: fixed;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    width: 36px;
+    height: 36px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    color: var(--text-body);
+    cursor: pointer;
+    z-index: 20;
+  }
+
+  .to-top.show { display: inline-flex; }
+
+  .to-top:hover { border-color: var(--brand); color: var(--brand); }
+
+  .to-top svg { width: 16px; height: 16px; }
+
+  .footer-link { color: var(--text-body); }
+
+  .footer-link:hover { color: var(--brand); }
+
   /* footer */
   .site-footer {
     border-top: 1px solid var(--border);
@@ -588,7 +618,7 @@
       </div>
       <div class="stat">
         <span class="stat-value" id="stat-demo">34</span>
-        <span class="stat-label">在线地址</span>
+        <span class="stat-label">官网地址</span>
       </div>
       <div class="stat">
         <span class="stat-value">2</span>
@@ -607,7 +637,7 @@
     </div>
     <div class="search-box">
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg>
-      <input class="search-input" id="search" type="search" placeholder="搜索项目名、技术栈或业务" aria-label="搜索项目" autocomplete="off">
+      <input class="search-input" id="search" type="search" placeholder="搜索项目名、技术栈或业务（按 / 聚焦）" aria-label="搜索项目" autocomplete="off">
     </div>
   </div>
 </div>
@@ -634,10 +664,14 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>数据核对：2026-12-02，口径为 GitHub API 与仓库推送时间。在线地址双平台内容一致：GitHub Pages 海外更稳，Cloudflare Pages 国内更快。</span>
+    <span>数据核对：2026-12-02，口径为 GitHub API 与仓库推送时间。在线地址双平台内容一致：GitHub Pages 海外更稳，Cloudflare Pages 国内更快。<a class="footer-link" href="sites.html">查看全部官网与演示地址</a></span>
     <span>作者：心飞为你飞</span>
   </div>
 </footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke="currentColor" stroke-width="1.5"/></svg>
+</button>
 
 <script>
   var ACTIVE = [
@@ -709,8 +743,7 @@
     if (p.gh) links += '<a class="demo-link" href="' + p.gh + '" target="_blank" rel="noopener">GitHub' + iconLink + '</a>';
     if (!links) links = '<span class="no-demo">暂无在线演示</span>';
     return '<article class="card" data-key="' + esc([p.title, p.repo, p.desc, p.lang].join(" ").toLowerCase()) + '">' +
-      '<div class="card-head"><div class="card-head-text"><h3 class="card-title"><a href="' + REPO_BASE + p.repo + '" target="_blank" rel="noopener">' + esc(p.title) + '</a></h3>' +
-      '<span class="card-repo">' + esc(p.repo) + '</span></div>' +
+      '<div class="card-head"><div class="card-head-text"><h3 class="card-title"><a href="' + REPO_BASE + p.repo + '" target="_blank" rel="noopener">' + esc(p.title) + '</a><span class="card-repo">' + esc(p.repo) + '</span></h3></div>' +
       '<span class="tag">' + esc(p.lang) + '</span></div>' +
       '<p class="card-desc">' + esc(p.desc) + '</p>' +
       '<div class="card-links">' + links + '</div></article>';
@@ -793,6 +826,14 @@
   document.getElementById("stat-demo").textContent = ACTIVE.reduce(function (sum, p) {
     return sum + (p.gh ? 1 : 0) + (p.cf ? 1 : 0);
   }, 0);
+
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function () {
+    if (window.scrollY > 600) { toTop.classList.add("show"); } else { toTop.classList.remove("show"); }
+  }, { passive: true });
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 </script>
 </body>
 </html>
