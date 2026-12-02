@@ -157,6 +157,7 @@
     letter-spacing: -0.02em;
     font-weight: 600;
     color: var(--text);
+    text-wrap: balance;
   }
 
   .intro p {
@@ -524,7 +525,12 @@
 
   @media (max-width: 720px) {
     .archive-list { grid-template-columns: 1fr; }
-    .stats { gap: var(--space-6); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4) var(--space-5);
+    }
+    .top-links { gap: var(--space-4); }
     .intro { padding: var(--space-6) 0 var(--space-5); }
     .toolbar-inner { padding-bottom: var(--space-2); }
     .search-box { max-width: none; flex-basis: 100%; }
