@@ -642,7 +642,10 @@
   window.addEventListener('scroll', function () {
     if (window.scrollY > 600) { top.classList.add('show'); } else { top.classList.remove('show'); }
   }, { passive: true });
-  top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.to-top')) return;
+    setTimeout(function () { window.scrollTo(0, 0); }, 0);
+  });
 })();
 </script>
 

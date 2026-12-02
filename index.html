@@ -62,7 +62,7 @@
 
   * { box-sizing: border-box; }
 
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
   body {
     margin: 0;
@@ -831,8 +831,9 @@
   window.addEventListener("scroll", function () {
     if (window.scrollY > 600) { toTop.classList.add("show"); } else { toTop.classList.remove("show"); }
   }, { passive: true });
-  toTop.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".to-top")) return;
+    setTimeout(function () { window.scrollTo(0, 0); }, 0);
   });
 </script>
 </body>
