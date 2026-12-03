@@ -320,7 +320,7 @@
     border: 1px solid var(--border);
   }
 
-  .site-footer { border-top: 1px solid var(--border); margin-top: var(--space-8); padding: var(--space-5) 0 var(--space-6); }
+  .site-footer { border-top: 1px solid var(--border); margin-top: var(--space-8); padding: var(--space-5) 0 calc(var(--space-7) + var(--space-5)); }
 
   .footer-inner { display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--text-xs); color: var(--text-muted); flex-wrap: wrap; }
 
@@ -389,6 +389,7 @@
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
     .grid { grid-template-columns: 1fr; }
     .section { padding-top: var(--space-6); }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
   }
 </style>
 </head>

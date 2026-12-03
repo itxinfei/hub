@@ -563,7 +563,7 @@
   /* footer */
   .site-footer {
     border-top: 1px solid var(--border);
-    padding: var(--space-6) 0 var(--space-7);
+    padding: var(--space-6) 0 calc(var(--space-7) + var(--space-5));
     font-size: var(--text-xs);
     color: var(--text-muted);
   }
@@ -588,6 +588,11 @@
     .intro h1 { font-size: 25px; letter-spacing: -0.01em; }
     .toolbar-inner { padding-bottom: var(--space-2); }
     .search-box { max-width: none; flex-basis: 100%; }
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
   }
 </style>
 </head>
