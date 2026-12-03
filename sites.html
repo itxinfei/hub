@@ -813,7 +813,7 @@
     <ol class="list-plain">
       <li><strong>部分项目的 Cloudflare 演示地址不带项目前缀。</strong>心飞到家、心飞抽奖、心飞金融、心飞交友、心飞健康、心飞养老、心飞通用权限、心飞淘淘的正确写法是 <code>/demo/admin/</code>；若加 <code>/xfdj/</code> 之类项目前缀不会 404，但会回落显示官网首页，容易误判成演示坏了。<code>/xfwl/</code>、<code>/xfwms/</code>、<code>/xfhj/</code>、<code>/itxinfei-cloud/</code>、<code>/taotao-parent/</code>、<code>/pinyougou-parent/</code> 带前缀。</li>
       <li><strong>登录态存在浏览器本地。</strong>同一浏览器二次进入会跳过登录页；想复测登录流程，清掉该站点的 localStorage 即可。</li>
-      <li><strong>20 个官网仓库已全部部署。</strong>pinyougou-parent 已于 2026-12-03 补建 Cloudflare 项目 <code>itxinfei-pinyougou-parent</code> 并启用 GitHub Pages，官网与 3 个演示入口（运营商后台 / 商家后台 / 门户商城）双平台可用。该仓库的 <code>docs/pinyougoudb-v1.3.sql</code>（1.3 MB）已在 GitHub 历史中，Cloudflare 侧部署时排除；GitHub Pages 上仍可直接下载，若需撤出按 taotao-parent 的做法处理历史。</li>
+      <li><strong>20 个官网仓库已全部部署。</strong>pinyougou-parent 已于 2026-12-03 补建 Cloudflare 项目 <code>itxinfei-pinyougou-parent</code> 并启用 GitHub Pages，官网与 3 个演示入口（运营商后台 / 商家后台 / 门户商城）双平台可用。该仓库的建库脚本 <code>pinyougoudb-v1.3.sql</code>（1.3 MB）不随仓库分发：同日用 <code>git filter-repo</code> 从全部历史移除并重写 <code>master</code>，两端访问均 404，本地备份在 <code>D:\MyCode\_backup\pinyougou-parent\</code>。</li>
     </ol>
   </section>
 
