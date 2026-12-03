@@ -793,7 +793,7 @@
     <ol class="list-plain">
       <li><strong>11 个项目的 Cloudflare 演示地址不带项目前缀。</strong>心飞到家、心飞抽奖、心飞金融、心飞交友、心飞健康、心飞养老、心飞通用权限、心飞淘淘的正确写法是 <code>/demo/admin/</code>；若加 <code>/xfdj/</code> 之类项目前缀不会 404，但会回落显示官网首页，容易误判成演示坏了。<code>/xfwl/</code>、<code>/xfwms/</code>、<code>/xfhj/</code> 三个例外带前缀。</li>
       <li><strong>登录态存在浏览器本地。</strong>同一浏览器二次进入会跳过登录页；想复测登录流程，清掉该站点的 localStorage 即可。</li>
-      <li><strong>未部署的只剩 1 个仓库：</strong>pinyougou-parent，GitHub Pages 返回 404、无 Cloudflare 项目域名。taotao-parent 已于 2026-12-03 补建 Cloudflare 项目 <code>itxinfei-taotao-parent</code>，官网与 2 个演示入口双平台可用；其 <code>/taotao.sql</code>（11.7 MB 本地库导出）在 Cloudflare 侧已排除，访问返回 404，GitHub Pages 侧仍保留。</li>
+      <li><strong>未部署的只剩 1 个仓库：</strong>pinyougou-parent，GitHub Pages 返回 404、无 Cloudflare 项目域名。taotao-parent 已于 2026-12-03 补建 Cloudflare 项目 <code>itxinfei-taotao-parent</code>，官网与 2 个演示入口双平台可用；其 <code>/taotao.sql</code>（11.7 MB 本地库导出）Cloudflare 侧部署时排除、GitHub 侧当日已从仓库历史移除，两端访问均返回 404，本地备份保留在 <code>D:\MyCode\_backup\taotao-parent\</code>。</li>
     </ol>
   </section>
 
