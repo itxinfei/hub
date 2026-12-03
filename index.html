@@ -86,6 +86,9 @@
     left: var(--space-4);
     top: -48px;
     z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-md);
     background: var(--brand);
@@ -621,12 +624,35 @@
     .toolbar-inner { padding-bottom: var(--space-2); }
     .search-box { max-width: none; flex-basis: 100%; }
     .top-links a { padding-block: var(--space-3); }
+    .card-title a {
+      display: inline-block;
+      padding-block: var(--space-3);
+      margin-block: calc(var(--space-3) * -1);
+    }
+    .search-input { height: 44px; }
+    .archive-name, .footer-link {
+      display: inline-block;
+      padding-block: var(--space-3);
+      margin-block: calc(var(--space-3) * -1);
+    }
     .demo-link, .no-demo { height: 44px; }
     .footer-inner {
       flex-direction: column;
       align-items: flex-start;
       gap: var(--space-2);
     }
+  }
+
+  /* 触屏设备（手机/平板/触摸本）：无论宽度一律给足 44px 触控热区 */
+  @media (pointer: coarse) {
+    .top-links a { padding-block: var(--space-3); }
+    .tab { min-height: 44px; }
+    .card-title a, .archive-name, .footer-link {
+      display: inline-block;
+      padding-block: var(--space-3);
+      margin-block: calc(var(--space-3) * -1);
+    }
+    .search-input, .demo-link, .no-demo { height: 44px; }
   }
 </style>
 </head>
