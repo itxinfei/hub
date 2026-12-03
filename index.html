@@ -543,6 +543,19 @@
     white-space: nowrap;
   }
 
+  .archive-doc {
+    flex: none;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    line-height: 1.9;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .archive-doc:hover { color: var(--brand); border-color: var(--brand); }
+
   .archive-date {
     flex: none;
     font-size: var(--text-xs);
@@ -630,6 +643,11 @@
       margin-block: calc(var(--space-3) * -1);
     }
     .search-input { height: 44px; }
+    .archive-doc {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
     .archive-name, .footer-link {
       display: inline-block;
       padding-block: var(--space-3);
@@ -647,7 +665,12 @@
   @media (pointer: coarse) {
     .top-links a { padding-block: var(--space-3); }
     .tab { min-height: 44px; }
-    .card-title a, .archive-name, .footer-link {
+    .card-title a, .archive-doc {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .archive-name, .footer-link {
       display: inline-block;
       padding-block: var(--space-3);
       margin-block: calc(var(--space-3) * -1);
@@ -826,6 +849,7 @@
     return '<div class="archive-row" data-key="' + esc([p.title, p.repo, p.desc].join(" ").toLowerCase()) + '">' +
       '<a class="archive-name" href="' + REPO_BASE + p.repo + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
       '<span class="archive-desc">' + esc(p.desc) + '</span>' +
+      '<a class="archive-doc" href="archive/' + p.repo + '/" aria-label="' + esc(p.title) + ' 的文档站">文档</a>' +
       '<span class="archive-date">' + esc(p.date) + '</span></div>';
   }
 
