@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>心飞系列 · 项目导航</title>
 <meta name="description" content="心飞为你飞在 GitHub 上的 48 个开源项目导航：20 个在维护，28 个学习归档，多数带 GitHub Pages 与 Cloudflare Pages 双平台在线演示。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="心飞系列 · 项目导航">
+<meta property="og:title" content="心飞系列 · 48 个开源项目导航">
+<meta property="og:description" content="48 个开源项目，20 个在维护：Java 后端 Spring Boot 4 + Spring Cloud，前端 Vue 3 + TypeScript，多数带可点开就用的在线演示。">
+<meta property="og:url" content="https://itxinfei-hub.pages.dev/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4ed8'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3E%E5%BF%83%3C/text%3E%3C/svg%3E">
 <style>
   :root {
@@ -75,6 +80,33 @@
   }
 
   a { color: inherit; text-decoration: none; }
+
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -48px;
+    z-index: 30;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--brand);
+    color: var(--on-brand);
+    font-size: var(--text-sm);
+    transition: top 150ms ease;
+  }
+
+  .skip-link:focus { top: var(--space-2); }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
   ::selection {
     background: var(--brand);
@@ -248,12 +280,12 @@
 
   .tab:hover { color: var(--text); }
 
-  .tab[aria-selected="true"] {
+  .tab[aria-pressed="true"] {
     color: var(--text);
     font-weight: 600;
   }
 
-  .tab[aria-selected="true"]::after {
+  .tab[aria-pressed="true"]::after {
     content: "";
     position: absolute;
     left: 0;
@@ -588,6 +620,8 @@
     .intro h1 { font-size: 25px; letter-spacing: -0.01em; }
     .toolbar-inner { padding-bottom: var(--space-2); }
     .search-box { max-width: none; flex-basis: 100%; }
+    .top-links a { padding-block: var(--space-3); }
+    .demo-link, .no-demo { height: 44px; }
     .footer-inner {
       flex-direction: column;
       align-items: flex-start;
@@ -597,6 +631,8 @@
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#main">跳到项目列表</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -629,7 +665,7 @@
       </div>
       <div class="stat">
         <span class="stat-value" id="stat-demo">34</span>
-        <span class="stat-label">官网地址</span>
+        <span class="stat-label">双端地址</span>
       </div>
       <div class="stat">
         <span class="stat-value">2</span>
@@ -641,10 +677,10 @@
 
 <div class="toolbar">
   <div class="wrap toolbar-inner">
-    <div class="tabs" role="tablist" aria-label="项目分类">
-      <button class="tab" role="tab" aria-selected="true" data-filter="all">全部</button>
-      <button class="tab" role="tab" aria-selected="false" data-filter="active">在维护</button>
-      <button class="tab" role="tab" aria-selected="false" data-filter="archive">归档</button>
+    <div class="tabs" role="group" aria-label="项目分类">
+      <button class="tab" type="button" aria-pressed="true" data-filter="all">全部</button>
+      <button class="tab" type="button" aria-pressed="false" data-filter="active">在维护</button>
+      <button class="tab" type="button" aria-pressed="false" data-filter="archive">归档</button>
     </div>
     <div class="search-box">
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -653,7 +689,8 @@
   </div>
 </div>
 
-<main class="wrap">
+<main class="wrap" id="main">
+  <span class="sr-only" id="filter-status" role="status" aria-live="polite"></span>
   <section class="section" id="section-active" data-section="active">
     <div class="section-head">
       <h2 class="section-title">在维护的项目</h2>
@@ -675,7 +712,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>数据核对：2026-12-02，口径为 GitHub API 与仓库推送时间。在线地址双平台内容一致：GitHub Pages 海外更稳，Cloudflare Pages 国内更快。<a class="footer-link" href="sites.html">查看全部官网与演示地址</a></span>
+    <span>数据核对：2026-12-02（48 个仓库的推送时间与地址），2026-12-03 补录 hub 本站双平台。<a class="footer-link" href="sites.html">查看全部官网与演示地址</a></span>
     <span>本页双地址：<a class="footer-link" href="https://itxinfei.github.io/hub/" target="_blank" rel="noopener">GitHub</a> · <a class="footer-link" href="https://itxinfei-hub.pages.dev/" target="_blank" rel="noopener">Cloudflare</a></span>
     <span>作者：心飞为你飞</span>
   </div>
@@ -749,8 +786,8 @@
 
   function cardHtml(p) {
     var links = "";
-    if (p.cf) links += '<a class="demo-link primary" href="' + p.cf + '" target="_blank" rel="noopener">Cloudflare' + iconLink + '</a>';
-    if (p.gh) links += '<a class="demo-link" href="' + p.gh + '" target="_blank" rel="noopener">GitHub' + iconLink + '</a>';
+    if (p.cf) links += '<a class="demo-link primary" href="' + p.cf + '" target="_blank" rel="noopener" aria-label="' + esc(p.title) + ' 的 Cloudflare 站点">Cloudflare' + iconLink + '</a>';
+    if (p.gh) links += '<a class="demo-link" href="' + p.gh + '" target="_blank" rel="noopener" aria-label="' + esc(p.title) + ' 的 GitHub Pages 站点">GitHub' + iconLink + '</a>';
     if (!links) links = '<span class="no-demo">暂无在线演示</span>';
     return '<article class="card" data-key="' + esc([p.title, p.repo, p.desc, p.lang].join(" ").toLowerCase()) + '">' +
       '<div class="card-head"><div class="card-head-text"><h3 class="card-title"><a href="' + REPO_BASE + p.repo + '" target="_blank" rel="noopener">' + esc(p.title) + '</a><span class="card-repo">' + esc(p.repo) + '</span></h3></div>' +
@@ -801,12 +838,24 @@
 
     var visible = (showActive && nA > 0) || (showArchive && nR > 0);
     empty.style.display = visible ? "none" : "block";
+
+    var statusEl = document.getElementById("filter-status");
+    if (statusEl) {
+      if (q || state.filter !== "all") {
+        var parts = [];
+        if (showActive) parts.push(nA + " 个在维护项目");
+        if (showArchive) parts.push(nR + " 个归档项目");
+        statusEl.textContent = visible ? "筛选结果：" + parts.join("、") : "没有匹配的项目，可以换个关键词或切回全部";
+      } else {
+        statusEl.textContent = "";
+      }
+    }
   }
 
   document.querySelectorAll(".tab").forEach(function (tab) {
     tab.addEventListener("click", function () {
-      document.querySelectorAll(".tab").forEach(function (t) { t.setAttribute("aria-selected", "false"); });
-      tab.setAttribute("aria-selected", "true");
+      document.querySelectorAll(".tab").forEach(function (t) { t.setAttribute("aria-pressed", "false"); });
+      tab.setAttribute("aria-pressed", "true");
       state.filter = tab.getAttribute("data-filter");
       apply();
     });
