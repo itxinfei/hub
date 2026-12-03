@@ -99,7 +99,7 @@
   pre {
     margin: var(--space-2) 0 0; padding: var(--space-3);
     background: var(--code-bg); border-radius: var(--radius-md); overflow-x: auto;
-    font-size: var(--text-xs); line-height: 1.6; white-space: pre-wrap; word-break: break-all;
+    font-size: var(--text-xs); line-height: 1.6; white-space: pre;
   }
   .closing { padding-top: var(--space-4); border-top: 1px solid var(--border); color: var(--muted); font-size: var(--text-xs); }
   footer { border-top: 1px solid var(--border); padding: var(--space-5) 0 var(--space-6); }
@@ -137,7 +137,7 @@
     <div><dt>最后提交</dt><dd>2023-04-03</dd></div>
     <div><dt>顶层目录</dt><dd>6</dd></div>
     <div><dt>pom.xml</dt><dd>9 个</dd></div>
-    <div><dt>README</dt><dd>有</dd></div>
+    <div><dt>README</dt><dd>无</dd></div>
   </dl>
 
   <section>
@@ -157,14 +157,14 @@
     <ol>
       <li>克隆仓库<pre>git clone https://github.com/itxinfei/haoke.git</pre></li>
       <li>先准备 MySQL，连接串在各模块的 application 配置里。</li>
-      <li>仓库带 README（0.0 KB），先读它，再按模块启动。</li>
+      <li>仓库未附 README，按各模块的 pom 与配置文件启动。</li>
     </ol>
   </section>
 
   <section>
     <h2>关于这个归档</h2>
     <p>课程练习代码，最后提交 2023-04-03，保留可读、不再更新。这里只做索引，源码与提交历史以 GitHub 仓库为准。</p>
-    <p class="closing">本页是仓库 <code>docs/index.html</code>，随仓库提交更新，通过 GitHub Pages 发布。</p>
+    <p class="closing">本页是独立静态页，内容按仓库实际文件生成，源码以 GitHub 仓库为准。</p>
   </section>
 </div></main>
 
