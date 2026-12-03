@@ -6,7 +6,7 @@
 
 **网页版导航：<https://itxinfei.github.io/hub/>**（支持按名称 / 技术栈 / 业务搜索，维护与归档分类筛选）
 
-**官网与演示地址清单：<https://itxinfei.github.io/hub/sites.html>**（18 个官网 + 37 个演示入口，双平台链接，逐条实测）
+**官网与演示地址清单：<https://itxinfei.github.io/hub/sites.html>**（18 个官网 + 38 个演示入口，双平台链接，逐条实测）
 
 <a href="#在维护的项目">在维护的项目</a> •
 <a href="#归档的学习仓库">归档的学习仓库</a> •
@@ -41,7 +41,7 @@
 | [心飞 MD](https://github.com/itxinfei/xfmd) | 本地优先的 Markdown 编辑器，落盘纯文本，断网可用 | JavaScript | [GitHub](https://itxinfei.github.io/xfmd/) · [Cloudflare](https://itxinfei-xfmd.pages.dev/xfmd/) |
 | [心飞抽奖](https://github.com/itxinfei/xfcj) | 跑在会议室投影上的现场抽奖，双窗口、断网可用、结果可复现 | Python | [GitHub](https://itxinfei.github.io/xfcj/) · [Cloudflare](https://itxinfei-xfcj.pages.dev/xfcj/) |
 | [产品经理全链路 AI 工作流](https://github.com/itxinfei/pm-ai-skill) | 76 个产品经理能力模块，从需求发现到自我迭代 | JavaScript | [GitHub](https://itxinfei.github.io/pm-ai-skill/) |
-| [JPower](https://github.com/itxinfei/jpower) | 微服务快速开发平台，Spring Boot 4 维护线 | Java | [GitHub](https://itxinfei.github.io/jpower/) |
+| [Itxinfei Cloud](https://github.com/itxinfei/itxinfei-cloud) | 微服务快速开发平台，Spring Boot 4 后端与 Vue3 前端同仓，权限、代码生成与多租户 | Java | [GitHub](https://itxinfei.github.io/itxinfei-cloud/) · [Cloudflare](https://itxinfei-cloud.pages.dev/itxinfei-cloud/) |
 | [心飞淘淘](https://github.com/itxinfei/taotao-parent) | 淘淘商城，商品、搜索、购物车、订单全流程 | CSS | — |
 | [心飞优购](https://github.com/itxinfei/pinyougou-parent) | 品优购，商家后台 + 门户 + 搜索 | JavaScript | — |
 
@@ -91,7 +91,7 @@
 | 在维护的项目 | 20 | 2026 年内有推送 |
 | 归档的学习仓库 | 28 | 2025 年及以前 |
 | **仓库合计** | **48** | 不含本导航仓库 hub 与个人主页仓库 itxinfei |
-| 官网与演示 | 108 条地址 | 18 个官网（16 个双平台 + 2 个仅 GitHub = 34 条）与 37 个演示入口（74 条），全部实测可访问 |
+| 官网与演示 | 111 条地址 | 18 个官网（17 个双平台 + 1 个仅 GitHub = 35 条）与 38 个演示入口（76 条），全部实测可访问 |
 
 ---
 

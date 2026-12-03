@@ -1,9 +1,9 @@
 # 心飞系列官网与演示站点任务认领
 
-> 更新时间：2026-12-02 22:30（UTC+8）　认领人示例：xfdj / xfcj
+> 更新时间：2026-12-03 18:51（UTC+8）　认领人示例：xfdj / xfcj
 > 规则：先 curl 测线上，200 且标题为 demo title 才是真入口（含「演示环境 · 心飞软件」水印才完整）；别人做完的项目直接补文档不重建。
 
-## 已完成（13 项目 29 端 58 URL，东西都建好了，hub 已收录）
+## 已完成（14 项目 30 端 60 URL，东西都建好了，hub 已收录）
 
 | 项目 | 已建端 | CF 路径特征 | 备注 |
 |---|---|---|---|
@@ -20,6 +20,7 @@
 | xfim | 3 端（admin / app / desktop） | 无前缀 `/demo/` | |
 | xfwm | 3 端（admin / app / miniapp） | 无前缀 `/demo/` | |
 | xfjz | 3 端（admin / user / staff） | 无前缀 `/demo/` | CF 无 `_redirects`，demo 入口不带项目前缀 |
+| itxinfei-cloud | 1 端（admin） | 带前缀 `/itxinfei-cloud/demo/` | 双平台一致，前端产物已并入仓库 docs |
 
 ## 待建（2 项目 7 端）
 
