@@ -4,7 +4,7 @@
 
 心飞为你飞在 GitHub 上的 48 个项目：20 个在维护，28 个学习归档。
 
-**网页版导航：<https://itxinfei-hub.pages.dev/>（Cloudflare，国内更快）· <https://itxinfei.github.io/hub/>（GitHub Pages，海外更稳）**（支持按名称 / 技术栈 / 业务搜索，维护与归档分类筛选）
+**网页版导航：<https://itxinfei-hub.pages.dev/> · <https://itxinfei.github.io/hub/>**（支持按名称 / 技术栈 / 业务搜索，维护与归档分类筛选）
 
 **官网与演示地址清单：<https://itxinfei-hub.pages.dev/sites.html>（Cloudflare）· <https://itxinfei.github.io/hub/sites.html>（GitHub Pages）**（20 个官网 + 43 个演示入口，双平台链接，逐条实测）
 
@@ -17,8 +17,6 @@
 ---
 
 口径：数据取自已登录的 GitHub API，2026-12-02 核对；**2026 年内有推送算「在维护」，其余归「归档」**。点项目名即进 GitHub 仓库。
-
-演示统一双平台部署，内容一致：**GitHub Pages 海外更稳，Cloudflare Pages 国内更快**，按自己的网络选一个打得开的。
 
 ## 在维护的项目
 
