@@ -1,0 +1,77 @@
+# Cloudflare Pages 响应头规则
+#
+# 背景：Pages 默认给所有文件发 Cache-Control: public, max-age=0, must-revalidate，
+#       带内容哈希的 js/css/图片每次访问都要重新协商，弱网体验差。这里按扩展名给长缓存，HTML 保持短缓存。
+# 约束：_headers 每条 URL 只允许一个 *，且 * 贪婪匹配任意层级；因此用「目录 + 扩展名」表达，
+#       禁止 /demo/*/assets/* 这类多星规则（不报错但不生效）。规则上限 100 条。
+# 说明：_redirects 会把 /hub/** 内部重写到 /**，两套前缀各写一份，避免匹配落空。
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# 演示端静态资源（后台 + 各端 App，任意子目录）
+/hub/demo/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.png
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.png
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.jpeg
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.jpeg
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.gif
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.gif
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.ico
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.ico
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.woff
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.woff
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.ttf
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.ttf
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.eot
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.eot
+  Cache-Control: public, max-age=31536000, immutable
+/hub/demo/*.map
+  Cache-Control: public, max-age=31536000, immutable
+/demo/*.map
+  Cache-Control: public, max-age=31536000, immutable
+
+# 官网图片（不含内容哈希，用一周缓存）
+
+# HTML 保持短缓存，发版即生效
+/hub/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
