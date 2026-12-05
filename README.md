@@ -6,7 +6,7 @@
 
 **网页版导航：<https://itxinfei-hub.pages.dev/> · <https://itxinfei.github.io/hub/>**（支持按名称 / 技术栈 / 业务搜索，维护与归档分类筛选）
 
-**官网与演示地址清单：<https://itxinfei-hub.pages.dev/sites.html>（Cloudflare）· <https://itxinfei.github.io/hub/sites.html>（GitHub Pages）**（20 个官网 + 43 个演示入口，双平台链接，逐条实测）
+**官网与演示地址清单：<https://itxinfei-hub.pages.dev/sites.html>（Cloudflare）· <https://itxinfei.github.io/hub/sites.html>（GitHub Pages）**（20 个官网 + 44 个演示入口，双平台链接，2026-12-04 线上逐条实测）
 
 <a href="#在维护的项目">在维护的项目</a> •
 <a href="#归档的学习仓库">归档的学习仓库</a> •
