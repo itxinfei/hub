@@ -35,7 +35,7 @@
 | [心飞头条](https://github.com/itxinfei/xftt) | 微服务 + 大数据资讯平台，三端一体 | Java | [GitHub](https://itxinfei.github.io/xftt/) · [Cloudflare](https://itxinfei-xftt.pages.dev/xftt/) |
 | [心飞 IM](https://github.com/itxinfei/xfim) | IM 加协同办公服务端，消息 / 审批 / 考勤 / 云盘 / 会议 | Java | [GitHub](https://itxinfei.github.io/xfim/) · [Cloudflare](https://itxinfei-xfim.pages.dev/xfim/) |
 | [心飞呼叫](https://github.com/itxinfei/xfhj) | 开源 AI 呼叫中心 | Java | [GitHub](https://itxinfei.github.io/xfhj/) · [Cloudflare](https://itxinfei-xfhj.pages.dev/xfhj/) |
-| [心飞通用权限](https://github.com/itxinfei/xfqx) | Spring Cloud 权限脚手架，网关统一鉴权 + JWT，一套底座挂多个业务系统 | Vue | [GitHub](https://itxinfei.github.io/xfqx/) · [Cloudflare](https://itxinfei-xfqx.pages.dev/xfqx/) |
+| [心飞权限](https://github.com/itxinfei/xfqx) | Spring Cloud 权限脚手架，网关统一鉴权 + JWT，一套底座挂多个业务系统 | Vue | [GitHub](https://itxinfei.github.io/xfqx/) · [Cloudflare](https://itxinfei-xfqx.pages.dev/xfqx/) |
 | [心飞 MD](https://github.com/itxinfei/xfmd) | 本地优先的 Markdown 编辑器，落盘纯文本，断网可用 | JavaScript | [GitHub](https://itxinfei.github.io/xfmd/) · [Cloudflare](https://itxinfei-xfmd.pages.dev/xfmd/) |
 | [心飞抽奖](https://github.com/itxinfei/xfcj) | 跑在会议室投影上的现场抽奖，双窗口、断网可用、结果可复现 | Python | [GitHub](https://itxinfei.github.io/xfcj/) · [Cloudflare](https://itxinfei-xfcj.pages.dev/xfcj/) |
 | [产品经理全链路 AI 工作流](https://github.com/itxinfei/pm-ai-skill) | 76 个产品经理能力模块，从需求发现到自我迭代 | JavaScript | [GitHub](https://itxinfei.github.io/pm-ai-skill/) |
