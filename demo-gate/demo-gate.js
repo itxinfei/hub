@@ -2,16 +2,26 @@
  * 作者：心飞为你飞
  * 主页：https://gitee.com/itxinfei
  * 仓库：https://gitee.com/itxinfei/hub.git
- * 描述：心飞系列演示站公众号口令门禁公共 SDK（B1：前端遮罩 + CF Worker 服务端验码）。
- * 用法：在演示站 <head> 引入
+ * 描述：心飞系列演示站公众号口令门禁公共 SDK（自包含、原生 JS、无依赖）。
+ *
+ * 一期 · 本地固定码模式（零服务器，推荐 P0 灰度）：
  *   <script src="https://itxinfei-hub.pages.dev/demo-gate/demo-gate.js"
- *     data-demo-api="https://<worker>.workers.dev"
  *     data-demo-project="xfwl"
  *     data-demo-title="心飞物流 TMS"
+ *     data-demo-code="itxinfei"
  *     data-demo-qrcode="./images/qrcode/mp-account-qrcode.jpg"
  *     data-demo-mp-name="心飞为你飞"></script>
- * 说明：SDK 自包含、原生 JS、无依赖；样式变量作用域在 .dg-mask 内，不污染宿主站点。
- *      本门禁仅挡普通访客，不是资源级鉴权；静态资源直链与强制关注需 CF Access / B2 配对码。
+ *   说明：data-demo-code 非空时走前端比对，无需 Worker；固定码 F12 可见，仅挡普通访客。
+ *
+ * 二期 · B1 服务端验码模式（CF Workers + KV，可限流/审计/吊销/轮换）：
+ *   <script src=".../demo-gate.js"
+ *     data-demo-api="https://<worker>.workers.dev"
+ *     data-demo-project="xfwl"
+ *     data-demo-qrcode="./images/qrcode/mp-account-qrcode.jpg"></script>
+ *   可选 data-demo-check="1" 每次加载调 /check 强校验会话；data-demo-fail-open="0" 网络故障时不放行。
+ *
+ * 样式变量作用域在 .dg-mask 内，不污染宿主站点；本门禁仅挡普通访客，不是资源级鉴权，
+ * 静态资源直链与强制关注需 CF Access / B2 配对码。
  */
 (function () {
   'use strict';
@@ -20,13 +30,16 @@
   var ds = (current && current.dataset) || {};
 
   var API = String(ds.demoApi || '').replace(/\/+$/, '');
+  var CODE = String(ds.demoCode || '').trim(); // 一期本地固定码（如 itxinfei）；非空时走前端比对
   var PROJECT = String(ds.demoProject || 'xfwl').toLowerCase();
   var TITLE = ds.demoTitle || '心飞系列演示';
   var MP_NAME = ds.demoMpName || '心飞为你飞';
   var QR_SRC = ds.demoQrcode || './images/qrcode/mp-account-qrcode.jpg';
   var CHECK = ds.demoCheck === '1';                 // 可选：每次加载调 /check 服务端验会话（可吊销）
   var FAIL_OPEN = ds.demoFailOpen !== '0';          // 强校验时 Worker 网络故障是否放行，默认放行（演示可用性优先）
-  var TTL_MS = Number(ds.demoTtl) || 4 * 60 * 60 * 1000; // 前端本地会话兜底有效期 4h
+  var TTL_MS = Number(ds.demoTtl) || 4 * 60 * 60 * 1000; // B1 模式本地会话兜底有效期 4h（成功时以 Worker expiresAt 为准）
+  var LOCAL_TTL_MS = 12 * 60 * 60 * 1000;           // 固定码模式本地会话有效期 12h
+  var MODE = CODE ? 'local' : (API ? 'remote' : 'none');
   var STORAGE_KEY = 'xinfei:demo:gate:' + PROJECT;
 
   var root = document.documentElement;
@@ -56,9 +69,11 @@
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
   }
 
+  // 二维码相对路径按「宿主页面」解析（SDK 跨子域托管在 hub，不能按 SDK 自身 src 解析）
   function qrAbsolute() {
     try {
-      if (current && current.src) return new URL(QR_SRC, current.src).href;
+      var base = document.baseURI || window.location.href;
+      return new URL(QR_SRC, base).href;
     } catch (e) { /* 保留相对路径 */ }
     return QR_SRC;
   }
@@ -124,7 +139,7 @@
     buildMask(
       '<div class="dg-brand"><span class="dg-brand__logo">心</span><span class="dg-brand__name">' + TITLE + ' · 演示访问</span></div>' +
       '<h1 class="dg-title">门禁未正确配置</h1>' +
-      '<p class="dg-sub">缺少 data-demo-api（门禁 Worker 地址），请联系管理员检查演示站引入的 demo-gate.js 配置。</p>'
+      '<p class="dg-sub">缺少 data-demo-api（门禁 Worker）或 data-demo-code（本地固定码），请联系管理员检查演示站引入的 demo-gate.js 配置。</p>'
     );
   }
 
@@ -153,7 +168,7 @@
       '<div class="dg-field"><input class="dg-input" id="dg-code" type="text" maxlength="40" autocomplete="off" placeholder="请输入演示口令" aria-label="演示口令" /></div>' +
       '<p class="dg-error" id="dg-error"></p>' +
       '<button class="dg-btn" id="dg-submit" type="button">进入演示</button>' +
-      '<p class="dg-foot">口令由公众号自动回复，经门禁服务校验，仅用于演示访问控制<br/>演示数据为模拟数据，请勿录入真实业务信息</p>'
+      '<p class="dg-foot">口令由公众号自动回复，仅用于演示访问控制<br/>演示数据为模拟数据，请勿录入真实业务信息</p>'
     );
 
     var qrImg = mask.querySelector('.dg-qr__img');
@@ -198,13 +213,33 @@
       }, 1000);
     }
 
-    function submit() {
-      var val = input.value.trim();
-      if (!val) { showError('请输入口令'); return; }
-      if (countdownTimer) return;
+    // 一期固定码：本地比对，瞬时完成（码本身在前端，仅作演示门槛）
+    function submitLocal(val) {
       btn.disabled = true;
       btn.textContent = '验证中…';
+      setTimeout(function () {
+        if (val.toLowerCase() === CODE.toLowerCase()) {
+          var now = Date.now();
+          writeSession({
+            token: 'local-' + now.toString(36) + '-' + Math.random().toString(36).slice(2, 10),
+            project: PROJECT,
+            loginAt: now,
+            exp: now + LOCAL_TTL_MS
+          });
+          root.classList.remove('dg-locked');
+          location.reload();
+        } else {
+          btn.disabled = false;
+          btn.textContent = '进入演示';
+          showError('口令不正确，请确认公众号回复后重试');
+        }
+      }, 120);
+    }
 
+    // 二期 B1：POST /api/demo/verify，服务端校验并签发短期 token
+    function submitRemote(val) {
+      btn.disabled = true;
+      btn.textContent = '验证中…';
       fetch(API + '/api/demo/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -239,6 +274,14 @@
       });
     }
 
+    function submit() {
+      var val = input.value.trim();
+      if (!val) { showError('请输入口令'); return; }
+      if (countdownTimer) return;
+      if (MODE === 'local') { submitLocal(val); return; }
+      submitRemote(val);
+    }
+
     btn.addEventListener('click', submit);
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); submit(); }
@@ -264,7 +307,7 @@
 
   function logout() {
     var s = readSession();
-    if (s && s.token) {
+    if (MODE === 'remote' && s && s.token) {
       try {
         fetch(API + '/api/demo/logout', {
           method: 'POST',
@@ -281,20 +324,24 @@
   // 调试/退出：控制台执行 DemoGate.logout() 可清除会话并刷新
   window.DemoGate = {
     project: PROJECT,
+    mode: MODE,
     logout: logout,
-    check: function () { return checkSession(readSession()); }
+    check: function () {
+      if (MODE === 'local') return Promise.resolve(!!readSession());
+      return checkSession(readSession());
+    }
   };
 
   // ===== 启动判定 =====
-  if (!API) {
+  if (MODE === 'none') {
     renderConfigError();
     return;
   }
 
   var session = readSession();
   if (session && session.exp > Date.now()) {
-    if (!CHECK) {
-      // 弱形态：本地会话有效即放行（与一期一致，无网络往返、无闪烁）
+    if (MODE === 'local' || !CHECK) {
+      // 固定码模式或弱形态：本地会话有效即放行（无网络往返、无闪烁）
       return;
     }
     // 强形态：先显示校验中，服务端确认会话有效后移除遮罩
