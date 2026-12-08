@@ -88,8 +88,10 @@
     var style = document.createElement('style');
     style.textContent = [
       '.dg-mask{--dg-primary:#1f4ed8;--dg-primary-dark:#1a42bd;--dg-danger:#d93026;--dg-text:#14181f;--dg-sub:#646d79;--dg-border:#e6e8eb;--dg-bg:#f4f6fb;',
-      'position:fixed;inset:0;z-index:2147483647;overflow-y:auto;overflow-x:hidden;display:flex;justify-content:center;padding:24px 16px;background:var(--dg-bg);box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;}',
-      '.dg-card{width:100%;max-width:420px;min-width:0;flex:0 1 auto;margin:auto 0;background:#fff;border:1px solid var(--dg-border);border-radius:14px;box-shadow:0 12px 40px rgba(20,24,31,.10);padding:28px 28px 24px;box-sizing:border-box;}',
+      'position:fixed;inset:0;z-index:2147483647;overflow-y:auto;overflow-x:hidden;display:flex;justify-content:center;padding:24px 16px;background:rgba(15,23,42,.14);-webkit-backdrop-filter:blur(2px) saturate(104%);backdrop-filter:blur(2px) saturate(104%);box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;}',
+      '.dg-mask--boot{background:var(--dg-bg);-webkit-backdrop-filter:none;backdrop-filter:none;}',
+      'html.dg-locked,html.dg-locked body{overflow:hidden;}',
+      '.dg-card{width:100%;max-width:420px;min-width:0;flex:0 1 auto;margin:auto;background:#fff;border:1px solid rgba(255,255,255,.7);border-radius:14px;box-shadow:0 24px 60px rgba(8,14,24,.30),0 2px 6px rgba(8,14,24,.10);padding:28px 28px 24px;box-sizing:border-box;}',
       '.dg-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px;}',
       '.dg-brand__logo{width:34px;height:34px;border-radius:8px;background:var(--dg-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:0 0 auto;}',
       '.dg-brand__name{font-size:14px;font-weight:600;color:var(--dg-text);overflow-wrap:break-word;}',
@@ -116,7 +118,7 @@
       '.dg-loading{padding:40px 0;text-align:center;color:var(--dg-sub);font-size:14px;}',
       '.dg-shake{animation:dg-shake .3s ease;}',
       '@keyframes dg-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}',
-      '@media (max-width:480px){.dg-mask{padding:16px 12px;}.dg-card{padding:22px 18px 18px;border-radius:12px;}.dg-qr__img{width:168px;height:168px;}.dg-title{font-size:18px;}}'
+      '@media (max-width:480px){.dg-mask{padding:12px 12px 0;align-items:flex-end;}.dg-card{margin:0;padding:20px 16px 16px;border-radius:14px;max-height:calc(100vh - 24px);overflow-y:auto;}.dg-brand{margin-bottom:12px;}.dg-title{font-size:18px;}.dg-sub{margin-bottom:12px;font-size:12.5px;}.dg-qr{gap:6px;margin-bottom:12px;}.dg-qr__img{width:140px;height:140px;padding:6px;}.dg-qr__name{font-size:12.5px;}.dg-steps{padding:10px 12px;margin-bottom:12px;}.dg-steps li{font-size:12.5px;line-height:1.75;}.dg-field{margin-bottom:10px;}.dg-input{height:42px;}.dg-btn{height:44px;}.dg-foot{font-size:11.5px;margin-top:10px;}}'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -124,14 +126,43 @@
   function buildMask(innerHtml) {
     root.classList.add('dg-locked');
     var mask = document.createElement('div');
-    mask.className = 'dg-mask';
+    mask.className = 'dg-mask dg-mask--boot';
     mask.id = 'dg-mask';
     mask.setAttribute('role', 'dialog');
     mask.setAttribute('aria-modal', 'true');
     mask.setAttribute('aria-label', '演示访问验证');
     mask.innerHTML = '<div class="dg-card">' + innerHtml + '</div>';
     root.appendChild(mask);
+    revealBackdrop(mask);
+    trapFocus(mask);
     return mask;
+  }
+
+  // 宿主 SPA 尚未挂载时先铺不透明底（避免白闪、避免透出浏览器默认底色），
+  // 检测到宿主页面渲染后再切到「透明 + 轻微模糊」态，让访客看清这是哪个系统的登录页
+  function revealBackdrop(mask) {
+    var start = Date.now();
+    var timer = setInterval(function () {
+      var host = document.querySelector('.login-page, #app, #root, main');
+      var ready = (host && host.childElementCount > 0) || (Date.now() - start > 4000);
+      if (ready) {
+        clearInterval(timer);
+        mask.classList.remove('dg-mask--boot');
+      }
+    }, 60);
+  }
+
+  // Tab 焦点锁：门禁打开期间不把焦点丢到背后的宿主页面
+  function trapFocus(mask) {
+    mask.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var nodes = mask.querySelectorAll('input,button,a[href],[tabindex]:not([tabindex="-1"])');
+      if (!nodes.length) return;
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
   }
 
   function renderConfigError() {
