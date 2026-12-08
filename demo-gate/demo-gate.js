@@ -37,6 +37,13 @@
   var QR_SRC = ds.demoQrcode || './images/qrcode/mp-account-qrcode.jpg';
   var CHECK = ds.demoCheck === '1';                 // 可选：每次加载调 /check 服务端验会话（可吊销）
   var FAIL_OPEN = ds.demoFailOpen !== '0';          // 强校验时 Worker 网络故障是否放行，默认放行（演示可用性优先）
+  // 2026-12-08 二次定版：打开演示站第一个画面必须是登录页，不是后台。
+  //   data-demo-login="<登录页路径>" 有真实登录页的项目：非登录页未解锁时先跳登录页
+  //   data-demo-standalone="1"        该页就是登录页本身，不跳转，只浮访问码弹窗
+  //   data-demo-scaffold="1"          没有真实登录页：由 SDK 渲染演示登录页骨架，宿主内容隐藏
+  var LOGIN_PATH = String(ds.demoLogin || '');
+  var STANDALONE = ds.demoStandalone === '1';
+  var SCAFFOLD = ds.demoScaffold === '1';
   var TTL_MS = Number(ds.demoTtl) || 4 * 60 * 60 * 1000; // B1 模式本地会话兜底有效期 4h（成功时以 Worker expiresAt 为准）
   var LOCAL_TTL_MS = 12 * 60 * 60 * 1000;           // 固定码模式本地会话有效期 12h
   var MODE = CODE ? 'local' : (API ? 'remote' : 'none');
@@ -116,6 +123,29 @@
       '.dg-btn:disabled{opacity:.6;cursor:not-allowed;}',
       '.dg-foot{margin:14px 0 0;font-size:12px;color:#9aa3af;text-align:center;line-height:1.6;}',
       '.dg-loading{padding:40px 0;text-align:center;color:var(--dg-sub);font-size:14px;}',
+      '.dg-login{position:fixed;inset:0;z-index:2147483646;display:flex;background:#eef2f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;}',
+      '.dg-login__brand{flex:0 0 44%;max-width:560px;padding:56px 48px;box-sizing:border-box;background:linear-gradient(150deg,#0f172a,#1e3a8a 62%,#1f4ed8);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:16px;}',
+      '.dg-login__logo{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;}',
+      '.dg-login__name{margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em;overflow-wrap:break-word;}',
+      '.dg-login__desc{margin:0;font-size:14px;line-height:1.85;color:rgba(255,255,255,.74);}',
+      '.dg-login__panel{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px;}',
+      '.dg-login__card{width:100%;max-width:380px;background:#fff;border-radius:14px;border:1px solid #e6e8eb;box-shadow:0 18px 40px rgba(8,14,24,.08);padding:32px 28px;box-sizing:border-box;}',
+      '.dg-login__title{margin:0 0 6px;font-size:22px;font-weight:700;color:#14181f;}',
+      '.dg-login__hint{margin:0 0 18px;font-size:13px;line-height:1.7;color:#646d79;}',
+      '.dg-login__label{display:block;font-size:13px;color:#3d4650;margin:0 0 6px;}',
+      '.dg-login__input{width:100%;height:42px;margin:0 0 14px;padding:0 12px;border:1px solid #dfe3e8;border-radius:8px;background:#f8fafc;color:#9aa3af;font-size:14px;box-sizing:border-box;}',
+      '.dg-login__btn{width:100%;height:44px;border:0;border-radius:8px;background:#dbe3f7;color:#8c98ad;font-size:15px;font-weight:600;cursor:not-allowed;}',
+      '.dg-login__tip{margin:14px 0 0;font-size:12px;line-height:1.75;color:#9aa3af;text-align:center;}',
+      'html.dg-scaffolded body>*{visibility:hidden!important;}',
+      '@media (max-width:900px){.dg-login__brand{display:none;}.dg-login__panel{padding:24px 16px;}}',
+      '.dg-mask--split{justify-content:flex-start;padding-left:5vw;-webkit-backdrop-filter:blur(1.4px) saturate(104%);backdrop-filter:blur(1.4px) saturate(104%);}',
+      'html.dg-split .dg-login__brand{display:none;}',
+      '.dg-login__head{position:absolute;top:36px;left:40px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#14181f;}',
+      '.dg-login__head .dg-login__logo{width:32px;height:32px;border-radius:8px;background:#1f4ed8;color:#fff;font-size:16px;}',
+      '@media (max-width:900px){.dg-login__head{top:18px;left:18px;}}',
+      'html.dg-split .dg-login__panel{background:#f4f6fb;}',
+      '.dg-mask--split .dg-card{margin:auto 0;}',
+      '@media (max-width:900px){.dg-mask--split{justify-content:center;padding-left:16px;}}',
       '.dg-shake{animation:dg-shake .3s ease;}',
       '@keyframes dg-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}',
       '@media (max-width:480px){.dg-mask{padding:12px 12px 0;align-items:flex-end;}.dg-card{margin:0;padding:20px 16px 16px;border-radius:14px;max-height:calc(100vh - 24px);overflow-y:auto;}.dg-brand{margin-bottom:12px;}.dg-title{font-size:18px;}.dg-sub{margin-bottom:12px;font-size:12.5px;}.dg-qr{gap:6px;margin-bottom:12px;}.dg-qr__img{width:140px;height:140px;padding:6px;}.dg-qr__name{font-size:12.5px;}.dg-steps{padding:10px 12px;margin-bottom:12px;}.dg-steps li{font-size:12.5px;line-height:1.75;}.dg-field{margin-bottom:10px;}.dg-input{height:42px;}.dg-btn{height:44px;}.dg-foot{font-size:11.5px;margin-top:10px;}}'
@@ -123,19 +153,49 @@
     document.head.appendChild(style);
   }
 
-  function buildMask(innerHtml) {
+  function buildMask(innerHtml, noBoot, extraClass) {
     root.classList.add('dg-locked');
     var mask = document.createElement('div');
-    mask.className = 'dg-mask dg-mask--boot';
+    mask.className = 'dg-mask' + (noBoot ? '' : ' dg-mask--boot') + (extraClass ? ' ' + extraClass : '');
     mask.id = 'dg-mask';
     mask.setAttribute('role', 'dialog');
     mask.setAttribute('aria-modal', 'true');
     mask.setAttribute('aria-label', '演示访问验证');
     mask.innerHTML = '<div class="dg-card">' + innerHtml + '</div>';
     root.appendChild(mask);
-    revealBackdrop(mask);
+    if (!noBoot) revealBackdrop(mask);
     trapFocus(mask);
     return mask;
+  }
+
+  // 没有真实登录页的项目：由门禁先渲染「演示登录页」骨架，
+  // 宿主内容整块隐藏（html.dg-locked body>*），保证第一个画面是登录页而不是后台
+  function renderScaffold() {
+    if (document.getElementById('dg-login')) return;
+    root.classList.add('dg-scaffolded');
+    var layer = document.createElement('div');
+    layer.className = 'dg-login';
+    layer.id = 'dg-login';
+    layer.innerHTML =
+      '<div class="dg-login__brand">' +
+        '<div class="dg-login__logo">心</div>' +
+        '<h2 class="dg-login__name">' + TITLE + '</h2>' +
+        '<p class="dg-login__desc">心飞系列产品在线演示<br/>演示数据全部为模拟数据，与真实经营无关</p>' +
+      '</div>' +
+      '<div class="dg-login__panel">' +
+        '<div class="dg-login__head"><span class="dg-login__logo">心</span><span>' + TITLE + '</span></div>' +
+        '<div class="dg-login__card">' +
+          '<h1 class="dg-login__title">登录</h1>' +
+          '<p class="dg-login__hint">演示环境需公众号访问码，请按右侧弹窗提示获取后进入。</p>' +
+          '<label class="dg-login__label" for="dg-fake-account">账号</label>' +
+          '<input class="dg-login__input" id="dg-fake-account" type="text" placeholder="演示账号" disabled />' +
+          '<label class="dg-login__label" for="dg-fake-pwd">密码</label>' +
+          '<input class="dg-login__input" id="dg-fake-pwd" type="password" placeholder="演示密码" disabled />' +
+          '<button class="dg-login__btn" type="button" disabled>登 录</button>' +
+          '<p class="dg-login__tip">关注公众号「' + MP_NAME + '」获取访问码<br/>账号密码仅作界面示意，不可用于登录</p>' +
+        '</div>' +
+      '</div>';
+    root.appendChild(layer);
   }
 
   // 宿主 SPA 尚未挂载时先铺不透明底（避免白闪、避免透出浏览器默认底色），
@@ -179,8 +239,9 @@
     buildMask('<div class="dg-loading">正在校验访问状态…</div>');
   }
 
-  function renderForm() {
+  function renderForm(noBoot) {
     injectStyle();
+    if (SCAFFOLD) root.classList.add('dg-split');
     var qrSrc = qrAbsolute();
     var mask = buildMask(
       '<div class="dg-brand"><span class="dg-brand__logo">心</span><span class="dg-brand__name">' + TITLE + ' · 演示访问</span></div>' +
@@ -200,6 +261,7 @@
       '<p class="dg-error" id="dg-error"></p>' +
       '<button class="dg-btn" id="dg-submit" type="button">进入演示</button>' +
       '<p class="dg-foot">口令由公众号自动回复，仅用于演示访问控制<br/>演示数据为模拟数据，请勿录入真实业务信息</p>'
+      , noBoot, (SCAFFOLD ? 'dg-mask--split' : '')
     );
 
     var qrImg = mask.querySelector('.dg-qr__img');
@@ -370,7 +432,22 @@
   }
 
   var session = readSession();
-  if (session && session.exp > Date.now()) {
+  var unlocked = !!(session && session.exp > Date.now());
+
+  // S0：未通关时，有真实登录页的项目任何页面先回登录页（子页不能绕过）
+  if (!unlocked && LOGIN_PATH && !STANDALONE) {
+    try {
+      var targetPath = new URL(LOGIN_PATH, location.href).pathname;
+      if (targetPath !== location.pathname) { location.replace(LOGIN_PATH); return; }
+    } catch (e) { /* 路径异常时不跳，退化为弹窗拦截 */ }
+  }
+
+  // S0：没有真实登录页的项目，先渲染演示登录页骨架，宿主内容整体隐藏
+  if (!unlocked && SCAFFOLD) {
+    renderScaffold();
+  }
+
+  if (unlocked) {
     if (MODE === 'local' || !CHECK) {
       // 固定码模式或弱形态：本地会话有效即放行（无网络往返、无闪烁）
       return;
@@ -382,11 +459,11 @@
         removeMask();
       } else {
         clearSession();
-        renderForm();
+        renderForm(SCAFFOLD);
       }
     });
     return;
   }
 
-  renderForm();
+  renderForm(SCAFFOLD);
 })();
