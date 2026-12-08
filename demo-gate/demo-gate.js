@@ -144,7 +144,7 @@
     var start = Date.now();
     var timer = setInterval(function () {
       var host = document.querySelector('.login-page, #app, #root, main');
-      var ready = (host && host.childElementCount > 0) || (Date.now() - start > 4000);
+      var ready = (host && host.childElementCount > 0) || document.body.childElementCount > 2 || (Date.now() - start > 1500);
       if (ready) {
         clearInterval(timer);
         mask.classList.remove('dg-mask--boot');
