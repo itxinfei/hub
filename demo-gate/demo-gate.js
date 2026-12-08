@@ -22,6 +22,11 @@
  *
  * 样式变量作用域在 .dg-mask 内，不污染宿主站点；本门禁仅挡普通访客，不是资源级鉴权，
  * 静态资源直链与强制关注需 CF Access / B2 配对码。
+ *
+ * 2026-12-08 新增 · 链接带码自动放行：演示链接可带 ?code=<访问码>（短写法 ?k=），
+ *   例：https://itxinfei-xfwl.pages.dev/xfwl/demo/admin/?code=itxinfei
+ *   访客点开即自动通过门禁、无需复制粘贴；命中后参数从地址栏抹掉并写 12h 会话。
+ *   仅本地固定码模式生效，码不匹配按普通访问照常弹门禁；大小写不敏感。
  */
 (function () {
   'use strict';
@@ -138,14 +143,9 @@
       '.dg-login__tip{margin:14px 0 0;font-size:12px;line-height:1.75;color:#9aa3af;text-align:center;}',
       'html.dg-scaffolded body>*{visibility:hidden!important;}',
       '@media (max-width:900px){.dg-login__brand{display:none;}.dg-login__panel{padding:24px 16px;}}',
-      '.dg-mask--split{justify-content:flex-start;padding-left:5vw;-webkit-backdrop-filter:blur(1.4px) saturate(104%);backdrop-filter:blur(1.4px) saturate(104%);}',
-      'html.dg-split .dg-login__brand{display:none;}',
       '.dg-login__head{position:absolute;top:36px;left:40px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#14181f;}',
       '.dg-login__head .dg-login__logo{width:32px;height:32px;border-radius:8px;background:#1f4ed8;color:#fff;font-size:16px;}',
       '@media (max-width:900px){.dg-login__head{top:18px;left:18px;}}',
-      'html.dg-split .dg-login__panel{background:#f4f6fb;}',
-      '.dg-mask--split .dg-card{margin:auto 0;}',
-      '@media (max-width:900px){.dg-mask--split{justify-content:center;padding-left:16px;}}',
       '.dg-shake{animation:dg-shake .3s ease;}',
       '@keyframes dg-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}',
       '@media (max-width:480px){.dg-mask{padding:12px 12px 0;align-items:flex-end;}.dg-card{margin:0;padding:20px 16px 16px;border-radius:14px;max-height:calc(100vh - 24px);overflow-y:auto;}.dg-brand{margin-bottom:12px;}.dg-title{font-size:18px;}.dg-sub{margin-bottom:12px;font-size:12.5px;}.dg-qr{gap:6px;margin-bottom:12px;}.dg-qr__img{width:140px;height:140px;padding:6px;}.dg-qr__name{font-size:12.5px;}.dg-steps{padding:10px 12px;margin-bottom:12px;}.dg-steps li{font-size:12.5px;line-height:1.75;}.dg-field{margin-bottom:10px;}.dg-input{height:42px;}.dg-btn{height:44px;}.dg-foot{font-size:11.5px;margin-top:10px;}}'
@@ -241,7 +241,6 @@
 
   function renderForm(noBoot) {
     injectStyle();
-    if (SCAFFOLD) root.classList.add('dg-split');
     var qrSrc = qrAbsolute();
     var mask = buildMask(
       '<div class="dg-brand"><span class="dg-brand__logo">心</span><span class="dg-brand__name">' + TITLE + ' · 演示访问</span></div>' +
@@ -261,7 +260,6 @@
       '<p class="dg-error" id="dg-error"></p>' +
       '<button class="dg-btn" id="dg-submit" type="button">进入演示</button>' +
       '<p class="dg-foot">口令由公众号自动回复，仅用于演示访问控制<br/>演示数据为模拟数据，请勿录入真实业务信息</p>'
-      , noBoot, (SCAFFOLD ? 'dg-mask--split' : '')
     );
 
     var qrImg = mask.querySelector('.dg-qr__img');
@@ -425,11 +423,68 @@
     }
   };
 
+  // ===== URL 带码自动放行（2026-12-08）=====
+  // 公众号回复里的演示链接带 ?code=itxinfei（短写法 ?k=itxinfei），访客点开即自动通过门禁，
+  // 不用再复制粘贴口令。命中后写 12h 会话、把参数从地址栏抹掉，然后直接放行（不 reload）：
+  // 脚本本就在 <head> 同步执行，不注入遮罩宿主即照常渲染；隐私模式写不了 localStorage 时本次也能进。
+  // 仅本地固定码模式（CODE 非空）支持；码不匹配按普通访问处理，照常弹门禁。
+  function urlCode() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var v = q.get('code') || q.get('k') || '';
+      if (!v && location.hash) {
+        var i = location.hash.indexOf('?');
+        if (i > -1) {
+          var hq = new URLSearchParams(location.hash.slice(i + 1));
+          v = hq.get('code') || hq.get('k') || '';
+        }
+      }
+      return v;
+    } catch (e) { return ''; }
+  }
+
+  function stripUrlCode() {
+    try {
+      if (!window.history || !history.replaceState) return;
+      var u = new URL(location.href);
+      u.searchParams.delete('code');
+      u.searchParams.delete('k');
+      var i = u.hash.indexOf('?');
+      if (i > -1) {
+        var hq = new URLSearchParams(u.hash.slice(i + 1));
+        hq.delete('code');
+        hq.delete('k');
+        var rest = hq.toString();
+        u.hash = u.hash.slice(0, i) + (rest ? '?' + rest : '');
+      }
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* 不支持时保留原地址，不影响放行 */ }
+  }
+
+  function unlockFromUrl() {
+    var v = urlCode();
+    if (!v) return false;
+    stripUrlCode();
+    if (!CODE || v.toLowerCase() !== CODE.toLowerCase()) return false;
+    var now = Date.now();
+    writeSession({
+      token: 'url-' + now.toString(36) + '-' + Math.random().toString(36).slice(2, 10),
+      project: PROJECT,
+      loginAt: now,
+      exp: now + LOCAL_TTL_MS
+    });
+    return true;
+  }
+
   // ===== 启动判定 =====
   if (MODE === 'none') {
     renderConfigError();
     return;
   }
+
+  // 链接自带正确访问码：自动通关，不注入任何 UI，宿主照常渲染（首屏仍是该系统的登录页）
+  var fromUrl = unlockFromUrl();
+  if (fromUrl) return;
 
   var session = readSession();
   var unlocked = !!(session && session.exp > Date.now());
