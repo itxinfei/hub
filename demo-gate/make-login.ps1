@@ -18,6 +18,12 @@
 param(
   [string]$Root = 'D:\MyCode',
   [string]$End = '',
+  [string]$Name = '',
+  [string]$Brand = '',
+  [string]$Glyph = '',
+  [string]$Project = '',
+  [string]$Sub = '',
+  [string]$Module = '',
   [switch]$All,
   [switch]$Force,
   [switch]$DryRun
@@ -150,11 +156,13 @@ function New-LoginPage([string]$endDir) {
   $idx = Join-Path $endDir 'index.html'
   if (-not (Test-Path $idx)) { return }
   $c = [IO.File]::ReadAllText($idx)
-  $m = [regex]::Match($c, '<script id="demo-data" type="application/json">(.*?)</script>', 'Singleline')
-  if (-not $m.Success) { Write-Output "SKIP(无 demo-data) $endDir"; return }
-
+  $m = [regex]::Match($c, '<script id="demo-data" type="application/json">(.*?)</script>')
   $d = $null
-  try { $d = $m.Groups[1].Value | ConvertFrom-Json } catch { Write-Output "SKIP(json 解析失败) $endDir"; return }
+  if ($m.Success) { try { $d = $m.Groups[1].Value | ConvertFrom-Json } catch { } }
+  if (-not $d -and $Name) {
+    $d = [pscustomobject]@{ name = $Name; glyph = $Glyph; brand = $Brand; subtitle = $Sub; module = $Module; project = $Project }
+  }
+  if (-not $d) { Write-Output "SKIP(无 demo-data) $endDir"; return }
 
   $tag = [regex]::Match($c, '<script[^>]*demo-gate[^>]*>').Value
   $already = ($tag -match 'data-demo-standalone' -or $tag -match 'data-demo-login')
@@ -213,6 +221,9 @@ function New-LoginPage([string]$endDir) {
   $newC = $c
   if ($tag -match 'data-demo-login=') {
     $newC = $c
+  } elseif ($tag -match 'data-demo-standalone="1"') {
+    # 该端原本错标成「本身就是登录页」但没有登录页：改成先落 login.html，并摘掉 standalone
+    $newC = $newC.Replace('data-demo-standalone="1"', 'data-demo-login="login.html"')
   } elseif ($tag -match 'data-demo-scaffold="1"') {
     $newC = $newC.Replace('data-demo-scaffold="1"', 'data-demo-login="login.html"')
   } elseif ($tag -match 'data-demo-scaffold') {
