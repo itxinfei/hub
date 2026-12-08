@@ -49,6 +49,9 @@
   var LOGIN_PATH = String(ds.demoLogin || '');
   var STANDALONE = ds.demoStandalone === '1';
   var SCAFFOLD = ds.demoScaffold === '1';
+  // 2026-12-08 三次定版：三个开关都没写时，默认按 scaffold 处理——宁可多画一个演示登录页骨架，
+  // 也不允许「后台先渲染再盖遮罩」；登录页/子页显式声明 standalone 或 login 时不受影响。
+  if (!LOGIN_PATH && !STANDALONE) { SCAFFOLD = true; }
   var TTL_MS = Number(ds.demoTtl) || 4 * 60 * 60 * 1000; // B1 模式本地会话兜底有效期 4h（成功时以 Worker expiresAt 为准）
   var LOCAL_TTL_MS = 12 * 60 * 60 * 1000;           // 固定码模式本地会话有效期 12h
   var MODE = CODE ? 'local' : (API ? 'remote' : 'none');
