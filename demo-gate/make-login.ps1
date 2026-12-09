@@ -120,7 +120,7 @@ form{margin-top:26px;display:grid;gap:15px}
     <div class="dlg__card">
       <h1>欢迎回来</h1>
       <p class="dlg__hint">登录后进入 {{TITLEHEAD}}。演示账号已预填，直接点击登录即可。</p>
-      <form id="login-form" novalidate>
+      <form id="login-form" data-demo-captcha novalidate>
         <div class="dlg__field">
           <label for="account">账号</label>
           <input id="account" name="account" type="text" autocomplete="username" value="admin" placeholder="请输入账号">
@@ -148,6 +148,7 @@ form{margin-top:26px;display:grid;gap:15px}
   });
 })();
 </script>
+<script src="{{ASSETS}}demo-captcha.js" defer></script>
 </body>
 </html>
 '@
@@ -175,9 +176,12 @@ function New-LoginPage([string]$endDir) {
   $module = [string]$d.module
   if (-not $brand) { $brand = '#CC0029' }
   if (-not $glyph) { $glyph = 'XF' }
+  # module 若只是店铺/旗舰店名（如「华为官方旗舰店」），不是端类型，不拼进标题，避免「商家中心 · 华为官方旗舰店」
+  $moduleIsShop = $module -match '(旗舰店|专卖店|专营店|门店|店铺|官方店)$'
+  $titleModule = if ($moduleIsShop) { '' } else { $module }
   # 端名里已经带了端说明（如「心飞餐饮 · 收银台」）就不再重复追加，避免「收银台 · 收银台」
-  $titleHead = if ($module -and ($name -notlike "*$module*")) { "$name · $module" } else { $name }
-  if (-not $sub) { $sub = if ($module) { "$module · 演示环境" } else { '心飞软件 · 演示环境' } }
+  $titleHead = if ($titleModule -and ($name -notlike "*$titleModule*")) { "$name · $titleModule" } else { $name }
+  if (-not $sub) { $sub = if ($titleModule) { "$titleModule · 演示环境" } else { '心飞软件 · 演示环境' } }
 
   $bullets = @()
   if ($d.menu) { $bullets = @($d.menu | Select-Object -First 3) }
@@ -232,7 +236,50 @@ function New-LoginPage([string]$endDir) {
     $newC = $newC.Replace('data-demo-code=', 'data-demo-login="login.html" data-demo-code=')
   }
 
+  # 兜底：入口页完全没有 gate 标签（纯单文件 mock，如 taotao/pinyougou），
+  # 上面的 Replace 全部落空；在 </head> 前插入完整 gate 标签（login 模式）。
+  if ($newC -notmatch 'data-demo-login=') {
+    $injectTag = '<script src="' + $gate + '" data-demo-project="' + [string]$d.project + '" data-demo-title="' + $titleHead + '" data-demo-code="itxinfei" data-demo-qrcode="' + $qr + '" data-demo-mp-name="心飞为你飞" data-demo-login="login.html"></script>'
+    if ($newC -match '</head>') {
+      $newC = [regex]::Replace($newC, '</head>', ($injectTag + "`n</head>"), 1)
+    } else {
+      $newC = $injectTag + "`n" + $newC
+    }
+  }
+
   if ($DryRun) { Write-Output "DRY  $endDir  → login.html  [$titleHead / $brand]"; return }
+
+  # 分发内层图形验证码组件到该端公共 assets（真源 hub/demo-gate/demo-captcha.js，与 demo-gate.js 同模式）
+  $captchaSrc = Join-Path $PSScriptRoot 'demo-captcha.js'
+  if (Test-Path -LiteralPath $captchaSrc) {
+    if (-not (Test-Path -LiteralPath $assetsDir)) { New-Item -ItemType Directory -Path $assetsDir -Force | Out-Null }
+    $captchaDst = Join-Path $assetsDir 'demo-captcha.js'
+    if ($Force -or -not (Test-Path -LiteralPath $captchaDst)) {
+      Copy-Item -LiteralPath $captchaSrc -Destination $captchaDst -Force
+    }
+  } else {
+    Write-Output "WARN  未找到验证码真源 $captchaSrc，跳过组件分发"
+  }
+
+  # 分发外层门禁 SDK 与公众号二维码到该端公共 assets/gate（login.html 与入口 index.html 都引用）
+  $gateDir = Join-Path $assetsDir 'gate'
+  if (-not (Test-Path -LiteralPath $gateDir)) { New-Item -ItemType Directory -Path $gateDir -Force | Out-Null }
+  $gateSrc = Join-Path $PSScriptRoot 'demo-gate.js'
+  if (Test-Path -LiteralPath $gateSrc) {
+    $gateDst = Join-Path $gateDir 'demo-gate.js'
+    if ($Force -or -not (Test-Path -LiteralPath $gateDst)) { Copy-Item -LiteralPath $gateSrc -Destination $gateDst -Force }
+  } else {
+    Write-Output "WARN  未找到门禁 SDK 真源 $gateSrc，跳过 gate 分发"
+  }
+  # 二维码：优先 hub/demo-gate/qrcode.jpg；缺失时从任意已接入仓复制（仅兜底，门禁 JS 内联 QR_DATA 已可零请求显示）
+  $qrSrc = Join-Path $PSScriptRoot 'qrcode.jpg'
+  if (-not (Test-Path -LiteralPath $qrSrc)) {
+    $qrSrc = Get-ChildItem 'D:\MyCode\*\docs\demo\assets\gate\qrcode.jpg' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+  }
+  if ($qrSrc -and (Test-Path -LiteralPath $qrSrc)) {
+    $qrDst = Join-Path $gateDir 'qrcode.jpg'
+    if ($Force -or -not (Test-Path -LiteralPath $qrDst)) { Copy-Item -LiteralPath $qrSrc -Destination $qrDst -Force }
+  }
 
   [IO.File]::WriteAllText((Join-Path $endDir 'login.html'), $html, (New-Object System.Text.UTF8Encoding($false)))
   [IO.File]::WriteAllText($idx, $newC, (New-Object System.Text.UTF8Encoding($false)))
