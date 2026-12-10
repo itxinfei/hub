@@ -2,6 +2,10 @@
 
 > 更新时间：2026-12-05（UTC+8）　口径：以各仓库 `docs/demo/` 实际目录 + `sites.html` 收录为准
 > 规则：先 curl 测线上，200 且标题为 demo title 才是真入口（含「演示环境 · 心飞软件」水印才完整）；别人做完的项目直接补文档不重建。
+>
+> **2026-12-10 注：本表为历史台账。taotao-parent / pinyougou-parent（末行 5 端）已决定重构改名并从 sites.html、hub 首页在维护区与公众号规则下线，现行演示口径为 14 个项目 / 39 入口；下表其余行的历史完成事实保留，现行入口以 `sites.html` 为准。**
+>
+> **2026-12-10 第二批清理：电商类 7 个（taotao-parent、pinyougou-parent、gmall、changgou-parent、e3-parent、qingcheng、leyou-parent）与尚硅谷类 5 个（yygh-parent、shangrongbao、atcrowdfunding、guli_parent、meinian_parent）共 12 个仓库，本地目录与 GitHub 私有仓均已删除（GitHub 52→40、本地 52→40）；hub 首页 ARCHIVE 与 `hub/archive/` 同步移除其中 10 个归档项（taotao/pinyougou 本不在 ARCHIVE），归档区 28→18。**
 
 ## 已完成（18 项目 44 端，hub 已收录）
 
@@ -24,7 +28,7 @@
 | xfcj | 1 端（desktop） | 无前缀 `/demo/` | 无前端工程例外 |
 | xfmd | 1 端（desktop） | 无前缀 `/demo/` | |
 | itxinfei-cloud | 1 端（admin） | 带前缀 `/itxinfei-cloud/demo/` | 双平台一致，前端产物已并入仓库 docs |
-| taotao-parent / pinyougou-parent | 5 端（taotao 2 / pinyougou 3） | 无前缀 `/demo/` | 学习项目演示 |
+| ~~taotao-parent / pinyougou-parent~~ | ~~5 端（taotao 2 / pinyougou 3）~~ | 无前缀 `/demo/` | **2026-12-10 已废弃下线，待重构改名，历史记录** |
 
 ## 待建
 

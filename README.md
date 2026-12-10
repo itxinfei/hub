@@ -2,11 +2,11 @@
 
 # 心飞系列 · 项目导航
 
-心飞为你飞在 GitHub 上的 48 个项目：20 个在维护，28 个学习归档。
+心飞为你飞在 GitHub 上的 36 个项目：18 个在维护，18 个学习归档。
 
 **网页版导航：<https://itxinfei-hub.pages.dev/> · <https://itxinfei.github.io/hub/>**（支持按名称 / 技术栈 / 业务搜索，维护与归档分类筛选）
 
-**官网与演示地址清单：<https://itxinfei-hub.pages.dev/sites.html>（Cloudflare）· <https://itxinfei.github.io/hub/sites.html>（GitHub Pages）**（20 个官网 + 44 个演示入口，双平台链接，2026-12-04 线上逐条实测）
+**官网与演示地址清单：<https://itxinfei-hub.pages.dev/sites.html>（Cloudflare）· <https://itxinfei.github.io/hub/sites.html>（GitHub Pages）**（18 个官网 + 39 个演示入口，双平台链接，2026-12-04 线上逐条实测；2026-12-10 摘除 taotao-parent、pinyougou-parent 旧电商学习项目在线入口，待重构改名）
 
 <a href="#在维护的项目">在维护的项目</a> •
 <a href="#归档的学习仓库">归档的学习仓库</a> •
@@ -40,8 +40,8 @@
 | [心飞抽奖](https://github.com/itxinfei/xfcj) | 跑在会议室投影上的现场抽奖，双窗口、断网可用、结果可复现 | Python | [GitHub](https://itxinfei.github.io/xfcj/) · [Cloudflare](https://itxinfei-xfcj.pages.dev/xfcj/) |
 | [产品经理全链路 AI 工作流](https://github.com/itxinfei/pm-ai-skill) | 76 个产品经理能力模块，从需求发现到自我迭代 | JavaScript | [GitHub](https://itxinfei.github.io/pm-ai-skill/) |
 | [Itxinfei Cloud](https://github.com/itxinfei/itxinfei-cloud) | 微服务快速开发平台，Spring Boot 4 后端与 Vue3 前端同仓，权限、代码生成与多租户 | Java | [GitHub](https://itxinfei.github.io/itxinfei-cloud/) · [Cloudflare](https://itxinfei-cloud.pages.dev/itxinfei-cloud/) |
-| [心飞淘淘](https://github.com/itxinfei/taotao-parent) | 淘淘商城，商品、搜索、购物车、订单全流程 | CSS | [GitHub](https://itxinfei.github.io/taotao-parent/) · [Cloudflare](https://itxinfei-taotao-parent.pages.dev/) · [后台演示](https://itxinfei-taotao-parent.pages.dev/demo/admin/) · [前台商城](https://itxinfei-taotao-parent.pages.dev/demo/app/) |
-| [心飞优购](https://github.com/itxinfei/pinyougou-parent) | 品优购，运营商 + 商家 + 门户 + 搜索 | JavaScript | [Cloudflare](https://itxinfei-pinyougou-parent.pages.dev/pinyougou-parent/) · [GitHub](https://itxinfei.github.io/pinyougou-parent/) |
+
+> 注：taotao-parent（心飞淘淘）、pinyougou-parent（心飞优购）为早期电商学习项目，2026-12-10 起从在维护列表与在线演示摘除，待重构改名后重新上线；本地仓库与历史 Pages 暂保留。
 
 ---
 
@@ -52,30 +52,20 @@
 | 项目 | 说明 | 最后推送 |
 |------|------|----------|
 | [闪聚支付](https://github.com/itxinfei/shanjupay) | 聚合支付平台，微信、支付宝、银联多通道 | 2025-12-23 |
-| [谷粒商城](https://github.com/itxinfei/gmall) | 微服务电商，商品、购物车、订单、秒杀 | 2025-12-23 |
 | [学成在线](https://github.com/itxinfei/xuecheng-parent) | 在线教育平台 | 2025-05-18 |
 | [集信达](https://github.com/itxinfei/jixinda) | 短信服务平台 | 2025-05-16 |
 | [亿可控](https://github.com/itxinfei/yikekong) | 物联网设备监控 | 2025-05-16 |
 | [汇客 CRM](https://github.com/itxinfei/huike-parent) | 客户关系管理 | 2024-08-04 |
 | [黑马点评](https://github.com/itxinfei/hm-dianping) | Redis 实战项目 | 2024-03-15 |
 | [黑马顺风车](https://github.com/itxinfei/hitch) | 顺风车出行平台 | 2023-09-19 |
-| [尚医通](https://github.com/itxinfei/yygh-parent) | 预约挂号平台 | 2023-04-03 |
-| [尚筹网](https://github.com/itxinfei/atcrowdfunding) | 众筹平台 | 2023-04-03 |
-| [宜立方商城](https://github.com/itxinfei/e3-parent) | 电商平台 | 2023-04-03 |
-| [青橙商城](https://github.com/itxinfei/qingcheng) | 电商平台 | 2023-04-03 |
 | [网约车 OnlineTaxi](https://github.com/itxinfei/online-taxi-parent) | 网约车服务拆分项目 | 2023-04-03 |
 | [黑马面面](https://github.com/itxinfei/heima-mm) | 面试题库项目 | 2023-04-03 |
 | [充吧](https://github.com/itxinfei/chongba-parent) | 虚拟充值交易 | 2023-04-03 |
 | [P2P 金融](https://github.com/itxinfei/itcast_p2p) | 网络借贷平台 | 2023-04-03 |
-| [尚融宝](https://github.com/itxinfei/shangrongbao) | 金融理财平台 | 2023-04-03 |
-| [谷粒学院](https://github.com/itxinfei/guli_parent) | 在线教育平台 | 2023-04-03 |
 | [SaaS-IHRM](https://github.com/itxinfei/ihrm_parent) | 人力资源管理 | 2023-04-03 |
 | [十次方](https://github.com/itxinfei/tensquare-parent) | 社交平台 | 2023-04-03 |
-| [畅购商城](https://github.com/itxinfei/changgou-parent) | B2C 电商平台 | 2023-04-03 |
 | [carkeeper](https://github.com/itxinfei/carkeeper) | 汽车后市场项目（README 为空） | 2023-04-03 |
 | [冰眼冷链](https://github.com/itxinfei/cold) | 冷链物流平台 | 2023-04-03 |
-| [乐优商城](https://github.com/itxinfei/leyou-parent) | 电商平台 | 2023-04-03 |
-| [美年旅游](https://github.com/itxinfei/meinian_parent) | 旅游平台 | 2023-04-03 |
 | [立可得](https://github.com/itxinfei/lkd_parent) | 智能货柜 | 2023-04-03 |
 | [好客租房](https://github.com/itxinfei/haoke) | 租房平台 | 2023-04-03 |
 | [智牛股](https://github.com/itxinfei/bulls-stock) | 股票交易 | 2023-04-03 |
@@ -86,10 +76,10 @@
 
 | 分类 | 数量 | 口径 |
 |------|------|------|
-| 在维护的项目 | 20 | 2026 年内有推送 |
-| 归档的学习仓库 | 28 | 2025 年及以前 |
-| **仓库合计** | **48** | 不含本导航仓库 hub 与个人主页仓库 itxinfei |
-| 官网与演示 | 127 条地址 | 20 个官网（19 个双平台 + 1 个仅 GitHub = 39 条）与 44 个演示入口（88 条），全部实测可访问 |
+| 在维护的项目 | 18 | 2026 年内有推送（2026-12-10 摘除 taotao/pinyougou 后） |
+| 归档的学习仓库 | 18 | 2025 年及以前（2026-12-10 删除电商类与尚硅谷类共 10 个后） |
+| **仓库合计** | **36** | 不含本导航仓库 hub 与个人主页仓库 itxinfei；GitHub 实际 40 个（另含 hub/itxinfei/itxinfei.github.io/astro-sites 等 4 个基础设施仓） |
+| 官网与演示 | 115 条地址 | 18 个官网（17 个双平台 + 1 个仅 GitHub = 35 条）与 39 个演示入口（78 条），2026-12-04 逐条实测 200；taotao/pinyougou 历史地址已下线 |
 
 ---
 
