@@ -51,24 +51,24 @@
 
 | 项目 | 说明 | 最后推送 |
 |------|------|----------|
-| [闪聚支付](https://github.com/itxinfei/itxinfei-pay) | 聚合支付平台，微信、支付宝、银联多通道 | 2025-12-23 |
-| [学成在线](https://github.com/itxinfei/itxinfei-edu) | 在线教育平台 | 2025-05-18 |
-| [集信达](https://github.com/itxinfei/itxinfei-sms) | 短信服务平台 | 2025-05-16 |
-| [亿可控](https://github.com/itxinfei/itxinfei-iot) | 物联网设备监控 | 2025-05-16 |
-| [汇客 CRM](https://github.com/itxinfei/itxinfei-crm) | 客户关系管理 | 2024-08-04 |
+| [心飞聚付](https://github.com/itxinfei/itxinfei-pay) | 聚合支付平台，微信、支付宝、银联多通道 | 2025-12-23 |
+| [心飞学堂](https://github.com/itxinfei/itxinfei-edu) | 在线教育平台 | 2025-05-18 |
+| [心飞信达](https://github.com/itxinfei/itxinfei-sms) | 短信服务平台 | 2025-05-16 |
+| [心飞物控](https://github.com/itxinfei/itxinfei-iot) | 物联网设备监控 | 2025-05-16 |
+| [心飞客管](https://github.com/itxinfei/itxinfei-crm) | 客户关系管理 | 2024-08-04 |
 | [心飞点评](https://github.com/itxinfei/itxinfei-review) | Redis 实战项目 | 2024-03-15 |
 | [心飞顺风车](https://github.com/itxinfei/hitch) | 顺风车出行平台 | 2023-09-19 |
-| [网约车 OnlineTaxi](https://github.com/itxinfei/itxinfei-taxi) | 网约车服务拆分项目 | 2023-04-03 |
-| [心飞面面](https://github.com/itxinfei/itxinfei-interview) | 面试题库项目 | 2023-04-03 |
-| [充吧](https://github.com/itxinfei/itxinfei-recharge) | 虚拟充值交易 | 2023-04-03 |
-| [P2P 金融](https://github.com/itxinfei/itxinfei-p2p) | 网络借贷平台 | 2023-04-03 |
-| [SaaS-IHRM](https://github.com/itxinfei/itxinfei-hrm) | 人力资源管理 | 2023-04-03 |
-| [十次方](https://github.com/itxinfei/itxinfei-social) | 社交平台 | 2023-04-03 |
+| [心飞约车](https://github.com/itxinfei/itxinfei-taxi) | 网约车服务拆分项目 | 2023-04-03 |
+| [心飞题库](https://github.com/itxinfei/itxinfei-interview) | 面试题库项目 | 2023-04-03 |
+| [心飞充吧](https://github.com/itxinfei/itxinfei-recharge) | 虚拟充值交易 | 2023-04-03 |
+| [心飞贷联](https://github.com/itxinfei/itxinfei-p2p) | 网络借贷平台 | 2023-04-03 |
+| [心飞人力](https://github.com/itxinfei/itxinfei-hrm) | 人力资源管理 | 2023-04-03 |
+| [心飞社交](https://github.com/itxinfei/itxinfei-social) | 社交平台 | 2023-04-03 |
 | [carkeeper](https://github.com/itxinfei/itxinfei-carkeeper) | 汽车后市场项目（README 为空） | 2023-04-03 |
-| [冰眼冷链](https://github.com/itxinfei/cold) | 冷链物流平台 | 2023-04-03 |
-| [立可得](https://github.com/itxinfei/itxinfei-smartcabinet) | 智能货柜 | 2023-04-03 |
-| [好客租房](https://github.com/itxinfei/itxinfei-rental) | 租房平台 | 2023-04-03 |
-| [智牛股](https://github.com/itxinfei/itxinfei-stock) | 股票交易 | 2023-04-03 |
+| [心飞冷链](https://github.com/itxinfei/cold) | 冷链物流平台 | 2023-04-03 |
+| [心飞货柜](https://github.com/itxinfei/itxinfei-smartcabinet) | 智能货柜 | 2023-04-03 |
+| [心飞租房](https://github.com/itxinfei/itxinfei-rental) | 租房平台 | 2023-04-03 |
+| [心飞智投](https://github.com/itxinfei/itxinfei-stock) | 股票交易 | 2023-04-03 |
 
 ---
 
