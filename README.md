@@ -56,10 +56,10 @@
 | [集信达](https://github.com/itxinfei/itxinfei-sms) | 短信服务平台 | 2025-05-16 |
 | [亿可控](https://github.com/itxinfei/itxinfei-iot) | 物联网设备监控 | 2025-05-16 |
 | [汇客 CRM](https://github.com/itxinfei/itxinfei-crm) | 客户关系管理 | 2024-08-04 |
-| [黑马点评](https://github.com/itxinfei/itxinfei-review) | Redis 实战项目 | 2024-03-15 |
-| [黑马顺风车](https://github.com/itxinfei/hitch) | 顺风车出行平台 | 2023-09-19 |
+| [心飞点评](https://github.com/itxinfei/itxinfei-review) | Redis 实战项目 | 2024-03-15 |
+| [心飞顺风车](https://github.com/itxinfei/hitch) | 顺风车出行平台 | 2023-09-19 |
 | [网约车 OnlineTaxi](https://github.com/itxinfei/itxinfei-taxi) | 网约车服务拆分项目 | 2023-04-03 |
-| [黑马面面](https://github.com/itxinfei/itxinfei-interview) | 面试题库项目 | 2023-04-03 |
+| [心飞面面](https://github.com/itxinfei/itxinfei-interview) | 面试题库项目 | 2023-04-03 |
 | [充吧](https://github.com/itxinfei/itxinfei-recharge) | 虚拟充值交易 | 2023-04-03 |
 | [P2P 金融](https://github.com/itxinfei/itxinfei-p2p) | 网络借贷平台 | 2023-04-03 |
 | [SaaS-IHRM](https://github.com/itxinfei/itxinfei-hrm) | 人力资源管理 | 2023-04-03 |
