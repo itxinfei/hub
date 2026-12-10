@@ -22,22 +22,22 @@
 
 | 项目 | 说明 | 语言 | 在线演示 |
 |------|------|------|----------|
-| [心飞物流 TMS](https://github.com/itxinfei/xfwl) | 四端协同（管理 / 客户 / 快递员 / 司机），寄件到签收结算全链路 | Java | [GitHub](https://itxinfei.github.io/xfwl/) · [Cloudflare](https://itxinfei-xfwl.pages.dev/xfwl/) |
-| [心飞仓储 WMS](https://github.com/itxinfei/xfwms) | 多租户仓储执行，入库 / 上架 / 拣货 / 交接 / 盘点 / 库存 / PDA | Java | [GitHub](https://itxinfei.github.io/xfwms/) · [Cloudflare](https://itxinfei-xfwms.pages.dev/xfwms/) |
-| [心飞外卖](https://github.com/itxinfei/xfwm) | 堂食、外卖、进销存与配送，后台 / 点餐 H5 / 骑手 H5 共用一套后端 | Java | [GitHub](https://itxinfei.github.io/xfwm/) · [Cloudflare](https://itxinfei-xfwm.pages.dev/xfwm/) |
-| [心飞餐饮](https://github.com/itxinfei/xfcy) | 多租户餐饮 SaaS，运营中心 / 商家管家 / 触屏收银 / 扫码点餐 | Vue | [GitHub](https://itxinfei.github.io/xfcy/) · [Cloudflare](https://itxinfei-xfcy.pages.dev/xfcy/) |
-| [心飞家政](https://github.com/itxinfei/xfjz) | 用户小程序 / 服务 APP / 机构 PC / 运营 PC 四端 O2O | Java | [GitHub](https://itxinfei.github.io/xfjz/) · [Cloudflare](https://itxinfei-xfjz.pages.dev/xfjz/) · [后台演示](https://itxinfei-xfjz.pages.dev/demo/admin/) · [用户端](https://itxinfei-xfjz.pages.dev/demo/user/) · [服务人员端](https://itxinfei-xfjz.pages.dev/demo/staff/) |
-| [心飞到家](https://github.com/itxinfei/xfdj) | 上门推拿 O2O，24 小时预约、接单、派单 | Java | [GitHub](https://itxinfei.github.io/xfdj/) · [Cloudflare](https://itxinfei-xfdj.pages.dev/xfdj/) |
-| [心飞金融](https://github.com/itxinfei/xfjr) | 理财、借贷、风控、存管一体的互联网金融系统 | Java | [GitHub](https://itxinfei.github.io/xfjr/) · [Cloudflare](https://itxinfei-xfjr.pages.dev/xfjr/) |
-| [心飞健康](https://github.com/itxinfei/xfjk) | 体检中心业务后台，检查项维护到危急值提醒 | Java | [GitHub](https://itxinfei.github.io/xfjk/) · [Cloudflare](https://itxinfei-xfjk.pages.dev/xfjk/) |
-| [心飞养老](https://github.com/itxinfei/xfyl) | 长者入住到退住的完整业务，院方后台 + 家属端 | Java | [GitHub](https://itxinfei.github.io/xfyl/) · [Cloudflare](https://itxinfei-xfyl.pages.dev/xfyl/) |
+| [心飞物流 TMS](https://github.com/itxinfei/itxinfei-logistics) | 四端协同（管理 / 客户 / 快递员 / 司机），寄件到签收结算全链路 | Java | [GitHub](https://itxinfei.github.io/xfwl/) · [Cloudflare](https://itxinfei-xfwl.pages.dev/xfwl/) |
+| [心飞仓储 WMS](https://github.com/itxinfei/itxinfei-wms) | 多租户仓储执行，入库 / 上架 / 拣货 / 交接 / 盘点 / 库存 / PDA | Java | [GitHub](https://itxinfei.github.io/xfwms/) · [Cloudflare](https://itxinfei-xfwms.pages.dev/xfwms/) |
+| [心飞外卖](https://github.com/itxinfei/itxinfei-takeout) | 堂食、外卖、进销存与配送，后台 / 点餐 H5 / 骑手 H5 共用一套后端 | Java | [GitHub](https://itxinfei.github.io/xfwm/) · [Cloudflare](https://itxinfei-xfwm.pages.dev/xfwm/) |
+| [心飞餐饮](https://github.com/itxinfei/itxinfei-catering) | 多租户餐饮 SaaS，运营中心 / 商家管家 / 触屏收银 / 扫码点餐 | Vue | [GitHub](https://itxinfei.github.io/xfcy/) · [Cloudflare](https://itxinfei-xfcy.pages.dev/xfcy/) |
+| [心飞家政](https://github.com/itxinfei/itxinfei-housekeeping) | 用户小程序 / 服务 APP / 机构 PC / 运营 PC 四端 O2O | Java | [GitHub](https://itxinfei.github.io/xfjz/) · [Cloudflare](https://itxinfei-xfjz.pages.dev/xfjz/) · [后台演示](https://itxinfei-xfjz.pages.dev/demo/admin/) · [用户端](https://itxinfei-xfjz.pages.dev/demo/user/) · [服务人员端](https://itxinfei-xfjz.pages.dev/demo/staff/) |
+| [心飞到家](https://github.com/itxinfei/itxinfei-onsite) | 上门推拿 O2O，24 小时预约、接单、派单 | Java | [GitHub](https://itxinfei.github.io/xfdj/) · [Cloudflare](https://itxinfei-xfdj.pages.dev/xfdj/) |
+| [心飞金融](https://github.com/itxinfei/itxinfei-finance) | 理财、借贷、风控、存管一体的互联网金融系统 | Java | [GitHub](https://itxinfei.github.io/xfjr/) · [Cloudflare](https://itxinfei-xfjr.pages.dev/xfjr/) |
+| [心飞健康](https://github.com/itxinfei/itxinfei-health) | 体检中心业务后台，检查项维护到危急值提醒 | Java | [GitHub](https://itxinfei.github.io/xfjk/) · [Cloudflare](https://itxinfei-xfjk.pages.dev/xfjk/) |
+| [心飞养老](https://github.com/itxinfei/itxinfei-eldercare) | 长者入住到退住的完整业务，院方后台 + 家属端 | Java | [GitHub](https://itxinfei.github.io/xfyl/) · [Cloudflare](https://itxinfei-xfyl.pages.dev/xfyl/) |
 | [心飞交友](https://github.com/itxinfei/xfjy) | 陌生人社交，卡片匹配 / 圈子 / 短视频 / IM / 会员 / 内容审核 | Vue | [GitHub](https://itxinfei.github.io/xfjy/) · [Cloudflare](https://itxinfei-xfjy.pages.dev/xfjy/) |
-| [心飞头条](https://github.com/itxinfei/xftt) | 微服务 + 大数据资讯平台，三端一体 | Java | [GitHub](https://itxinfei.github.io/xftt/) · [Cloudflare](https://itxinfei-xftt.pages.dev/xftt/) |
-| [心飞 IM](https://github.com/itxinfei/xfim) | IM 加协同办公服务端，消息 / 审批 / 考勤 / 云盘 / 会议 | Java | [GitHub](https://itxinfei.github.io/xfim/) · [Cloudflare](https://itxinfei-xfim.pages.dev/xfim/) |
-| [心飞呼叫](https://github.com/itxinfei/xfhj) | 开源 AI 呼叫中心 | Java | [GitHub](https://itxinfei.github.io/xfhj/) · [Cloudflare](https://itxinfei-xfhj.pages.dev/xfhj/) |
-| [心飞权限](https://github.com/itxinfei/xfqx) | Spring Cloud 权限脚手架，网关统一鉴权 + JWT，一套底座挂多个业务系统 | Vue | [GitHub](https://itxinfei.github.io/xfqx/) · [Cloudflare](https://itxinfei-xfqx.pages.dev/xfqx/) |
-| [心飞 MD](https://github.com/itxinfei/xfmd) | 本地优先的 Markdown 编辑器，落盘纯文本，断网可用 | JavaScript | [GitHub](https://itxinfei.github.io/xfmd/) · [Cloudflare](https://itxinfei-xfmd.pages.dev/xfmd/) |
-| [心飞抽奖](https://github.com/itxinfei/xfcj) | 跑在会议室投影上的现场抽奖，双窗口、断网可用、结果可复现 | Python | [GitHub](https://itxinfei.github.io/xfcj/) · [Cloudflare](https://itxinfei-xfcj.pages.dev/xfcj/) |
+| [心飞头条](https://github.com/itxinfei/itxinfei-news) | 微服务 + 大数据资讯平台，三端一体 | Java | [GitHub](https://itxinfei.github.io/xftt/) · [Cloudflare](https://itxinfei-xftt.pages.dev/xftt/) |
+| [心飞 IM](https://github.com/itxinfei/itxinfei-im) | IM 加协同办公服务端，消息 / 审批 / 考勤 / 云盘 / 会议 | Java | [GitHub](https://itxinfei.github.io/xfim/) · [Cloudflare](https://itxinfei-xfim.pages.dev/xfim/) |
+| [心飞呼叫](https://github.com/itxinfei/itxinfei-callcenter) | 开源 AI 呼叫中心 | Java | [GitHub](https://itxinfei.github.io/xfhj/) · [Cloudflare](https://itxinfei-xfhj.pages.dev/xfhj/) |
+| [心飞权限](https://github.com/itxinfei/itxinfei-auth) | Spring Cloud 权限脚手架，网关统一鉴权 + JWT，一套底座挂多个业务系统 | Vue | [GitHub](https://itxinfei.github.io/xfqx/) · [Cloudflare](https://itxinfei-xfqx.pages.dev/xfqx/) |
+| [心飞 MD](https://github.com/itxinfei/itxinfei-markdown) | 本地优先的 Markdown 编辑器，落盘纯文本，断网可用 | JavaScript | [GitHub](https://itxinfei.github.io/xfmd/) · [Cloudflare](https://itxinfei-xfmd.pages.dev/xfmd/) |
+| [心飞抽奖](https://github.com/itxinfei/itxinfei-lottery) | 跑在会议室投影上的现场抽奖，双窗口、断网可用、结果可复现 | Python | [GitHub](https://itxinfei.github.io/xfcj/) · [Cloudflare](https://itxinfei-xfcj.pages.dev/xfcj/) |
 | [产品经理全链路 AI 工作流](https://github.com/itxinfei/pm-ai-skill) | 76 个产品经理能力模块，从需求发现到自我迭代 | JavaScript | [GitHub](https://itxinfei.github.io/pm-ai-skill/) |
 | [Itxinfei Cloud](https://github.com/itxinfei/itxinfei-cloud) | 微服务快速开发平台，Spring Boot 4 后端与 Vue3 前端同仓，权限、代码生成与多租户 | Java | [GitHub](https://itxinfei.github.io/itxinfei-cloud/) · [Cloudflare](https://itxinfei-cloud.pages.dev/itxinfei-cloud/) |
 
@@ -51,24 +51,24 @@
 
 | 项目 | 说明 | 最后推送 |
 |------|------|----------|
-| [闪聚支付](https://github.com/itxinfei/shanjupay) | 聚合支付平台，微信、支付宝、银联多通道 | 2025-12-23 |
-| [学成在线](https://github.com/itxinfei/xuecheng-parent) | 在线教育平台 | 2025-05-18 |
-| [集信达](https://github.com/itxinfei/jixinda) | 短信服务平台 | 2025-05-16 |
-| [亿可控](https://github.com/itxinfei/yikekong) | 物联网设备监控 | 2025-05-16 |
-| [汇客 CRM](https://github.com/itxinfei/huike-parent) | 客户关系管理 | 2024-08-04 |
-| [黑马点评](https://github.com/itxinfei/hm-dianping) | Redis 实战项目 | 2024-03-15 |
+| [闪聚支付](https://github.com/itxinfei/itxinfei-pay) | 聚合支付平台，微信、支付宝、银联多通道 | 2025-12-23 |
+| [学成在线](https://github.com/itxinfei/itxinfei-edu) | 在线教育平台 | 2025-05-18 |
+| [集信达](https://github.com/itxinfei/itxinfei-sms) | 短信服务平台 | 2025-05-16 |
+| [亿可控](https://github.com/itxinfei/itxinfei-iot) | 物联网设备监控 | 2025-05-16 |
+| [汇客 CRM](https://github.com/itxinfei/itxinfei-crm) | 客户关系管理 | 2024-08-04 |
+| [黑马点评](https://github.com/itxinfei/itxinfei-review) | Redis 实战项目 | 2024-03-15 |
 | [黑马顺风车](https://github.com/itxinfei/hitch) | 顺风车出行平台 | 2023-09-19 |
-| [网约车 OnlineTaxi](https://github.com/itxinfei/online-taxi-parent) | 网约车服务拆分项目 | 2023-04-03 |
-| [黑马面面](https://github.com/itxinfei/heima-mm) | 面试题库项目 | 2023-04-03 |
-| [充吧](https://github.com/itxinfei/chongba-parent) | 虚拟充值交易 | 2023-04-03 |
-| [P2P 金融](https://github.com/itxinfei/itcast_p2p) | 网络借贷平台 | 2023-04-03 |
-| [SaaS-IHRM](https://github.com/itxinfei/ihrm_parent) | 人力资源管理 | 2023-04-03 |
-| [十次方](https://github.com/itxinfei/tensquare-parent) | 社交平台 | 2023-04-03 |
-| [carkeeper](https://github.com/itxinfei/carkeeper) | 汽车后市场项目（README 为空） | 2023-04-03 |
+| [网约车 OnlineTaxi](https://github.com/itxinfei/itxinfei-taxi) | 网约车服务拆分项目 | 2023-04-03 |
+| [黑马面面](https://github.com/itxinfei/itxinfei-interview) | 面试题库项目 | 2023-04-03 |
+| [充吧](https://github.com/itxinfei/itxinfei-recharge) | 虚拟充值交易 | 2023-04-03 |
+| [P2P 金融](https://github.com/itxinfei/itxinfei-p2p) | 网络借贷平台 | 2023-04-03 |
+| [SaaS-IHRM](https://github.com/itxinfei/itxinfei-hrm) | 人力资源管理 | 2023-04-03 |
+| [十次方](https://github.com/itxinfei/itxinfei-social) | 社交平台 | 2023-04-03 |
+| [carkeeper](https://github.com/itxinfei/itxinfei-carkeeper) | 汽车后市场项目（README 为空） | 2023-04-03 |
 | [冰眼冷链](https://github.com/itxinfei/cold) | 冷链物流平台 | 2023-04-03 |
-| [立可得](https://github.com/itxinfei/lkd_parent) | 智能货柜 | 2023-04-03 |
-| [好客租房](https://github.com/itxinfei/haoke) | 租房平台 | 2023-04-03 |
-| [智牛股](https://github.com/itxinfei/bulls-stock) | 股票交易 | 2023-04-03 |
+| [立可得](https://github.com/itxinfei/itxinfei-smartcabinet) | 智能货柜 | 2023-04-03 |
+| [好客租房](https://github.com/itxinfei/itxinfei-rental) | 租房平台 | 2023-04-03 |
+| [智牛股](https://github.com/itxinfei/itxinfei-stock) | 股票交易 | 2023-04-03 |
 
 ---
 
