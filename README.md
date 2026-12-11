@@ -6,7 +6,7 @@
 
 **网页版导航：<https://itxinfei-hub.pages.dev/> · <https://itxinfei.github.io/hub/>**（支持按名称 / 技术栈 / 业务搜索，维护与归档分类筛选）
 
-**官网与演示地址清单：<https://itxinfei-hub.pages.dev/sites.html>（Cloudflare）· <https://itxinfei.github.io/hub/sites.html>（GitHub Pages）**（18 个官网 + 39 个演示入口，双平台链接，2026-12-04 线上逐条实测；2026-12-10 摘除 taotao-parent、pinyougou-parent 旧电商学习项目在线入口，待重构改名）
+**官网与演示地址清单：<https://itxinfei-hub.pages.dev/sites.html>（Cloudflare）· <https://itxinfei.github.io/hub/sites.html>（GitHub Pages）**（18 个官网 + 39 个演示入口，双平台链接，2026-12-04 线上逐条实测）
 
 <a href="#在维护的项目">在维护的项目</a> •
 <a href="#归档的学习仓库">归档的学习仓库</a> •
@@ -41,7 +41,7 @@
 | [产品经理全链路 AI 工作流](https://github.com/itxinfei/pm-ai-skill) | 76 个产品经理能力模块，从需求发现到自我迭代 | JavaScript | [GitHub](https://itxinfei.github.io/pm-ai-skill/) |
 | [Itxinfei Cloud](https://github.com/itxinfei/itxinfei-cloud) | 微服务快速开发平台，Spring Boot 4 后端与 Vue3 前端同仓，权限、代码生成与多租户 | Java | [GitHub](https://itxinfei.github.io/itxinfei-cloud/) · [Cloudflare](https://itxinfei-cloud.pages.dev/itxinfei-cloud/) |
 
-> 注：taotao-parent（心飞淘淘）、pinyougou-parent（心飞优购）为早期电商学习项目，2026-12-10 起从在维护列表与在线演示摘除，待重构改名后重新上线；本地仓库与历史 Pages 暂保留。
+> 注：本清单只收录已完成心飞品牌化的仓库，未更名仓库不在列表内。
 
 ---
 
@@ -76,10 +76,10 @@
 
 | 分类 | 数量 | 口径 |
 |------|------|------|
-| 在维护的项目 | 18 | 2026 年内有推送（2026-12-10 摘除 taotao/pinyougou 后） |
+| 在维护的项目 | 18 | 2026 年内有推送 |
 | 归档的学习仓库 | 18 | 2025 年及以前（2026-12-10 删除电商类与尚硅谷类共 10 个后） |
 | **仓库合计** | **36** | 不含本导航仓库 hub 与个人主页仓库 itxinfei；GitHub 实际 40 个（另含 hub/itxinfei/itxinfei.github.io/astro-sites 等 4 个基础设施仓） |
-| 官网与演示 | 115 条地址 | 18 个官网（17 个双平台 + 1 个仅 GitHub = 35 条）与 39 个演示入口（78 条），2026-12-04 逐条实测 200；taotao/pinyougou 历史地址已下线 |
+| 官网与演示 | 115 条地址 | 18 个官网（17 个双平台 + 1 个仅 GitHub = 35 条）与 39 个演示入口（78 条），2026-12-04 逐条实测 200 |
 
 ---
 
