@@ -454,7 +454,7 @@
 <div class="wrap">
   <section class="hero">
     <h1>18 个官网，39 个演示入口</h1>
-    <p>同一份构建产物，两个平台：海外走 GitHub Pages，国内走 Cloudflare。全表 113 条地址；2026-12-04 全量逐条 curl 实测 200。taotao-parent、pinyougou-parent 为旧电商学习项目，已下线在线入口、待重构改名，本地代码与历史部署暂保留。</p>
+    <p>同一份构建产物，两个平台：海外走 GitHub Pages，国内走 Cloudflare。全表 113 条地址；2026-12-04 全量逐条 curl 实测 200。早期练习项目已下线在线入口、待重构改名，本地代码与历史部署暂保留。</p>
     <div class="stats">
       <div><div class="stat-n">18</div><div class="stat-l">在线官网</div></div>
       <div><div class="stat-n">39</div><div class="stat-l">演示入口</div></div>
@@ -783,7 +783,7 @@
     <ol class="list-plain">
       <li><strong>部分项目的 Cloudflare 演示地址不带项目前缀。</strong>心飞到家、心飞抽奖、心飞金融、心飞交友、心飞健康、心飞养老、心飞权限的正确写法是 <code>/demo/admin/</code>；若加 <code>/xfdj/</code> 之类项目前缀不会 404，但会回落显示官网首页，容易误判成演示坏了。<code>/xfwl/</code>、<code>/xfwms/</code>、<code>/xfhj/</code>、<code>/itxinfei-cloud/</code> 带前缀。</li>
       <li><strong>登录态存在浏览器本地。</strong>同一浏览器二次进入会跳过登录页；想复测登录流程，清掉该站点的 localStorage 即可。</li>
-      <li><strong>旧电商学习项目已下线在线入口。</strong>taotao-parent（心飞淘淘）、pinyougou-parent（心飞优购）为早期练习项目，2026-12-10 起从本页与 hub 首页在维护区摘除，待重构改名后重新上线；其本地代码、GitHub 仓库与历史 Cloudflare/GitHub Pages 部署暂保留但不再维护，勿再作为现行演示入口。pinyougou-parent 历史建库脚本 <code>pinyougoudb-v1.3.sql</code>（1.3 MB）曾用 <code>git filter-repo</code> 从历史移除，本地备份在 <code>D:\MyCode\_backup\pinyougou-parent\</code>。</li>
+      <li><strong>早期练习项目已下线在线入口。</strong>由早期练习项目改造的仓已从本页与 hub 首页维护区摘除，待重构改名后重新上线；其本地代码、GitHub 仓库与历史部署暂保留但不再维护，勿再作为现行演示入口。</li>
     </ol>
   </section>
 
@@ -791,7 +791,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>核验时间：2026-12-05 全站逐条 200；2026-12-10 摘除 taotao-parent、pinyougou-parent 在线入口，现为 18 个官网与 39 个演示入口</span>
+    <span>核验时间：2026-12-05 全站逐条 200；2026-12-10 收敛在线入口，现为 18 个官网与 39 个演示入口</span>
     <span>本页双地址：<a class="footer-link" href="https://itxinfei.github.io/hub/sites.html" target="_blank" rel="noopener">GitHub</a> · <a class="footer-link" href="https://itxinfei-hub.pages.dev/sites.html" target="_blank" rel="noopener">Cloudflare</a></span>
     <span>作者：心飞为你飞 · <a class="footer-link" href="./">返回项目导航</a></span>
   </div>
