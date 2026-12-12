@@ -22,22 +22,22 @@
 
 | 项目 | 说明 | 语言 | 在线演示 |
 |------|------|------|----------|
-| [心飞物流 TMS](https://github.com/itxinfei/itxinfei-logistics) | 四端协同（管理 / 客户 / 快递员 / 司机），寄件到签收结算全链路 | Java | [GitHub](https://itxinfei.github.io/xfwl/) · [Cloudflare](https://itxinfei-logistics.pages.dev/) |
-| [心飞仓储 WMS](https://github.com/itxinfei/itxinfei-wms) | 多租户仓储执行，入库 / 上架 / 拣货 / 交接 / 盘点 / 库存 / PDA | Java | [GitHub](https://itxinfei.github.io/xfwms/) · [Cloudflare](https://itxinfei-wms.pages.dev/) |
-| [心飞外卖](https://github.com/itxinfei/itxinfei-takeout) | 堂食、外卖、进销存与配送，后台 / 点餐 H5 / 骑手 H5 共用一套后端 | Java | [GitHub](https://itxinfei.github.io/xfwm/) · [Cloudflare](https://itxinfei-takeout.pages.dev/) |
-| [心飞餐饮](https://github.com/itxinfei/itxinfei-catering) | 多租户餐饮 SaaS，运营中心 / 商家管家 / 触屏收银 / 扫码点餐 | Vue | [GitHub](https://itxinfei.github.io/xfcy/) · [Cloudflare](https://itxinfei-catering.pages.dev/) |
-| [心飞家政](https://github.com/itxinfei/itxinfei-housekeeping) | 用户小程序 / 服务 APP / 机构 PC / 运营 PC 四端 O2O | Java | [GitHub](https://itxinfei.github.io/xfjz/) · [Cloudflare](https://itxinfei-housekeeping.pages.dev/) · [后台演示](https://itxinfei-housekeeping.pages.dev/demo/admin/) · [用户端](https://itxinfei-housekeeping.pages.dev/demo/user/) · [服务人员端](https://itxinfei-housekeeping.pages.dev/demo/staff/) |
-| [心飞到家](https://github.com/itxinfei/itxinfei-onsite) | 上门推拿 O2O，24 小时预约、接单、派单 | Java | [GitHub](https://itxinfei.github.io/xfdj/) · [Cloudflare](https://itxinfei-onsite.pages.dev/) |
-| [心飞金融](https://github.com/itxinfei/itxinfei-finance) | 理财、借贷、风控、存管一体的互联网金融系统 | Java | [GitHub](https://itxinfei.github.io/xfjr/) · [Cloudflare](https://itxinfei-finance.pages.dev/) |
-| [心飞健康](https://github.com/itxinfei/itxinfei-health) | 体检中心业务后台，检查项维护到危急值提醒 | Java | [GitHub](https://itxinfei.github.io/xfjk/) · [Cloudflare](https://itxinfei-health.pages.dev/) |
-| [心飞养老](https://github.com/itxinfei/itxinfei-eldercare) | 长者入住到退住的完整业务，院方后台 + 家属端 | Java | [GitHub](https://itxinfei.github.io/xfyl/) · [Cloudflare](https://itxinfei-eldercare.pages.dev/) |
-| [心飞交友](https://github.com/itxinfei/xfjy) | 陌生人社交，卡片匹配 / 圈子 / 短视频 / IM / 会员 / 内容审核 | Vue | [GitHub](https://itxinfei.github.io/xfjy/) · [Cloudflare](https://itxinfei-social.pages.dev/) |
-| [心飞头条](https://github.com/itxinfei/itxinfei-news) | 微服务 + 大数据资讯平台，三端一体 | Java | [GitHub](https://itxinfei.github.io/xftt/) · [Cloudflare](https://itxinfei-news.pages.dev/) |
-| [心飞 IM](https://github.com/itxinfei/itxinfei-im) | IM 加协同办公服务端，消息 / 审批 / 考勤 / 云盘 / 会议 | Java | [GitHub](https://itxinfei.github.io/xfim/) · [Cloudflare](https://itxinfei-im.pages.dev/) |
-| [心飞呼叫](https://github.com/itxinfei/itxinfei-callcenter) | 开源 AI 呼叫中心 | Java | [GitHub](https://itxinfei.github.io/xfhj/) · [Cloudflare](https://itxinfei-callcenter.pages.dev/) |
-| [心飞权限](https://github.com/itxinfei/itxinfei-auth) | Spring Cloud 权限脚手架，网关统一鉴权 + JWT，一套底座挂多个业务系统 | Vue | [GitHub](https://itxinfei.github.io/xfqx/) · [Cloudflare](https://itxinfei-auth.pages.dev/) |
-| [心飞 MD](https://github.com/itxinfei/itxinfei-markdown) | 本地优先的 Markdown 编辑器，落盘纯文本，断网可用 | JavaScript | [GitHub](https://itxinfei.github.io/xfmd/) · [Cloudflare](https://itxinfei-markdown.pages.dev/) |
-| [心飞抽奖](https://github.com/itxinfei/itxinfei-lottery) | 跑在会议室投影上的现场抽奖，双窗口、断网可用、结果可复现 | Python | [GitHub](https://itxinfei.github.io/xfcj/) · [Cloudflare](https://itxinfei-lottery.pages.dev/) |
+| [心飞物流 TMS](https://github.com/itxinfei/itxinfei-logistics) | 四端协同（管理 / 客户 / 快递员 / 司机），寄件到签收结算全链路 | Java | [GitHub](https://itxinfei.github.io/itxinfei-logistics/) · [Cloudflare](https://itxinfei-logistics.pages.dev/) |
+| [心飞仓储 WMS](https://github.com/itxinfei/itxinfei-wms) | 多租户仓储执行，入库 / 上架 / 拣货 / 交接 / 盘点 / 库存 / PDA | Java | [GitHub](https://itxinfei.github.io/itxinfei-wms/) · [Cloudflare](https://itxinfei-wms.pages.dev/) |
+| [心飞外卖](https://github.com/itxinfei/itxinfei-takeout) | 堂食、外卖、进销存与配送，后台 / 点餐 H5 / 骑手 H5 共用一套后端 | Java | [GitHub](https://itxinfei.github.io/itxinfei-takeout/) · [Cloudflare](https://itxinfei-takeout.pages.dev/) |
+| [心飞餐饮](https://github.com/itxinfei/itxinfei-catering) | 多租户餐饮 SaaS，运营中心 / 商家管家 / 触屏收银 / 扫码点餐 | Vue | [GitHub](https://itxinfei.github.io/itxinfei-catering/) · [Cloudflare](https://itxinfei-catering.pages.dev/) |
+| [心飞家政](https://github.com/itxinfei/itxinfei-housekeeping) | 用户小程序 / 服务 APP / 机构 PC / 运营 PC 四端 O2O | Java | [GitHub](https://itxinfei.github.io/itxinfei-housekeeping/) · [Cloudflare](https://itxinfei-housekeeping.pages.dev/) · [后台演示](https://itxinfei-housekeeping.pages.dev/demo/admin/) · [用户端](https://itxinfei-housekeeping.pages.dev/demo/user/) · [服务人员端](https://itxinfei-housekeeping.pages.dev/demo/staff/) |
+| [心飞到家](https://github.com/itxinfei/itxinfei-onsite) | 上门推拿 O2O，24 小时预约、接单、派单 | Java | [GitHub](https://itxinfei.github.io/itxinfei-onsite/) · [Cloudflare](https://itxinfei-onsite.pages.dev/) |
+| [心飞金融](https://github.com/itxinfei/itxinfei-finance) | 理财、借贷、风控、存管一体的互联网金融系统 | Java | [GitHub](https://itxinfei.github.io/itxinfei-finance/) · [Cloudflare](https://itxinfei-finance.pages.dev/) |
+| [心飞健康](https://github.com/itxinfei/itxinfei-health) | 体检中心业务后台，检查项维护到危急值提醒 | Java | [GitHub](https://itxinfei.github.io/itxinfei-health/) · [Cloudflare](https://itxinfei-health.pages.dev/) |
+| [心飞养老](https://github.com/itxinfei/itxinfei-eldercare) | 长者入住到退住的完整业务，院方后台 + 家属端 | Java | [GitHub](https://itxinfei.github.io/itxinfei-eldercare/) · [Cloudflare](https://itxinfei-eldercare.pages.dev/) |
+| [心飞交友](https://github.com/itxinfei/itxinfei-social) | 陌生人社交，卡片匹配 / 圈子 / 短视频 / IM / 会员 / 内容审核 | Vue | [GitHub](https://itxinfei.github.io/itxinfei-social/) · [Cloudflare](https://itxinfei-social.pages.dev/) |
+| [心飞头条](https://github.com/itxinfei/itxinfei-news) | 微服务 + 大数据资讯平台，三端一体 | Java | [GitHub](https://itxinfei.github.io/itxinfei-news/) · [Cloudflare](https://itxinfei-news.pages.dev/) |
+| [心飞 IM](https://github.com/itxinfei/itxinfei-im) | IM 加协同办公服务端，消息 / 审批 / 考勤 / 云盘 / 会议 | Java | [GitHub](https://itxinfei.github.io/itxinfei-im/) · [Cloudflare](https://itxinfei-im.pages.dev/) |
+| [心飞呼叫](https://github.com/itxinfei/itxinfei-callcenter) | 开源 AI 呼叫中心 | Java | [GitHub](https://itxinfei.github.io/itxinfei-callcenter/) · [Cloudflare](https://itxinfei-callcenter.pages.dev/) |
+| [心飞权限](https://github.com/itxinfei/itxinfei-auth) | Spring Cloud 权限脚手架，网关统一鉴权 + JWT，一套底座挂多个业务系统 | Vue | [GitHub](https://itxinfei.github.io/itxinfei-auth/) · [Cloudflare](https://itxinfei-auth.pages.dev/) |
+| [心飞 MD](https://github.com/itxinfei/itxinfei-markdown) | 本地优先的 Markdown 编辑器，落盘纯文本，断网可用 | JavaScript | [GitHub](https://itxinfei.github.io/itxinfei-markdown/) · [Cloudflare](https://itxinfei-markdown.pages.dev/) |
+| [心飞抽奖](https://github.com/itxinfei/itxinfei-lottery) | 跑在会议室投影上的现场抽奖，双窗口、断网可用、结果可复现 | Python | [GitHub](https://itxinfei.github.io/itxinfei-lottery/) · [Cloudflare](https://itxinfei-lottery.pages.dev/) |
 | [产品经理全链路 AI 工作流](https://github.com/itxinfei/pm-ai-skill) | 76 个产品经理能力模块，从需求发现到自我迭代 | JavaScript | [GitHub](https://itxinfei.github.io/pm-ai-skill/) |
 | [Itxinfei Cloud](https://github.com/itxinfei/itxinfei-cloud) | 微服务快速开发平台，Spring Boot 4 后端与 Vue3 前端同仓，权限、代码生成与多租户 | Java | [GitHub](https://itxinfei.github.io/itxinfei-cloud/) · [Cloudflare](https://itxinfei-cloud.pages.dev/itxinfei-cloud/) |
 
