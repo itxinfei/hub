@@ -3,7 +3,7 @@
 
   背景：心飞系列演示站定版规则（见 rules/demo-gate.md §13.2）——
     打开演示站第一屏必须是登录页；访问码弹窗浮在登录页之上，背景轻模糊。
-    真实产品构建（xfwl / xfwm / xfwms / xfjz 等）用自己的登录路由；
+    真实产品构建（itxinfei-logistics / itxinfei-takeout / itxinfei-wms / itxinfei-housekeeping 等）用自己的登录路由；
     只有单文件 mock 演示（docs/demo/<端>/index.html 由 docs/assets/demo.js 渲染）没有登录页，
     由本脚本按该端 demo-data 的品牌色 / 名称生成 login.html，并把入口门禁从 scaffold 改成
     data-demo-login="login.html"。
@@ -12,7 +12,7 @@
     pwsh make-login.ps1 -All                     # 扫描 D:\MyCode 下全部 docs/demo，缺登录页的补齐
     pwsh make-login.ps1 -Root D:\MyCode\xtt -All  # 只处理单个仓库
     pwsh make-login.ps1 -All -DryRun              # 只报告，不写文件
-    单个端：pwsh make-login.ps1 -End 'D:\MyCode\xftt\docs\demo\admin'
+    单个端：pwsh make-login.ps1 -End 'D:\MyCode\itxinfei-news\docs\demo\admin'
 #>
 [CmdletBinding()]
 param(
@@ -236,7 +236,7 @@ function New-LoginPage([string]$endDir) {
     $newC = $newC.Replace('data-demo-code=', 'data-demo-login="login.html" data-demo-code=')
   }
 
-  # 兜底：入口页完全没有 gate 标签（纯单文件 mock，如 taotao/pinyougou），
+  # 兜底：入口页完全没有 gate 标签（纯单文件 mock，如早期电商演示站），
   # 上面的 Replace 全部落空；在 </head> 前插入完整 gate 标签（login 模式）。
   if ($newC -notmatch 'data-demo-login=') {
     $injectTag = '<script src="' + $gate + '" data-demo-project="' + [string]$d.project + '" data-demo-title="' + $titleHead + '" data-demo-code="itxinfei" data-demo-qrcode="' + $qr + '" data-demo-mp-name="心飞为你飞" data-demo-login="login.html"></script>'

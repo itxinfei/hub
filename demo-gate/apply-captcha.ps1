@@ -3,7 +3,7 @@
 
   真源：hub/demo-gate/demo-captcha.js（与 demo-gate.js 同模式，各仓 docs/demo/assets/ 放副本）。
   安全策略：
-    1. 只处理白名单仓库（-Repos），绝不扫描 xf-coldchain / xfwl / xfhj 等并行或 SPA 仓；
+    1. 只处理白名单仓库（-Repos），绝不扫描 itxinfei-coldchain / itxinfei-logistics / itxinfei-callcenter 等并行或 SPA 仓；
     2. 只处理「标准同构模板页」：含 id="login-form"、type="submit"、标准 demo.css；
        深层定制 / 已有验证码 / 非标准跳转的页面自动 MANUAL 跳过，绝不覆盖；
     3. 幂等：已含 demo-captcha.js 或 data-demo-captcha 的页面跳过，可重复运行；
@@ -12,12 +12,12 @@
   用法：
     pwsh apply-captcha.ps1 -DryRun
     pwsh apply-captcha.ps1
-    pwsh apply-captcha.ps1 -Repos xfjr,xftt -DryRun
+    pwsh apply-captcha.ps1 -Repos itxinfei-finance,itxinfei-news -DryRun
 #>
 [CmdletBinding()]
 param(
   [string]$Root = 'D:\MyCode',
-  [string[]]$Repos = @('xfdj','xfwms','xfwm','xfcy','xfjz','xfjr','xfjk','xfyl','xfjy','xfim','xfmd','xfcj','itxinfei-cloud','xftt'),
+  [string[]]$Repos = @('itxinfei-onsite','itxinfei-wms','itxinfei-takeout','itxinfei-catering','itxinfei-housekeeping','itxinfei-finance','itxinfei-health','itxinfei-eldercare','itxinfei-social','itxinfei-im','itxinfei-markdown','itxinfei-lottery','itxinfei-cloud','itxinfei-news'),
   [switch]$DryRun,
   [switch]$Force
 )
