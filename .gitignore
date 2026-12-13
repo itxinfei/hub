@@ -1,0 +1,34 @@
+# ---- 操作系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---- 编辑器 / IDE ----
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# ---- 日志与临时文件 ----
+*.log
+logs/
+*.tmp
+*.bak
+*.bak-*
+.tmp/
+
+# ---- 依赖与构建产物（静态站通常无，保留兜底） ----
+node_modules/
+dist/
+build/
+target/
+
+# ---- 本地环境与密钥（绝不入库） ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
