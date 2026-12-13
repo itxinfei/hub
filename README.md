@@ -1,100 +1,49 @@
-<div align="center">
+# 心飞项目导航（hub）
 
-# 心飞系列 · 项目导航
+心飞系列项目的导航站点，纯静态页面，按名称、技术栈和业务方向检索心飞各项目与在线演示入口。
 
-心飞为你飞在 GitHub 上的 36 个项目：18 个在维护，18 个学习归档。
+- Cloudflare Pages：<https://itxinfei-hub.pages.dev/>
+- GitHub Pages：<https://itxinfei.github.io/hub/>
 
-**网页版导航：<https://itxinfei-hub.pages.dev/> · <https://itxinfei.github.io/hub/>**（支持按名称 / 技术栈 / 业务搜索，维护与归档分类筛选）
+## 功能
 
-**官网与演示地址清单：<https://itxinfei-hub.pages.dev/sites.html>（Cloudflare）· <https://itxinfei.github.io/hub/sites.html>（GitHub Pages）**（18 个官网 + 39 个演示入口，双平台链接，2026-12-04 线上逐条实测）
+- 项目卡片：名称、技术栈、业务方向、仓库与在线演示入口
+- 检索与筛选：按名称或技术栈搜索，按维护状态分类
+- 站点清单：`sites.html` 汇总各项目官网与演示地址
 
-<a href="#在维护的项目">在维护的项目</a> •
-<a href="#归档的学习仓库">归档的学习仓库</a> •
-<a href="#统计">统计</a>
+## 目录结构
 
-</div>
+```
+index.html          导航主页
+sites.html          官网与演示地址清单
+demo-gate/          演示站访问码门禁脚本
+archive/            已归档项目的静态页
+docs/               图片等静态资源
+_headers            Cloudflare Pages 响应头配置
+qrcode.js           二维码生成
+```
 
----
+## 本地预览
 
-口径：数据取自已登录的 GitHub API，2026-12-02 核对；**2026 年内有推送算「在维护」，其余归「归档」**。点项目名即进 GitHub 仓库。
+```
+python -m http.server 8080
+```
 
-## 在维护的项目
+浏览器打开 <http://localhost:8080/>。
 
-| 项目 | 说明 | 语言 | 在线演示 |
-|------|------|------|----------|
-| [心飞物流 TMS](https://github.com/itxinfei/itxinfei-logistics) | 四端协同（管理 / 客户 / 快递员 / 司机），寄件到签收结算全链路 | Java | [GitHub](https://itxinfei.github.io/itxinfei-logistics/) · [Cloudflare](https://itxinfei-logistics.pages.dev/) |
-| [心飞仓储 WMS](https://github.com/itxinfei/itxinfei-wms) | 多租户仓储执行，入库 / 上架 / 拣货 / 交接 / 盘点 / 库存 / PDA | Java | [GitHub](https://itxinfei.github.io/itxinfei-wms/) · [Cloudflare](https://itxinfei-wms.pages.dev/) |
-| [心飞外卖](https://github.com/itxinfei/itxinfei-takeout) | 堂食、外卖、进销存与配送，后台 / 点餐 H5 / 骑手 H5 共用一套后端 | Java | [GitHub](https://itxinfei.github.io/itxinfei-takeout/) · [Cloudflare](https://itxinfei-takeout.pages.dev/) |
-| [心飞餐饮](https://github.com/itxinfei/itxinfei-catering) | 多租户餐饮 SaaS，运营中心 / 商家管家 / 触屏收银 / 扫码点餐 | Vue | [GitHub](https://itxinfei.github.io/itxinfei-catering/) · [Cloudflare](https://itxinfei-catering.pages.dev/) |
-| [心飞家政](https://github.com/itxinfei/itxinfei-housekeeping) | 用户小程序 / 服务 APP / 机构 PC / 运营 PC 四端 O2O | Java | [GitHub](https://itxinfei.github.io/itxinfei-housekeeping/) · [Cloudflare](https://itxinfei-housekeeping.pages.dev/) · [后台演示](https://itxinfei-housekeeping.pages.dev/demo/admin/) · [用户端](https://itxinfei-housekeeping.pages.dev/demo/user/) · [服务人员端](https://itxinfei-housekeeping.pages.dev/demo/staff/) |
-| [心飞到家](https://github.com/itxinfei/itxinfei-onsite) | 上门推拿 O2O，24 小时预约、接单、派单 | Java | [GitHub](https://itxinfei.github.io/itxinfei-onsite/) · [Cloudflare](https://itxinfei-onsite.pages.dev/) |
-| [心飞金融](https://github.com/itxinfei/itxinfei-finance) | 理财、借贷、风控、存管一体的互联网金融系统 | Java | [GitHub](https://itxinfei.github.io/itxinfei-finance/) · [Cloudflare](https://itxinfei-finance.pages.dev/) |
-| [心飞健康](https://github.com/itxinfei/itxinfei-health) | 体检中心业务后台，检查项维护到危急值提醒 | Java | [GitHub](https://itxinfei.github.io/itxinfei-health/) · [Cloudflare](https://itxinfei-health.pages.dev/) |
-| [心飞养老](https://github.com/itxinfei/itxinfei-eldercare) | 长者入住到退住的完整业务，院方后台 + 家属端 | Java | [GitHub](https://itxinfei.github.io/itxinfei-eldercare/) · [Cloudflare](https://itxinfei-eldercare.pages.dev/) |
-| [心飞交友](https://github.com/itxinfei/itxinfei-social) | 陌生人社交，卡片匹配 / 圈子 / 短视频 / IM / 会员 / 内容审核 | Vue | [GitHub](https://itxinfei.github.io/itxinfei-social/) · [Cloudflare](https://itxinfei-social.pages.dev/) |
-| [心飞头条](https://github.com/itxinfei/itxinfei-news) | 微服务 + 大数据资讯平台，三端一体 | Java | [GitHub](https://itxinfei.github.io/itxinfei-news/) · [Cloudflare](https://itxinfei-news.pages.dev/) |
-| [心飞 IM](https://github.com/itxinfei/itxinfei-im) | IM 加协同办公服务端，消息 / 审批 / 考勤 / 云盘 / 会议 | Java | [GitHub](https://itxinfei.github.io/itxinfei-im/) · [Cloudflare](https://itxinfei-im.pages.dev/) |
-| [心飞呼叫](https://github.com/itxinfei/itxinfei-callcenter) | 开源 AI 呼叫中心 | Java | [GitHub](https://itxinfei.github.io/itxinfei-callcenter/) · [Cloudflare](https://itxinfei-callcenter.pages.dev/) |
-| [心飞权限](https://github.com/itxinfei/itxinfei-auth) | Spring Cloud 权限脚手架，网关统一鉴权 + JWT，一套底座挂多个业务系统 | Vue | [GitHub](https://itxinfei.github.io/itxinfei-auth/) · [Cloudflare](https://itxinfei-auth.pages.dev/) |
-| [心飞 MD](https://github.com/itxinfei/itxinfei-markdown) | 本地优先的 Markdown 编辑器，落盘纯文本，断网可用 | JavaScript | [GitHub](https://itxinfei.github.io/itxinfei-markdown/) · [Cloudflare](https://itxinfei-markdown.pages.dev/) |
-| [心飞抽奖](https://github.com/itxinfei/itxinfei-lottery) | 跑在会议室投影上的现场抽奖，双窗口、断网可用、结果可复现 | Python | [GitHub](https://itxinfei.github.io/itxinfei-lottery/) · [Cloudflare](https://itxinfei-lottery.pages.dev/) |
-| [产品经理全链路 AI 工作流](https://github.com/itxinfei/pm-ai-skill) | 76 个产品经理能力模块，从需求发现到自我迭代 | JavaScript | [GitHub](https://itxinfei.github.io/pm-ai-skill/) |
-| [Itxinfei Cloud](https://github.com/itxinfei/itxinfei-cloud) | 微服务快速开发平台，Spring Boot 4 后端与 Vue3 前端同仓，权限、代码生成与多租户 | Java | [GitHub](https://itxinfei.github.io/itxinfei-cloud/) · [Cloudflare](https://itxinfei-cloud.pages.dev/itxinfei-cloud/) |
+## 部署
 
-> 注：本清单只收录已完成心飞品牌化的仓库，未更名仓库不在列表内。
+页面由 Cloudflare Pages 与 GitHub Pages 双线发布，推送 `master` 即触发构建，无需后端服务。
 
----
+## 相关仓库
 
-## 归档的学习仓库
-
-归档代码，保留可读，不再更新。
-
-| 项目 | 说明 | 最后推送 |
-|------|------|----------|
-| [心飞聚付](https://github.com/itxinfei/itxinfei-pay) | 聚合支付平台，微信、支付宝、银联多通道 | 2025-12-23 |
-| [心飞学堂](https://github.com/itxinfei/itxinfei-edu) | 在线教育平台 | 2025-05-18 |
-| [心飞信达](https://github.com/itxinfei/itxinfei-sms) | 短信服务平台 | 2025-05-16 |
-| [心飞物控](https://github.com/itxinfei/itxinfei-iot) | 物联网设备监控 | 2025-05-16 |
-| [心飞客管](https://github.com/itxinfei/itxinfei-crm) | 客户关系管理 | 2024-08-04 |
-| [心飞点评](https://github.com/itxinfei/itxinfei-review) | Redis 实战项目 | 2024-03-15 |
-| [心飞顺风车](https://github.com/itxinfei/hitch) | 顺风车出行平台 | 2023-09-19 |
-| [心飞约车](https://github.com/itxinfei/itxinfei-taxi) | 网约车服务拆分项目 | 2023-04-03 |
-| [心飞题库](https://github.com/itxinfei/itxinfei-interview) | 面试题库项目 | 2023-04-03 |
-| [心飞充吧](https://github.com/itxinfei/itxinfei-recharge) | 虚拟充值交易 | 2023-04-03 |
-| [心飞贷联](https://github.com/itxinfei/itxinfei-p2p) | 网络借贷平台 | 2023-04-03 |
-| [心飞人力](https://github.com/itxinfei/itxinfei-hrm) | 人力资源管理 | 2023-04-03 |
-| [心飞社交](https://github.com/itxinfei/itxinfei-social) | 社交平台 | 2023-04-03 |
-| [carkeeper](https://github.com/itxinfei/itxinfei-carkeeper) | 汽车后市场项目（README 为空） | 2023-04-03 |
-| [心飞冷链](https://github.com/itxinfei/cold) | 冷链物流平台 | 2023-04-03 |
-| [心飞货柜](https://github.com/itxinfei/itxinfei-smartcabinet) | 智能货柜 | 2023-04-03 |
-| [心飞租房](https://github.com/itxinfei/itxinfei-rental) | 租房平台 | 2023-04-03 |
-| [心飞智投](https://github.com/itxinfei/itxinfei-stock) | 股票交易 | 2023-04-03 |
-
----
-
-## 统计
-
-| 分类 | 数量 | 口径 |
-|------|------|------|
-| 在维护的项目 | 18 | 2026 年内有推送 |
-| 归档的学习仓库 | 18 | 2025 年及以前（2026-12-10 删除电商类与尚硅谷类共 10 个后） |
-| **仓库合计** | **36** | 不含本导航仓库 hub 与个人主页仓库 itxinfei；GitHub 实际 40 个（另含 hub/itxinfei/itxinfei.github.io/astro-sites 等 4 个基础设施仓） |
-| 官网与演示 | 113 条地址 | 18 个官网（17 个双平台 + 1 个仅 GitHub = 35 条）与 39 个演示入口（78 条），2026-12-04 逐条实测 200 |
-
----
-
-<div align="center">
-
-导航数据随仓库变化会有延迟，下次同步时整表重跑。
-
-</div>
+- 品牌站根入口：<https://github.com/itxinfei/itxinfei.github.io>
+- 官网源工程：<https://github.com/itxinfei/astro-sites>
 
 ## 联系
 
-技术问题、bug 反馈、合作与闭源商用授权，都可以直接找我：
+邮箱：itxinfei@gmail.com
 
-- 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
-- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
-- 微信公众号：心飞为你飞 · 扫码关注
-  <img src="docs/心飞为你飞.jpg" alt="心飞为你飞 公众号二维码" width="160">
-- Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
+## 许可
+
+Apache License 2.0，详见 [LICENSE](LICENSE)。
