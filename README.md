@@ -2,8 +2,17 @@
 
 心飞系列项目的导航站点，纯静态页面，按名称、技术栈和业务方向检索心飞各项目与在线演示入口。
 
-- Cloudflare Pages：<https://itxinfei-hub.pages.dev/>
-- GitHub Pages：<https://itxinfei.github.io/hub/>
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/hub/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/hub/sites.html"><b>📋 站点清单</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-hub.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-hub.pages.dev/sites.html"><b>📋 站点清单</b></a>
+</p>
 
 ## 功能
 
@@ -42,7 +51,13 @@ python -m http.server 8080
 
 ## 联系
 
-邮箱：itxinfei@gmail.com
+技术问题、bug 反馈、合作与闭源商用授权，都可以直接找我：
+
+- 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
+- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
+- 微信公众号：心飞为你飞 · 扫码关注
+  <img src="docs/心飞为你飞.jpg" alt="心飞为你飞 公众号二维码" width="160">
+- Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
 
 ## 许可
 
