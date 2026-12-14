@@ -22,6 +22,7 @@ logs/
 
 # ---- 依赖与构建产物（静态站通常无，保留兜底） ----
 node_modules/
+.wrangler/
 dist/
 build/
 target/
