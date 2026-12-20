@@ -70,7 +70,11 @@ jobs:
               echo "[部署] 成功"
               exit 0
             fi
-            if echo "$OUTPUT" | grep -Eqi 'rate limited|code: 10429|429|5[0-9]{2}|timed out|ETIMEDOUT|ECONNRESET|ENOTFOUND|EAI_AGAIN|network'; then
+            if echo "$OUTPUT" | grep -Eqi 'invalid access token|code: 9109|authentication error|code: 10000|unauthorized|forbidden|code: 401|code: 403|permission'; then
+              echo "[部署] 认证/权限错误（token 无效或缺少 Pages 写权限），不重试；请更新 GitHub secret CLOUDFLARE_API_TOKEN"
+              exit "$RC"
+            fi
+            if echo "$OUTPUT" | grep -Eqi 'rate limited|code: 10429|status code 429|HTTP 429|5[0-9]{2}|timed out|ETIMEDOUT|ECONNRESET|ENOTFOUND|EAI_AGAIN|network error|fetch failed'; then
               if [ "$attempt" -lt "$MAX_ATTEMPTS" ]; then
                 WAIT=$((DELAY + RANDOM % 10))
                 echo "[部署] 遇到可重试错误（限流/5xx/网络），${WAIT}s 后重试..."
