@@ -58,4 +58,27 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4.169.1 pages deploy . --project-name=itxinfei-hub --branch=master --commit-dirty=true
+        run: |
+          MAX_ATTEMPTS=5
+          DELAY=15
+          for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
+            echo "[部署] 第 ${attempt}/${MAX_ATTEMPTS} 次尝试 wrangler pages deploy"
+            RC=0
+            OUTPUT=$(npx --yes wrangler@4.169.1 pages deploy . --project-name=itxinfei-hub --branch=master --commit-dirty=true 2>&1) || RC=$?
+            echo "$OUTPUT"
+            if [ "$RC" -eq 0 ]; then
+              echo "[部署] 成功"
+              exit 0
+            fi
+            if echo "$OUTPUT" | grep -Eqi 'rate limited|code: 10429|429|5[0-9]{2}|timed out|ETIMEDOUT|ECONNRESET|ENOTFOUND|EAI_AGAIN|network'; then
+              if [ "$attempt" -lt "$MAX_ATTEMPTS" ]; then
+                WAIT=$((DELAY + RANDOM % 10))
+                echo "[部署] 遇到可重试错误（限流/5xx/网络），${WAIT}s 后重试..."
+                sleep "$WAIT"
+                DELAY=$((DELAY * 2))
+                continue
+              fi
+            fi
+            echo "[部署] 失败：不可重试错误或已达最大重试次数"
+            exit "$RC"
+          done
