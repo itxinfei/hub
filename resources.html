@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文档与社区 · 心飞系列</title>
+<meta name="description" content="心飞系列开源项目的文档中心、社区入口、更新日志与贡献指引。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="心飞系列 · 项目导航">
+<meta property="og:title" content="文档与社区 · 心飞系列">
+<meta property="og:description" content="心飞系列开源项目：文档中心、社区入口、双平台更新日志与贡献指引。">
+<meta property="og:url" content="https://itxinfei-hub.pages.dev/resources.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4ed8'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' fill='%23ffffff' text-anchor='middle'%3E%E5%BF%83%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f7f9;
+    --bg-card: #ffffff;
+    --border: #e6e8eb;
+    --border-strong: #d3d7dd;
+    --text: #14181f;
+    --text-body: #3d4650;
+    --text-muted: #646d79;
+    --brand: #1f4ed8;
+    --brand-soft: #edf1fd;
+    --on-brand: #ffffff;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 14px;
+
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-md: 14px;
+    --text-lg: 16px;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+    --shadow-hover: 0 1px 2px rgba(20, 24, 31, 0.04), 0 6px 16px rgba(20, 24, 31, 0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216;
+      --bg-soft: #171b21;
+      --bg-card: #14181f;
+      --border: #262c35;
+      --border-strong: #333b46;
+      --text: #f2f4f7;
+      --text-body: #c3cad4;
+      --text-muted: #8b949f;
+      --brand: #7f9cf5;
+      --brand-soft: #1b2333;
+      --on-brand: #0f1216;
+      --shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-body);
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -48px;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--brand);
+    color: var(--on-brand);
+    font-size: var(--text-sm);
+    transition: top 150ms ease;
+  }
+
+  .skip-link:focus { top: var(--space-2); }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  ::selection {
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 var(--space-5);
+  }
+
+  /* header */
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .brand-glyph {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-md);
+    background: var(--brand);
+    color: var(--on-brand);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-name {
+    font-size: var(--text-md);
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+
+  .top-links a {
+    padding-block: var(--space-1);
+    transition: color 150ms ease;
+  }
+
+  .top-links a:hover { color: var(--text); }
+
+  /* intro */
+  .intro {
+    padding: var(--space-8) 0 var(--space-6);
+  }
+
+  .intro h1 {
+    margin: 0 0 var(--space-4);
+    font-size: clamp(30px, 4.2vw, 44px);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    font-weight: 650;
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  .intro p {
+    margin: 0;
+    max-width: 640px;
+    font-size: var(--text-md);
+    color: var(--text-body);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+    max-width: 640px;
+  }
+
+  .stat {
+    min-width: 0;
+  }
+
+  .stat-value {
+    display: block;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-label {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  /* toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    margin-top: var(--space-5);
+  }
+
+  .toolbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .tabs {
+    display: flex;
+    gap: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .tab {
+    position: relative;
+    padding: var(--space-3) 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: var(--text-sm);
+    transition: color 150ms ease;
+  }
+
+  .tab:hover { color: var(--text); }
+
+  .tab[aria-pressed="true"] {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tab[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--brand);
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1 1 240px;
+    max-width: 320px;
+    min-width: 0;
+  }
+
+  .search-box svg {
+    position: absolute;
+    left: var(--space-3);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 var(--space-3) 0 34px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-sm);
+    transition: border-color 150ms ease;
+  }
+
+  .search-input::placeholder { color: var(--text-muted); }
+
+  .search-input:focus {
+    border-color: var(--brand);
+  }
+
+  /* sections */
+  main { padding-bottom: var(--space-8); }
+
+  .section {
+    padding-top: var(--space-7);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .section-note {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-5);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    min-width: 0;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.4;
+    min-width: 0;
+  }
+
+  .card-title a {
+    display: inline-block;
+    padding-block: 2px;
+    color: var(--text);
+    transition: color 150ms ease;
+  }
+
+  .card-title a:hover { color: var(--brand); }
+
+  .card-head-text { min-width: 0; }
+
+  .card-repo {
+    display: inline-block;
+    margin-left: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 400;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .tag {
+    flex: none;
+    padding: 1px var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+  }
+
+  .card-desc {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    flex: 1 1 auto;
+  }
+
+  .card-links {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: auto;
+  }
+
+  .demo-link {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    font-size: var(--text-sm);
+    color: var(--text-body);
+    white-space: nowrap;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  .demo-link:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .demo-link svg {
+    width: 11px;
+    height: 11px;
+    opacity: 0.7;
+    flex: none;
+  }
+
+  .demo-link.primary {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+    font-weight: 600;
+  }
+
+  .demo-link.primary:hover {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+    opacity: 0.9;
+  }
+
+  .no-demo {
+    flex: 1 1 0;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  /* archive list */
+  .archive-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    border-top: 1px solid var(--border);
+  }
+
+  .archive-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+  }
+
+  .archive-name {
+    flex: none;
+    padding-block: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text);
+    max-width: 152px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 150ms ease;
+  }
+
+  .archive-name:hover { color: var(--brand); }
+
+  .archive-desc {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .archive-doc {
+    flex: none;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    line-height: 1.9;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .archive-doc:hover { color: var(--brand); border-color: var(--brand); }
+
+  .archive-date {
+    flex: none;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+  }
+
+  /* states */
+  .empty {
+    display: none;
+    padding: var(--space-7) 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .empty code {
+    font-family: var(--font-mono);
+    color: var(--text);
+    background: var(--bg-soft);
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  .to-top {
+    position: fixed;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    width: 36px;
+    height: 36px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    color: var(--text-body);
+    cursor: pointer;
+    z-index: 20;
+  }
+
+  .to-top.show { display: inline-flex; }
+
+  .to-top:hover { border-color: var(--brand); color: var(--brand); }
+
+  .to-top svg { width: 16px; height: 16px; }
+
+  .footer-link { color: var(--text-body); }
+
+  .footer-link:hover { color: var(--brand); }
+
+  /* footer */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: var(--space-6) 0 calc(var(--space-7) + var(--space-5));
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 720px) {
+    .archive-list { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4) var(--space-5);
+    }
+    .top-links { gap: var(--space-4); }
+    .intro { padding: var(--space-6) 0 var(--space-5); }
+    .intro h1 { font-size: 25px; letter-spacing: -0.01em; }
+    .toolbar-inner { padding-bottom: var(--space-2); }
+    .search-box { max-width: none; flex-basis: 100%; }
+    .top-links a { padding-block: var(--space-3); }
+    .card-title a {
+      display: inline-block;
+      padding-block: var(--space-3);
+      margin-block: calc(var(--space-3) * -1);
+    }
+    .search-input { height: 44px; }
+    .archive-doc {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .archive-name, .footer-link {
+      display: inline-block;
+      padding-block: var(--space-3);
+      margin-block: calc(var(--space-3) * -1);
+    }
+    .demo-link, .no-demo { height: 44px; }
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+  }
+
+  /* 触屏设备（手机/平板/触摸本）：无论宽度一律给足 44px 触控热区 */
+  @media (pointer: coarse) {
+    .top-links a { padding-block: var(--space-3); }
+    .tab { min-height: 44px; }
+    .card-title a, .archive-doc {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .archive-name, .footer-link {
+      display: inline-block;
+      padding-block: var(--space-3);
+      margin-block: calc(var(--space-3) * -1);
+    }
+    .search-input, .demo-link, .no-demo { height: 44px; }
+  }
+</style>
+<link rel="canonical" href="https://itxinfei-hub.pages.dev/resources.html"></head>
+<body>
+
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand-mark">
+      <span class="brand-glyph" aria-hidden="true">心</span>
+      <span class="brand-name">心飞系列 · 文档与社区</span>
+    </div>
+    <nav class="top-links" aria-label="站点导航">
+      <a href="./">项目导航</a>
+      <a href="sites.html">地址清单</a>
+      <a href="https://github.com/itxinfei" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://gitee.com/itxinfei" target="_blank" rel="noopener">Gitee</a>
+      <a href="https://github.com/itxinfei/hub" target="_blank" rel="noopener">本仓库</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="intro">
+    <h1>文档 · 社区 · 更新 · 贡献</h1>
+    <p>心飞系列 35 个开源项目的对外入口：一侧是全部项目与演示地址，这里汇总文档中心、社区渠道、双平台更新日志与参与方式。</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-value">35</span><span class="stat-label">项目文档</span></div>
+      <div class="stat"><span class="stat-value">60</span><span class="stat-label">演示入口</span></div>
+      <div class="stat"><span class="stat-value">10</span><span class="stat-label">已发行版</span></div>
+      <div class="stat"><span class="stat-value">173</span><span class="stat-label">实测地址</span></div>
+    </div>
+  </section>
+</div>
+
+<main class="wrap" id="main">
+
+  <section class="section" id="docs">
+    <div class="section-head">
+      <h2 class="section-title">文档中心</h2>
+      <span class="section-note">系列文档与项目文档分开维护</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">官网源工程说明</div><div class="card-desc">Astro 母版 + 33 个站点实例的结构、换色与新增站点流程</div></div></div>
+        <div class="card-links"><a class="demo-link" href="https://github.com/itxinfei/astro-sites" target="_blank" rel="noopener">astro-sites README</a></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">门户与部署说明</div><div class="card-desc">hub 导航站结构、双通道部署与巡检脚本用法</div></div></div>
+        <div class="card-links"><a class="demo-link" href="https://github.com/itxinfei/hub" target="_blank" rel="noopener">hub README</a></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">各项目 README</div><div class="card-desc">35 个仓库均含定位、功能、技术栈、目录结构与运行步骤，统一九段骨架</div></div></div>
+        <div class="card-links"><a class="demo-link" href="https://github.com/itxinfei" target="_blank" rel="noopener">GitHub 组织</a><a class="demo-link" href="https://gitee.com/itxinfei" target="_blank" rel="noopener">Gitee 组织</a></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">API 文档</div><div class="card-desc">后端项目多数内置 Knife4j 或 springdoc，随演示环境启动后在 /doc.html 或 /swagger-ui 访问</div></div></div>
+        <div class="card-links"><a class="demo-link" href="sites.html">先看演示环境</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="community">
+    <div class="section-head">
+      <h2 class="section-title">社区入口</h2>
+      <span class="section-note">问题反馈、交流与合作</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">QQ 群</div><div class="card-desc">群号 661543188，QQ 搜群号加入，演示访问码与技术交流</div></div></div>
+        <div class="card-links"><span class="no-demo">群号 661543188</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">微信公众号</div><div class="card-desc">心飞为你飞，回复项目名获取演示站访问码与版本通知</div></div></div>
+        <div class="card-links"><span class="no-demo">心飞为你飞</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">邮箱</div><div class="card-desc">定制开发与合作：来函注明项目名与需求</div></div></div>
+        <div class="card-links"><a class="demo-link" href="mailto:itxinfei@gmail.com">itxinfei@gmail.com</a></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">问题反馈</div><div class="card-desc">Bug 与需求请提到对应仓库 Issues，附复现步骤与环境</div></div></div>
+        <div class="card-links"><a class="demo-link" href="https://github.com/itxinfei" target="_blank" rel="noopener">GitHub Issues</a><a class="demo-link" href="https://gitee.com/itxinfei" target="_blank" rel="noopener">Gitee Issues</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="changelog">
+    <div class="section-head">
+      <h2 class="section-title">更新日志</h2>
+      <span class="section-note">双平台发行现状：10 个项目已有 Release，其余待补</span>
+    </div>
+    <h3 class="archive-name">已发行版</h3>
+    <div class="archive-list">
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-logistics/" target="_blank" rel="noopener">心飞物流 TMS</a><span class="archive-desc">双平台均有 Release</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-logistics/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-takeout/" target="_blank" rel="noopener">心飞外卖</a><span class="archive-desc">Gitee 已有 Release</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-takeout/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-pm-skill/" target="_blank" rel="noopener">PM AI Skill</a><span class="archive-desc">双平台均有 Release</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-pm-skill/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-onsite/" target="_blank" rel="noopener">心飞到家</a><span class="archive-desc">Gitee 已有 Release</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-onsite/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-markdown/" target="_blank" rel="noopener">心飞 Markdown</a><span class="archive-desc">Gitee 已有 Release</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-markdown/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-lottery/" target="_blank" rel="noopener">心飞抽奖</a><span class="archive-desc">Gitee 已有 Release</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-lottery/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-housekeeping/" target="_blank" rel="noopener">心飞家政</a><span class="archive-desc">Gitee 已有 Release</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-housekeeping/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-health/" target="_blank" rel="noopener">心飞健康</a><span class="archive-desc">Gitee 已有 Release</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-health/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-finance/" target="_blank" rel="noopener">心飞金融</a><span class="archive-desc">Gitee 已有 Release</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-finance/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-catering/" target="_blank" rel="noopener">心飞餐饮</a><span class="archive-desc">Gitee 已有 Release</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-catering/releases" target="_blank" rel="noopener">Releases</a></div>
+    </div>
+    <h3 class="archive-name">待补发行版</h3>
+    <div class="archive-list">
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-wms/" target="_blank" rel="noopener">心飞仓储 WMS</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-wms/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-callcenter/" target="_blank" rel="noopener">心飞呼叫</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-callcenter/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-taxi/" target="_blank" rel="noopener">心飞约车</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-taxi/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-stock/" target="_blank" rel="noopener">心飞智投</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-stock/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-social/" target="_blank" rel="noopener">心飞交友</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-social/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-sms/" target="_blank" rel="noopener">心飞短信</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-sms/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-smartcabinet/" target="_blank" rel="noopener">心飞货柜</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-smartcabinet/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-review/" target="_blank" rel="noopener">心飞点评</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-review/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-recharge/" target="_blank" rel="noopener">心飞充值</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-recharge/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-pay/" target="_blank" rel="noopener">心飞聚付</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-pay/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-news/" target="_blank" rel="noopener">心飞头条</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-news/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-mall-pro/" target="_blank" rel="noopener">心飞商城</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-mall-pro/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-iot/" target="_blank" rel="noopener">心飞物控</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-iot/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-insurance/" target="_blank" rel="noopener">心飞保险</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-insurance/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-im/" target="_blank" rel="noopener">心飞 IM</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-im/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-groupbuy/" target="_blank" rel="noopener">心飞团购</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-groupbuy/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-eldercare/" target="_blank" rel="noopener">心飞养老</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-eldercare/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-edu-course/" target="_blank" rel="noopener">心飞学院</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-edu-course/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-crm/" target="_blank" rel="noopener">心飞客管</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-crm/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-coldchain/" target="_blank" rel="noopener">心飞冷链</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-coldchain/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-cloud/" target="_blank" rel="noopener">心飞云平台</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-cloud/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-carkeeper/" target="_blank" rel="noopener">心飞养车</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-carkeeper/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-auth/" target="_blank" rel="noopener">心飞权限</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-auth/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-apartment/" target="_blank" rel="noopener">心飞公寓</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-apartment/releases" target="_blank" rel="noopener">Releases</a></div>
+      <div class="archive-row"><a class="archive-name" href="https://itxinfei.github.io/itxinfei-workflow/" target="_blank" rel="noopener">心飞流程</a><span class="archive-desc">尚无 Release，欢迎补提</span><a class="archive-doc" href="https://github.com/itxinfei/itxinfei-workflow/releases" target="_blank" rel="noopener">Releases</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="contribute">
+    <div class="section-head">
+      <h2 class="section-title">贡献指引</h2>
+      <span class="section-note">流程、模板与边界</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">提交改动流程</div><div class="card-desc">Fork → 基于 master 建特性分支 → Conventional Commits 提交 → 一个 PR 只做一件事</div></div></div>
+        <div class="card-links"><a class="demo-link" href="https://github.com/itxinfei/hub/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">通用贡献指南</a></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">Issue 与 PR 模板</div><div class="card-desc">35 个仓库均已配置模板，提交时按类型选择，避免空壳 Issue</div></div></div>
+        <div class="card-links"><span class="no-demo">35/35 仓齐备</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">行为准则</div><div class="card-desc">尊重、就事论事、不发送垃圾信息；维护者有权关闭偏离主题的讨论</div></div></div>
+        <div class="card-links"><a class="demo-link" href="https://github.com/itxinfei/hub/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">CODE_OF_CONDUCT</a></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-head-text"><div class="card-title">许可与商用边界</div><div class="card-desc">Apache-2.0 / AGPL-3.0 / GPL-3.0 / MIT 四种并存，AGPL 仓对外提供网络服务即触发开源义务</div></div></div>
+        <div class="card-links"><span class="no-demo">以各仓 LICENSE 为准</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>地址核验：2026-12-20 线上逐条 200。<a class="footer-link" href="sites.html">查看全部官网与演示地址</a></span>
+    <span>本页双地址：<a class="footer-link" href="https://itxinfei.github.io/hub/resources.html" target="_blank" rel="noopener">GitHub</a> · <a class="footer-link" href="https://itxinfei-hub.pages.dev/resources.html" target="_blank" rel="noopener">Cloudflare</a></span>
+    <span>作者：心飞为你飞</span>
+  </div>
+</footer>
+
+</body>
+</html>
+
+
