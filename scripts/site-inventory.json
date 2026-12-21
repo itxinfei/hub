@@ -1,0 +1,967 @@
+{
+ "generated": "2026-12-21",
+ "source": "hub/sites.html",
+ "count": 192,
+ "entries": [
+  {
+   "url": "https://itxinfei-apartment.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-apartment.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-auth.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-auth.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-callcenter.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-callcenter.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-carkeeper.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-carkeeper.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-catering.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-catering.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-catering.pages.dev/demo/cashier/",
+   "platform": "cf",
+   "path": "/demo/cashier/"
+  },
+  {
+   "url": "https://itxinfei-catering.pages.dev/demo/manager/",
+   "platform": "cf",
+   "path": "/demo/manager/"
+  },
+  {
+   "url": "https://itxinfei-catering.pages.dev/demo/miniapp/",
+   "platform": "cf",
+   "path": "/demo/miniapp/"
+  },
+  {
+   "url": "https://itxinfei-cloud.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-cloud.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-coldchain.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-coldchain.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-crm.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-crm.pages.dev/demo/admin/login.html",
+   "platform": "cf",
+   "path": "/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei-edu-course.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-edu-course.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-eldercare.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-eldercare.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-eldercare.pages.dev/demo/family/",
+   "platform": "cf",
+   "path": "/demo/family/"
+  },
+  {
+   "url": "https://itxinfei-finance.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-finance.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-finance.pages.dev/demo/h5/",
+   "platform": "cf",
+   "path": "/demo/h5/"
+  },
+  {
+   "url": "https://itxinfei-groupbuy.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-groupbuy.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-health.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-health.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-health.pages.dev/demo/app/",
+   "platform": "cf",
+   "path": "/demo/app/"
+  },
+  {
+   "url": "https://itxinfei-housekeeping.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-housekeeping.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-housekeeping.pages.dev/demo/staff/",
+   "platform": "cf",
+   "path": "/demo/staff/"
+  },
+  {
+   "url": "https://itxinfei-housekeeping.pages.dev/demo/user/",
+   "platform": "cf",
+   "path": "/demo/user/"
+  },
+  {
+   "url": "https://itxinfei-hub.pages.dev/sites.html",
+   "platform": "cf",
+   "path": "/sites.html"
+  },
+  {
+   "url": "https://itxinfei-im.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-im.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-im.pages.dev/demo/app/",
+   "platform": "cf",
+   "path": "/demo/app/"
+  },
+  {
+   "url": "https://itxinfei-im.pages.dev/demo/desktop/",
+   "platform": "cf",
+   "path": "/demo/desktop/"
+  },
+  {
+   "url": "https://itxinfei-insurance.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-insurance.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-iot.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-iot.pages.dev/demo/admin/login.html",
+   "platform": "cf",
+   "path": "/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei-logistics.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-logistics.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-logistics.pages.dev/demo/app/courier/",
+   "platform": "cf",
+   "path": "/demo/app/courier/"
+  },
+  {
+   "url": "https://itxinfei-logistics.pages.dev/demo/app/customer/",
+   "platform": "cf",
+   "path": "/demo/app/customer/"
+  },
+  {
+   "url": "https://itxinfei-logistics.pages.dev/demo/app/driver/",
+   "platform": "cf",
+   "path": "/demo/app/driver/"
+  },
+  {
+   "url": "https://itxinfei-lottery.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-lottery.pages.dev/demo/desktop/",
+   "platform": "cf",
+   "path": "/demo/desktop/"
+  },
+  {
+   "url": "https://itxinfei-mall-pro.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-mall-pro.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-markdown.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-news.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-news.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-news.pages.dev/demo/app/",
+   "platform": "cf",
+   "path": "/demo/app/"
+  },
+  {
+   "url": "https://itxinfei-news.pages.dev/demo/wemedia/",
+   "platform": "cf",
+   "path": "/demo/wemedia/"
+  },
+  {
+   "url": "https://itxinfei-onsite.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-onsite.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-onsite.pages.dev/demo/merchant/",
+   "platform": "cf",
+   "path": "/demo/merchant/"
+  },
+  {
+   "url": "https://itxinfei-onsite.pages.dev/demo/therapist/",
+   "platform": "cf",
+   "path": "/demo/therapist/"
+  },
+  {
+   "url": "https://itxinfei-onsite.pages.dev/demo/user/",
+   "platform": "cf",
+   "path": "/demo/user/"
+  },
+  {
+   "url": "https://itxinfei-pay.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-pay.pages.dev/demo/admin/login.html",
+   "platform": "cf",
+   "path": "/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei-pm-skill.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-recharge.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-recharge.pages.dev/demo/admin/login.html",
+   "platform": "cf",
+   "path": "/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei-recharge.pages.dev/demo/app/login.html",
+   "platform": "cf",
+   "path": "/demo/app/login.html"
+  },
+  {
+   "url": "https://itxinfei-review.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-review.pages.dev/demo/admin/login.html",
+   "platform": "cf",
+   "path": "/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei-review.pages.dev/demo/app/login.html",
+   "platform": "cf",
+   "path": "/demo/app/login.html"
+  },
+  {
+   "url": "https://itxinfei-smartcabinet.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-smartcabinet.pages.dev/demo/admin/login.html",
+   "platform": "cf",
+   "path": "/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei-smartcabinet.pages.dev/demo/app/login.html",
+   "platform": "cf",
+   "path": "/demo/app/login.html"
+  },
+  {
+   "url": "https://itxinfei-sms.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-sms.pages.dev/demo/admin/login.html",
+   "platform": "cf",
+   "path": "/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei-social.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-social.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-social.pages.dev/demo/app/",
+   "platform": "cf",
+   "path": "/demo/app/"
+  },
+  {
+   "url": "https://itxinfei-stock.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-stock.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-takeout.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-takeout.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-takeout.pages.dev/demo/app/",
+   "platform": "cf",
+   "path": "/demo/app/"
+  },
+  {
+   "url": "https://itxinfei-takeout.pages.dev/demo/miniapp/",
+   "platform": "cf",
+   "path": "/demo/miniapp/"
+  },
+  {
+   "url": "https://itxinfei-takeout.pages.dev/demo/rider/",
+   "platform": "cf",
+   "path": "/demo/rider/"
+  },
+  {
+   "url": "https://itxinfei-taxi.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-taxi.pages.dev/demo/admin/login.html",
+   "platform": "cf",
+   "path": "/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei-taxi.pages.dev/demo/app/login.html",
+   "platform": "cf",
+   "path": "/demo/app/login.html"
+  },
+  {
+   "url": "https://itxinfei-wms.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-wms.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei-wms.pages.dev/demo/pda/",
+   "platform": "cf",
+   "path": "/demo/pda/"
+  },
+  {
+   "url": "https://itxinfei-workflow.pages.dev/",
+   "platform": "cf",
+   "path": "/"
+  },
+  {
+   "url": "https://itxinfei-workflow.pages.dev/demo/admin/",
+   "platform": "cf",
+   "path": "/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/hub/sites.html",
+   "platform": "gh",
+   "path": "/hub/sites.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-apartment/",
+   "platform": "gh",
+   "path": "/itxinfei-apartment/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-apartment/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-apartment/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-auth/",
+   "platform": "gh",
+   "path": "/itxinfei-auth/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-auth/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-auth/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-callcenter/",
+   "platform": "gh",
+   "path": "/itxinfei-callcenter/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-callcenter/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-callcenter/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-carkeeper/",
+   "platform": "gh",
+   "path": "/itxinfei-carkeeper/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-carkeeper/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-carkeeper/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-catering/",
+   "platform": "gh",
+   "path": "/itxinfei-catering/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-catering/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-catering/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-catering/demo/cashier/",
+   "platform": "gh",
+   "path": "/itxinfei-catering/demo/cashier/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-catering/demo/manager/",
+   "platform": "gh",
+   "path": "/itxinfei-catering/demo/manager/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-catering/demo/miniapp/",
+   "platform": "gh",
+   "path": "/itxinfei-catering/demo/miniapp/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-cloud/",
+   "platform": "gh",
+   "path": "/itxinfei-cloud/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-cloud/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-cloud/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-coldchain/",
+   "platform": "gh",
+   "path": "/itxinfei-coldchain/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-coldchain/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-coldchain/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-crm/",
+   "platform": "gh",
+   "path": "/itxinfei-crm/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-crm/demo/admin/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-crm/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-edu-course/",
+   "platform": "gh",
+   "path": "/itxinfei-edu-course/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-edu-course/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-edu-course/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-eldercare/",
+   "platform": "gh",
+   "path": "/itxinfei-eldercare/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-eldercare/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-eldercare/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-eldercare/demo/family/",
+   "platform": "gh",
+   "path": "/itxinfei-eldercare/demo/family/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-finance/",
+   "platform": "gh",
+   "path": "/itxinfei-finance/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-finance/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-finance/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-finance/demo/h5/",
+   "platform": "gh",
+   "path": "/itxinfei-finance/demo/h5/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-groupbuy/",
+   "platform": "gh",
+   "path": "/itxinfei-groupbuy/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-groupbuy/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-groupbuy/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-health/",
+   "platform": "gh",
+   "path": "/itxinfei-health/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-health/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-health/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-health/demo/app/",
+   "platform": "gh",
+   "path": "/itxinfei-health/demo/app/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-housekeeping/",
+   "platform": "gh",
+   "path": "/itxinfei-housekeeping/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-housekeeping/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-housekeeping/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-housekeeping/demo/staff/",
+   "platform": "gh",
+   "path": "/itxinfei-housekeeping/demo/staff/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-housekeeping/demo/user/",
+   "platform": "gh",
+   "path": "/itxinfei-housekeeping/demo/user/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-im/",
+   "platform": "gh",
+   "path": "/itxinfei-im/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-im/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-im/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-im/demo/app/",
+   "platform": "gh",
+   "path": "/itxinfei-im/demo/app/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-im/demo/desktop/",
+   "platform": "gh",
+   "path": "/itxinfei-im/demo/desktop/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-insurance/",
+   "platform": "gh",
+   "path": "/itxinfei-insurance/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-insurance/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-insurance/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-iot/",
+   "platform": "gh",
+   "path": "/itxinfei-iot/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-iot/demo/admin/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-iot/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-logistics/",
+   "platform": "gh",
+   "path": "/itxinfei-logistics/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-logistics/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-logistics/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-logistics/demo/app/courier/",
+   "platform": "gh",
+   "path": "/itxinfei-logistics/demo/app/courier/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-logistics/demo/app/customer/",
+   "platform": "gh",
+   "path": "/itxinfei-logistics/demo/app/customer/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-logistics/demo/app/driver/",
+   "platform": "gh",
+   "path": "/itxinfei-logistics/demo/app/driver/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-lottery/",
+   "platform": "gh",
+   "path": "/itxinfei-lottery/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-lottery/demo/desktop/",
+   "platform": "gh",
+   "path": "/itxinfei-lottery/demo/desktop/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-mall-pro/",
+   "platform": "gh",
+   "path": "/itxinfei-mall-pro/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-mall-pro/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-mall-pro/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-markdown/",
+   "platform": "gh",
+   "path": "/itxinfei-markdown/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-news/",
+   "platform": "gh",
+   "path": "/itxinfei-news/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-news/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-news/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-news/demo/app/",
+   "platform": "gh",
+   "path": "/itxinfei-news/demo/app/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-news/demo/wemedia/",
+   "platform": "gh",
+   "path": "/itxinfei-news/demo/wemedia/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-onsite/",
+   "platform": "gh",
+   "path": "/itxinfei-onsite/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-onsite/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-onsite/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-onsite/demo/merchant/",
+   "platform": "gh",
+   "path": "/itxinfei-onsite/demo/merchant/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-onsite/demo/therapist/",
+   "platform": "gh",
+   "path": "/itxinfei-onsite/demo/therapist/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-onsite/demo/user/",
+   "platform": "gh",
+   "path": "/itxinfei-onsite/demo/user/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-pay/",
+   "platform": "gh",
+   "path": "/itxinfei-pay/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-pay/demo/admin/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-pay/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-pm-skill/",
+   "platform": "gh",
+   "path": "/itxinfei-pm-skill/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-recharge/",
+   "platform": "gh",
+   "path": "/itxinfei-recharge/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-recharge/demo/admin/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-recharge/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-recharge/demo/app/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-recharge/demo/app/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-review/",
+   "platform": "gh",
+   "path": "/itxinfei-review/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-review/demo/admin/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-review/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-review/demo/app/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-review/demo/app/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-smartcabinet/",
+   "platform": "gh",
+   "path": "/itxinfei-smartcabinet/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-smartcabinet/demo/admin/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-smartcabinet/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-smartcabinet/demo/app/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-smartcabinet/demo/app/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-sms/",
+   "platform": "gh",
+   "path": "/itxinfei-sms/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-sms/demo/admin/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-sms/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-social/",
+   "platform": "gh",
+   "path": "/itxinfei-social/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-social/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-social/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-social/demo/app/",
+   "platform": "gh",
+   "path": "/itxinfei-social/demo/app/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-stock/",
+   "platform": "gh",
+   "path": "/itxinfei-stock/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-stock/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-stock/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-takeout/",
+   "platform": "gh",
+   "path": "/itxinfei-takeout/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-takeout/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-takeout/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-takeout/demo/app/",
+   "platform": "gh",
+   "path": "/itxinfei-takeout/demo/app/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-takeout/demo/miniapp/",
+   "platform": "gh",
+   "path": "/itxinfei-takeout/demo/miniapp/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-takeout/demo/rider/",
+   "platform": "gh",
+   "path": "/itxinfei-takeout/demo/rider/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-taxi/",
+   "platform": "gh",
+   "path": "/itxinfei-taxi/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-taxi/demo/admin/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-taxi/demo/admin/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-taxi/demo/app/login.html",
+   "platform": "gh",
+   "path": "/itxinfei-taxi/demo/app/login.html"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-wms/",
+   "platform": "gh",
+   "path": "/itxinfei-wms/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-wms/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-wms/demo/admin/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-wms/demo/pda/",
+   "platform": "gh",
+   "path": "/itxinfei-wms/demo/pda/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-workflow/",
+   "platform": "gh",
+   "path": "/itxinfei-workflow/"
+  },
+  {
+   "url": "https://itxinfei.github.io/itxinfei-workflow/demo/admin/",
+   "platform": "gh",
+   "path": "/itxinfei-workflow/demo/admin/"
+  }
+ ]
+}
