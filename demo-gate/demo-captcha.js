@@ -68,7 +68,7 @@
       var y = h / 2 + randInt(-3, 3);
       ctx.translate(x, y);
       ctx.rotate((randInt(-22, 22) * Math.PI) / 180);
-      ctx.font = '700 ' + randInt(22, 26) + 'px Georgia, "Times New Roman", serif';
+      ctx.font = '700 ' + randInt(22, 26) + 'px "Noto Sans SC", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = ['#1e3a8a', '#0f766e', '#9a3412', '#334155'][randInt(0, 3)];
