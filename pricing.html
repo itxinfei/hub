@@ -88,7 +88,7 @@
     justify-content: space-between;
     gap: var(--space-4);
     flex-wrap: wrap;
-    padding: var(--space-4) 0;
+    padding-block: var(--space-4);
   }
   .brand-mark { display: inline-flex; align-items: center; gap: var(--space-3); }
   .brand-glyph {
@@ -213,6 +213,10 @@
   }
   footer p { margin: 0 0 var(--space-2); }
 
+  @media (max-width: 980px) {
+    .header-inner { flex-direction: column; align-items: stretch; gap: var(--space-3); }
+    .top-links { width: 100%; gap: var(--space-3) var(--space-4); row-gap: var(--space-2); }
+  }
   @media (max-width: 860px) {
     .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -244,7 +248,7 @@
 <main class="wrap">
 
   <section class="intro">
-    <h1>源码免费，交付按人天算，维护按年收</h1>
+    <h1>源码免费，交付按模块报，维护按年收</h1>
     <p>心飞系列的系统都可以自己拉下来跑。花钱的地方只有三件：把它装到你的环境里、改成你的业务、出问题有人接。下面就是这三件的口径。</p>
   </section>
 
@@ -260,8 +264,8 @@
     </div>
     <div class="tier is-key">
       <h3>私有化交付</h3>
-      <span class="price">2,340 元/人天起</span>
-      <p>部署实施、环境联调、数据初始化、上线陪跑。</p>
+      <span class="price">2,340 元/人天</span>
+      <p>部署实施按人天；整包交付按模块报价，见下方清单。</p>
       <ul>
         <li>业务改造：2,600 元/人天</li>
         <li>驻场应急：3,250 元/人天</li>
@@ -289,8 +293,8 @@
     </div>
   </section>
 
-  <h2>可以先谈的 8 个系统</h2>
-  <p style="margin-top:0">只列改完就能直接交付的，其余项目仍是学习与演示工程，暂不接单。</p>
+  <h2>现在能接的两个</h2>
+  <p style="margin-top:0">有完整模块价目、改完能直接交付；其余系统先做可行性评估，再谈工期和价格。</p>
 
   <div class="table-scroll">
     <table>
@@ -306,60 +310,30 @@
         <tr>
           <td>心飞 WMS 仓储</td>
           <td>电商仓、三方仓、工厂原料仓</td>
-          <td>基础版：入库、上架、拣货、交接、盘点、库存，PC 后台 + PDA</td>
+          <td>入库、上架、拣货、交接、盘点、库存；PC 后台 + PDA 端</td>
           <td class="num">基础版 10.5 万起</td>
-        </tr>
-        <tr>
-          <td>心飞物流 TMS</td>
-          <td>专线、零担、同城配送</td>
-          <td>下单、调度、承运、轨迹、对账、客户端与司机端</td>
-          <td class="num">按人天核算</td>
-        </tr>
-        <tr>
-          <td>心飞 ERP</td>
-          <td>中小制造与贸易</td>
-          <td>权限、组织、单据、报表、工作流</td>
-          <td class="num">按人天核算</td>
         </tr>
         <tr>
           <td>心飞货柜</td>
           <td>无人零售、智能柜运营</td>
-          <td>设备、点位、商品、订单、补货、工单</td>
-          <td class="num">按人天核算</td>
-        </tr>
-        <tr>
-          <td>心飞餐饮</td>
-          <td>连锁门店、中央厨房</td>
-          <td>点单、出品、门店、会员、供应链</td>
-          <td class="num">按人天核算</td>
-        </tr>
-        <tr>
-          <td>心飞外卖</td>
-          <td>区域外卖平台</td>
-          <td>用户端、骑手端、商家端、调度与结算</td>
-          <td class="num">按人天核算</td>
-        </tr>
-        <tr>
-          <td>心飞家政</td>
-          <td>家政公司、到家服务平台</td>
-          <td>下单、派单、服务履约、结算、评价</td>
-          <td class="num">按人天核算</td>
-        </tr>
-        <tr>
-          <td>心飞云平台</td>
-          <td>要自建底座的技术团队</td>
-          <td>网关、认证、权限、多租户、消息、任务调度</td>
-          <td class="num">按人天核算</td>
+          <td>设备、点位、商品、订单 + 运营后台；柜机协议对接、支付分账按模块另加</td>
+          <td class="num">基础版 13.0 万起</td>
         </tr>
       </tbody>
     </table>
   </div>
 
+  <h2>物流 TMS：2028 年前免授权费</h2>
+  <p style="margin-top:0">源码和授权都不收费，可自由自建、二次开发、内部经营。需要我方部署、定制或驻场时，按人天另行报价。</p>
+
+  <h2>其余系统</h2>
+  <p style="margin-top:0">ERP、餐饮、外卖、家政、云平台、养车、保险、网约车：可以先谈，但要按模块拆人天、确认交付底子之后再报工期与价格，不先承诺节点。</p>
+
   <div class="note">
-    <p><strong>为什么按人天而不是按模块标价：</strong>同一套系统，客户要对接的第三方接口、要改的审批流、要走的历史数据迁移差别很大，标死一个价对双方都不公平。先给需求，再出人天清单。</p>
-    <p><strong>物流 TMS：</strong>2028 年之前不收取任何费用，可自由用于自建与二次开发；2028 年之后的授权方式届时另行公布。</p>
-    <p><strong>AGPL-3.0 仓：</strong>如需闭源商用或贴牌交付，须另签商业许可，细则见各仓 <code>LICENSE-COMMERCIAL.md</code> 与 <a href="license.html">许可口径</a>。</p>
-    <p><strong>本页不构成报价承诺：</strong>最终价格以书面报价单为准；人天单价与维护比例如有调整，以最新报价单为准。</p>
+    <p><strong>模块价是参考，总价仍按范围核算：</strong>同一套系统，客户要对接的第三方接口、要改的审批流、要迁移的历史数据差别很大。基础版价格固定，超出部分先出人天清单再定总价。</p>
+    <p><strong>AGPL-3.0 仓</strong>（物流、外卖、IM、到家、养老、公寓、呼叫中心）：闭源商用、贴牌交付须另签商业许可，细则见各仓 <code>LICENSE-COMMERCIAL.md</code> 与 <a href="license.html">许可口径</a>。物流 TMS 在 2028 年前豁免此项。</p>
+    <p><strong>不包含：</strong>服务器与带宽、硬件采购、第三方接口与资质费用、等保测评机构费用、驻场差旅（实报）。</p>
+    <p><strong>本页不构成报价承诺：</strong>最终价格以书面报价单为准；回款为 30 / 40 / 30，年维护 100% 预付。</p>
   </div>
 
   <section class="cta">
